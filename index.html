@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Summary Dashboard - Commitment vs Actual</title>
+    <meta name="description" content="Executive Performance Dashboard - Commitment vs Actual monitoring across territories and products." />
+    <meta property="og:title" content="Executive Summary Dashboard - Commitment vs Actual" />
+    <meta property="og:description" content="Executive Performance Dashboard - Commitment vs Actual monitoring across territories and products." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chart.js DataLabels Plugin for value labels -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            user-select: none;
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-[#f0f4f9] text-slate-800 min-h-screen flex flex-col p-2.5 sm:p-5 gap-3 sm:gap-4 overflow-x-hidden">
+
+    <!-- TOP HEADER CARD: MATCHING THE IMAGE STYLE -->
+    <header class="bg-white rounded-[22px] sm:rounded-[26px] p-3.5 sm:p-5 shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-slate-100 shrink-0">
+        <!-- Mobile: 2 tidy rows; Desktop: single row -->
+        <div class="flex flex-col lg:flex-row lg:flex-wrap lg:items-center gap-2.5 sm:gap-3.5 lg:gap-4">
+            <!-- Row 1 (Mobile): Title + Nav Menu Tabs -->
+            <div class="flex flex-wrap items-center justify-between lg:justify-start gap-2 sm:gap-4 w-full lg:w-auto">
+                <div class="flex items-center shrink-0">
+                    <h1 id="periodTitle" class="text-lg sm:text-2xl font-black text-slate-900 tracking-tight select-none whitespace-nowrap">
+                        Indonesia - <span class="text-blue-600">Vegetables</span>
+                    </h1>
+                </div>
+
+                <div class="h-7 w-[1px] bg-slate-200 hidden lg:block"></div>
+
+                <!-- Navigation Menu Tabs: POG, ACTIVITY, PO PLAN -->
+                <div class="flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/70 text-[11px] sm:text-xs font-medium shrink-0">
+                    <button onclick="switchTab('pog')" id="tab-pog" class="tab-btn px-2.5 sm:px-3.5 py-1.5 rounded-xl font-bold transition shadow-sm bg-blue-600 text-white whitespace-nowrap shrink-0">
+                        POG
+                    </button>
+                    <button onclick="switchTab('activity')" id="tab-activity" class="tab-btn px-2.5 sm:px-3.5 py-1.5 rounded-xl font-semibold transition text-slate-600 hover:text-slate-900 hover:bg-white/60 whitespace-nowrap shrink-0">
+                        ACTIVITY
+                    </button>
+                    <button onclick="switchTab('poplan')" id="tab-poplan" class="tab-btn px-2.5 sm:px-3.5 py-1.5 rounded-xl font-semibold transition text-slate-600 hover:text-slate-900 hover:bg-white/60 whitespace-nowrap shrink-0">
+                        PO PLAN
+                    </button>
+                </div>
+            </div>
+
+            <div class="h-7 w-[1px] bg-slate-200 hidden lg:block"></div>
+
+            <!-- Row 2 (Mobile): Global Territory Filter + Week Filter -->
+            <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3.5 lg:gap-4 w-full lg:w-auto">
+                <!-- Global Territory Filter -->
+                <div class="flex items-center justify-between sm:justify-start gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/70 text-xs font-medium w-full sm:w-auto">
+                    <span class="text-[11px] text-slate-500 font-semibold px-2 flex items-center gap-1 whitespace-nowrap shrink-0">
+                        <i class="fa-solid fa-location-dot text-slate-400"></i> Wilayah:
+                    </span>
+                    <div class="flex items-center gap-1 flex-1 sm:flex-initial">
+                        <button onclick="toggleTerritory('timur')" id="btn-timur" class="territory-btn flex-1 sm:flex-initial text-center px-3 py-1.5 sm:py-1 rounded-xl font-semibold transition bg-blue-600 text-white shadow-sm whitespace-nowrap">Timur</button>
+                        <button onclick="toggleTerritory('barat')" id="btn-barat" class="territory-btn flex-1 sm:flex-initial text-center px-3 py-1.5 sm:py-1 rounded-xl font-semibold transition bg-blue-600 text-white shadow-sm whitespace-nowrap">Barat</button>
+                    </div>
+                </div>
+
+                <div class="h-7 w-[1px] bg-slate-200 hidden lg:block"></div>
+
+                <!-- Week Toggle Filter Buttons -->
+                <div class="flex items-center justify-between sm:justify-start gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/70 text-xs font-medium w-full sm:w-auto">
+                    <span class="text-[11px] text-slate-500 font-semibold px-2 flex items-center gap-1 whitespace-nowrap shrink-0">
+                        <i class="fa-solid fa-calendar-week text-slate-400"></i> Week:
+                    </span>
+                    <div class="grid grid-cols-4 sm:flex items-center gap-1 flex-1 sm:flex-initial">
+                        <button onclick="toggleWeek(0)" id="btn-week-0" title="Toggle Week 1" class="week-btn text-xs px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-xl font-bold transition bg-blue-600 text-white shadow-sm text-center whitespace-nowrap">W1</button>
+                        <button onclick="toggleWeek(1)" id="btn-week-1" title="Toggle Week 2" class="week-btn text-xs px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-xl font-bold transition bg-blue-600 text-white shadow-sm text-center whitespace-nowrap">W2</button>
+                        <button onclick="toggleWeek(2)" id="btn-week-2" title="Toggle Week 3" class="week-btn text-xs px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-xl font-bold transition bg-blue-600 text-white shadow-sm text-center whitespace-nowrap">W3</button>
+                        <button onclick="toggleWeek(3)" id="btn-week-3" title="Toggle Week 4" class="week-btn text-xs px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-xl font-bold transition bg-blue-600 text-white shadow-sm text-center whitespace-nowrap">W4</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN DASHBOARD CONTENT GRID (POG VIEW) -->
+    <main id="view-pog" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 flex-1 items-stretch">
+        
+        <!-- LEFT: WEEKLY MONITORING CONTAINER (Balanced 50/50 Col 6 on lg/xl) -->
+        <section class="lg:col-span-6 xl:col-span-6 bg-white rounded-[22px] sm:rounded-[26px] p-3.5 sm:p-5 shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-slate-100 flex flex-col justify-between min-w-0">
+            
+            <!-- 3 KPI CARDS: MTD, REMAINING, TOTAL (2-up + full-width Total on mobile; 3-up on sm+) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5 mb-3.5 sm:mb-4 shrink-0">
+                <!-- CARD 1: MTD (Month To Date) -->
+                <div class="bg-gradient-to-r from-[#0099ff] to-[#0066ff] text-white rounded-[18px] sm:rounded-[20px] p-3 sm:p-4 shadow-lg shadow-blue-500/25 relative flex flex-col justify-between min-w-0">
+                    <div>
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[10px] sm:text-[11px] font-bold tracking-wider text-white/90 uppercase">MTD</span>
+                            <span id="tag-kpi-mtd" class="text-[8px] sm:text-[9px] font-bold text-white bg-white/20 px-1.5 sm:px-2 py-0.5 rounded-full border border-white/20 whitespace-nowrap shrink-0">W1-W4</span>
+                        </div>
+                        <div class="mt-1 sm:mt-1.5 flex items-baseline gap-1">
+                            <span id="act-kpi-mtd" class="text-xl sm:text-[26px] font-black tracking-tight text-white tabular-nums">0</span>
+                            <span class="text-[11px] sm:text-xs font-semibold text-white/80 unit-label-main">KG</span>
+                        </div>
+                    </div>
+                    <div class="my-2 sm:my-2.5">
+                        <div class="flex items-center gap-2">
+                            <div class="flex-1 bg-white/30 h-1.5 sm:h-2 rounded-full overflow-hidden">
+                                <div id="bar-kpi-mtd" class="bg-white h-full rounded-full transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                            <span id="badge-kpi-mtd" class="text-[11px] sm:text-xs font-black text-white shrink-0 tabular-nums">0%</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[9px] sm:text-[10px] font-semibold text-white/90 tabular-nums">
+                        <span>TARGET: <span id="com-kpi-mtd" class="font-bold text-white">0</span> <span class="unit-label-short">KG</span></span>
+                        <span>GAP: <span id="gap-kpi-mtd" class="font-bold text-white">0</span> <span class="unit-label-short">KG</span></span>
+                    </div>
+                </div>
+
+                <!-- CARD 2: REMAINING (formerly ROY) -->
+                <div class="bg-gradient-to-r from-[#0099ff] to-[#0066ff] text-white rounded-[18px] sm:rounded-[20px] p-3 sm:p-4 shadow-lg shadow-blue-500/25 relative flex flex-col justify-between min-w-0">
+                    <div>
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[10px] sm:text-[11px] font-bold tracking-wider text-white/90 uppercase">REMAINING</span>
+                            <span id="tag-kpi-roy" class="text-[8px] sm:text-[9px] font-bold text-white bg-white/20 px-1.5 sm:px-2 py-0.5 rounded-full border border-white/20 whitespace-nowrap shrink-0">0 WEEK</span>
+                        </div>
+                        <div class="mt-1 sm:mt-1.5 flex items-baseline gap-1">
+                            <span id="act-kpi-roy" class="text-xl sm:text-[26px] font-black tracking-tight text-white tabular-nums">0</span>
+                            <span class="text-[11px] sm:text-xs font-semibold text-white/80 unit-label-main">KG</span>
+                        </div>
+                    </div>
+                    <div class="my-2 sm:my-2.5">
+                        <div class="flex items-center gap-2">
+                            <div class="flex-1 bg-white/30 h-1.5 sm:h-2 rounded-full overflow-hidden">
+                                <div id="bar-kpi-roy" class="bg-white h-full rounded-full transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                            <span id="badge-kpi-roy" class="text-[11px] sm:text-xs font-black text-white shrink-0 tabular-nums">0%</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[9px] sm:text-[10px] font-semibold text-white/90 tabular-nums">
+                        <span>TARGET: <span id="com-kpi-roy" class="font-bold text-white">0</span> <span class="unit-label-short">KG</span></span>
+                        <span>GAP: <span id="gap-kpi-roy" class="font-bold text-white">0</span> <span class="unit-label-short">KG</span></span>
+                    </div>
+                </div>
+
+                <!-- CARD 3: TOTAL (Full width on mobile below MTD & REMAINING; 3rd column on sm+) -->
+                <div class="col-span-2 sm:col-span-1 bg-gradient-to-r from-[#d1ff42] to-[#a3e635] text-slate-900 rounded-[18px] sm:rounded-[20px] p-3 sm:p-4 shadow-lg shadow-lime-500/25 relative flex flex-col justify-between border border-lime-300/40 min-w-0">
+                    <div>
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[10px] sm:text-[11px] font-bold tracking-wider text-slate-800 uppercase">TOTAL</span>
+                            <span id="tag-kpi-total" class="text-[8px] sm:text-[9px] font-bold text-slate-900 bg-black/10 px-2 py-0.5 rounded-full border border-black/10 whitespace-nowrap shrink-0">AGUSTUS</span>
+                        </div>
+                        <div class="mt-1 sm:mt-1.5 flex items-baseline gap-1">
+                            <span id="act-kpi-total" class="text-xl sm:text-[26px] font-black tracking-tight text-slate-950 tabular-nums">0</span>
+                            <span class="text-[11px] sm:text-xs font-semibold text-slate-700 unit-label-main">KG</span>
+                        </div>
+                    </div>
+                    <div class="my-2 sm:my-2.5">
+                        <div class="flex items-center gap-2">
+                            <div class="flex-1 bg-black/15 h-1.5 sm:h-2 rounded-full overflow-hidden">
+                                <div id="bar-kpi-total" class="bg-slate-900 h-full rounded-full transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                            <span id="badge-kpi-total" class="text-[11px] sm:text-xs font-black text-slate-950 shrink-0 tabular-nums">0%</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[9px] sm:text-[10px] font-bold text-slate-800 tabular-nums">
+                        <span>TARGET: <span id="com-kpi-total" class="font-black text-slate-950">0</span> <span class="unit-label-short">KG</span></span>
+                        <span>GAP: <span id="gap-kpi-total" class="font-black text-slate-950">0</span> <span class="unit-label-short">KG</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TITLE & CONTROLS ROW -->
+            <div class="flex flex-wrap justify-between items-center gap-2 sm:gap-3 mb-2.5 sm:mb-3 shrink-0">
+                <div>
+                    <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-column" style="color: #0251b0;"></i> Weekly Monitoring
+                    </h2>
+                </div>
+
+                <!-- Dynamic Legend -->
+                <div id="legendContainer" class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600">
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[3px] shadow-xs" style="background-color: #0251b0;"></span> Commitment</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[3px] border border-slate-300 shadow-xs" style="background-color: #d1ff42;"></span> Actual</span>
+                </div>
+            </div>
+
+            <!-- Full-width Weekly Bar Chart -->
+            <div class="relative w-full h-[245px] sm:h-[300px] flex-1">
+                <canvas id="weeklyChart"></canvas>
+            </div>
+        </section>
+
+        <!-- RIGHT: DUAL PRODUCT / DISTRIBUTOR CONTAINERS (Balanced 50/50 Col 6 on lg/xl) -->
+        <section class="lg:col-span-6 xl:col-span-6 flex flex-col gap-3 items-stretch min-w-0">
+            <!-- DIMENSION SWITCHER BAR -->
+            <div class="bg-white rounded-[18px] sm:rounded-[20px] p-2.5 sm:px-4 sm:py-2.5 shadow-[0_10px_28px_rgba(15,23,42,0.06)] border border-slate-100 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/70 text-[11px] sm:text-xs font-medium w-full sm:w-auto">
+                    <span class="hidden sm:flex text-[11px] text-slate-500 font-semibold px-2 items-center gap-1.5 whitespace-nowrap shrink-0">
+                        <i class="fa-solid fa-layer-group text-slate-400"></i> Dimensi:
+                    </span>
+                    <button onclick="setRightDimension('product')" id="btn-dim-product" class="flex-1 sm:flex-initial justify-center px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl font-bold transition bg-blue-600 text-white shadow-sm whitespace-nowrap shrink-0 flex items-center gap-1.5">
+                        <i class="fa-solid fa-boxes-stacked text-[10px]"></i> Product Wise
+                    </button>
+                    <button onclick="setRightDimension('distributor')" id="btn-dim-distributor" class="flex-1 sm:flex-initial justify-center px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl font-semibold transition text-slate-600 hover:text-slate-900 whitespace-nowrap shrink-0 flex items-center gap-1.5">
+                        <i class="fa-solid fa-truck-field text-[10px]"></i> Distributor Wise
+                    </button>
+                </div>
+
+                <!-- Right Context / Sort Controls -->
+                <div id="dimProductMeta" class="hidden sm:block text-[11px] font-semibold text-slate-500 px-1 whitespace-nowrap shrink-0">
+                    13 Produk · KG
+                </div>
+                <div id="dimDistributorSort" class="hidden flex items-center justify-between sm:justify-start gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/70 text-[11px] font-medium w-full sm:w-auto shrink-0">
+                    <span class="text-slate-500 font-semibold px-2 sm:px-1.5 whitespace-nowrap shrink-0">Urutkan:</span>
+                    <div class="flex items-center gap-1 flex-1 sm:flex-initial">
+                        <button onclick="setDistributorSort('volume')" id="btn-dist-sort-volume" class="flex-1 sm:flex-initial text-center px-2.5 py-1 sm:py-0.5 rounded-lg font-bold transition bg-blue-600 text-white shadow-sm whitespace-nowrap shrink-0">Volume</button>
+                        <button onclick="setDistributorSort('pct')" id="btn-dist-sort-pct" class="flex-1 sm:flex-initial text-center px-2.5 py-1 sm:py-0.5 rounded-lg font-semibold transition text-slate-600 hover:text-slate-900 whitespace-nowrap shrink-0">Ach %</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DUAL CARDS GRID -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 items-stretch flex-1">
+                <!-- BOX 1: TOTAL QTY (FRESH CORN) KPI CARD + CHART 1 -->
+                <div class="bg-white rounded-[22px] sm:rounded-[26px] shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-slate-100 flex flex-col justify-between overflow-hidden min-w-0">
+                    <!-- KPI CARD: TOTAL QTY (Full bleed: no gap on top, left, right) -->
+                    <div class="bg-gradient-to-r from-[#0099ff] to-[#0066ff] text-white p-3.5 sm:p-5 rounded-b-[20px] sm:rounded-b-[22px] shadow-md shadow-blue-500/15 relative flex flex-col justify-between shrink-0">
+                        <div>
+                            <!-- Header with Title and Territory Badge -->
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-xs sm:text-[13px] font-black tracking-wider text-white uppercase whitespace-nowrap">Fresh Corn</h3>
+                                <span id="totTerritoryLabel1" class="text-[9px] font-bold text-white bg-white/20 px-2 py-0.5 rounded-full border border-white/20 whitespace-nowrap shrink-0">Semua</span>
+                            </div>
+                            
+                            <!-- Main Qty Value -->
+                            <div class="mt-1.5 flex items-baseline gap-1.5">
+                                <span id="act-tot-1" class="text-2xl sm:text-[26px] font-black tracking-tight text-white tabular-nums">0</span>
+                                <span class="text-xs font-semibold text-white/80 unit-label-main">KG</span>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar Row with Percentage on Right -->
+                        <div class="my-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <div class="flex-1 bg-white/30 h-2 rounded-full overflow-hidden">
+                                    <div id="bar-tot-1" class="bg-white h-full rounded-full transition-all duration-700" style="width: 0%"></div>
+                                </div>
+                                <span id="badge-tot-1" class="text-xs font-black text-white shrink-0 tabular-nums">0%</span>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Target & Gap Row -->
+                        <div class="flex items-center justify-between text-[10px] font-semibold text-white/90 tabular-nums">
+                            <span>TARGET: <span id="com-tot-1" class="font-bold text-white">0</span> <span class="unit-label-short">KG</span></span>
+                            <span>GAP: <span id="gap-tot-1" class="font-bold text-white">0</span> <span class="unit-label-short">KG</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Product / Distributor Chart Content Body -->
+                    <div class="p-3.5 sm:p-5 pt-3 sm:pt-3.5 flex flex-col flex-1 justify-between">
+                        <!-- Dimension Subheader & Legend Row -->
+                        <div class="flex items-center justify-between gap-1.5 mb-2 shrink-0">
+                            <span id="dimSubtitle1" class="text-[11px] font-bold uppercase tracking-wide text-slate-500 whitespace-nowrap truncate">Per Produk</span>
+                            <div class="flex items-center gap-2 text-[10px] font-semibold text-slate-600 shrink-0">
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-[2px]" style="background-color: #0251b0;"></span> <span class="legend-target-short">Com</span></span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-[2px] border border-slate-300" style="background-color: #d1ff42;"></span> Act</span>
+                            </div>
+                        </div>
+
+                        <!-- Chart Canvas -->
+                        <div class="relative w-full h-[288px] sm:h-[255px] sm:flex-1">
+                            <canvas id="productChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOX 2: TOTAL QTY (VEGETABLES) KPI CARD + CHART 2 -->
+                <div class="bg-white rounded-[22px] sm:rounded-[26px] shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-slate-100 flex flex-col justify-between overflow-hidden min-w-0">
+                    <!-- KPI CARD: TOTAL QTY (Full bleed: no gap on top, left, right) -->
+                    <div class="bg-gradient-to-r from-[#0099ff] to-[#0066ff] text-white p-3.5 sm:p-5 rounded-b-[20px] sm:rounded-b-[22px] shadow-md shadow-blue-500/15 relative flex flex-col justify-between shrink-0">
+                        <div>
+                            <!-- Header with Title and Territory Badge -->
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-xs sm:text-[13px] font-black tracking-wider text-white uppercase whitespace-nowrap">Vegetables</h3>
+                                <span id="totTerritoryLabel2" class="text-[9px] font-bold text-white bg-white/20 px-2 py-0.5 rounded-full border border-white/20 whitespace-nowrap shrink-0">Semua</span>
+                            </div>
+                            
+                            <!-- Main Qty Value -->
+                            <div class="mt-1.5 flex items-baseline gap-1.5">
+                                <span id="act-tot-2" class="text-2xl sm:text-[26px] font-black tracking-tight text-white tabular-nums">0</span>
+                                <span class="text-xs font-semibold text-white/80 unit-label-main">KG</span>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar Row with Percentage on Right -->
+                        <div class="my-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <div class="flex-1 bg-white/30 h-2 rounded-full overflow-hidden">
+                                    <div id="bar-tot-2" class="bg-white h-full rounded-full transition-all duration-700" style="width: 0%"></div>
+                                </div>
+                                <span id="badge-tot-2" class="text-xs font-black text-white shrink-0 tabular-nums">0%</span>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Target & Gap Row -->
+                        <div class="flex items-center justify-between text-[10px] font-semibold text-white/90 tabular-nums">
+                            <span>TARGET: <span id="com-tot-2" class="font-bold text-white">0</span> <span class="unit-label-short">KG</span></span>
+                            <span>GAP: <span id="gap-tot-2" class="font-bold text-white">0</span> <span class="unit-label-short">KG</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Product / Distributor Chart Content Body -->
+                    <div class="p-3.5 sm:p-5 pt-3 sm:pt-3.5 flex flex-col flex-1 justify-between">
+                        <!-- Dimension Subheader & Legend Row -->
+                        <div class="flex items-center justify-between gap-1.5 mb-2 shrink-0">
+                            <span id="dimSubtitle2" class="text-[11px] font-bold uppercase tracking-wide text-slate-500 whitespace-nowrap truncate">Per Produk</span>
+                            <div class="flex items-center gap-2 text-[10px] font-semibold text-slate-600 shrink-0">
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-[2px]" style="background-color: #0251b0;"></span> <span class="legend-target-short">Com</span></span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-[2px] border border-slate-300" style="background-color: #d1ff42;"></span> Act</span>
+                            </div>
+                        </div>
+
+                        <!-- Chart Canvas -->
+                        <div class="relative w-full h-[450px] sm:h-[255px] sm:flex-1">
+                            <canvas id="productChart2"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Register plugins
+        Chart.register(ChartDataLabels);
+
+        // Products for Fresh Corn & Vegetables
+        const freshCornProducts = [
+            ["MADU 59"],
+            ["HIBRIX 72"],
+            ["ANARA"],
+            ["REVA"],
+            ["LILAC"]
+        ];
+
+        const vegetableProducts = [
+            ["DEBY"],
+            ["NONA"],
+            ["TO 3919"],
+            ["SHIMA"],
+            ["AGNI"],
+            ["LAVANTA"],
+            ["GOGOR"],
+            ["HERRA"]
+        ];
+
+        // Fresh Corn Business Data (Volume KG)
+        const freshCornData = {
+            timur: {
+                commitment: [
+                    [220, 240, 250, 260], // MADU 59: 970
+                    [195, 210, 225, 235], // HIBRIX 72: 865
+                    [175, 185, 205, 215], // ANARA: 780
+                    [160, 170, 185, 195], // REVA: 710
+                    [110, 125, 135, 145]  // LILAC: 515
+                ],
+                actual: [
+                    [215, 250, 245, 275], // MADU 59: 985
+                    [200, 215, 220, 245], // HIBRIX 72: 880
+                    [180, 190, 200, 225], // ANARA: 795
+                    [155, 175, 190, 205], // REVA: 725
+                    [120, 130, 140, 145]  // LILAC: 535
+                ]
+            },
+            barat: {
+                commitment: [
+                    [200, 220, 235, 245], // MADU 59: 900
+                    [180, 195, 210, 225], // HIBRIX 72: 810
+                    [165, 175, 190, 200], // ANARA: 730
+                    [150, 160, 175, 185], // REVA: 670
+                    [155, 170, 180, 190]  // LILAC: 695
+                ],
+                actual: [
+                    [210, 230, 240, 255], // MADU 59: 935
+                    [185, 200, 215, 235], // HIBRIX 72: 835
+                    [170, 180, 195, 210], // ANARA: 755
+                    [155, 165, 180, 195], // REVA: 695
+                    [160, 175, 185, 200]  // LILAC: 720
+                ]
+            }
+        };
+
+        // Vegetables Business Data (Volume KG)
+        const vegetablesData = {
+            timur: {
+                commitment: [
+                    [190, 205, 200, 215], // DEBY: 810
+                    [185, 190, 200, 210], // NONA: 785
+                    [170, 180, 185, 195], // TO 3919: 730
+                    [200, 210, 215, 225], // SHIMA: 850
+                    [175, 185, 190, 200], // AGNI: 750
+                    [160, 170, 175, 185], // LAVANTA: 690
+                    [145, 150, 155, 160], // GOGOR: 610
+                    [135, 140, 145, 150]  // HERRA: 570
+                ],
+                actual: [
+                    [195, 210, 205, 220], // DEBY: 830
+                    [190, 195, 205, 215], // NONA: 805
+                    [175, 185, 190, 200], // TO 3919: 750
+                    [205, 215, 220, 230], // SHIMA: 870
+                    [180, 190, 195, 205], // AGNI: 770
+                    [165, 175, 180, 190], // LAVANTA: 710
+                    [150, 155, 160, 165], // GOGOR: 630
+                    [140, 145, 150, 155]  // HERRA: 590
+                ]
+            },
+            barat: {
+                commitment: [
+                    [195, 200, 205, 210], // DEBY: 810
+                    [180, 185, 195, 205], // NONA: 765
+                    [165, 175, 180, 190], // TO 3919: 710
+                    [200, 205, 215, 220], // SHIMA: 840
+                    [180, 185, 190, 195], // AGNI: 750
+                    [160, 165, 170, 180], // LAVANTA: 675
+                    [140, 145, 150, 160], // GOGOR: 595
+                    [130, 135, 140, 145]  // HERRA: 550
+                ],
+                actual: [
+                    [200, 205, 210, 215], // DEBY: 830
+                    [185, 190, 200, 210], // NONA: 785
+                    [170, 180, 185, 195], // TO 3919: 730
+                    [205, 210, 220, 225], // SHIMA: 860
+                    [185, 190, 195, 200], // AGNI: 770
+                    [165, 170, 175, 185], // LAVANTA: 695
+                    [145, 150, 155, 165], // GOGOR: 615
+                    [135, 140, 145, 150]  // HERRA: 570
+                ]
+            }
+        };
+
+        // Distributor Wise Business Data (Volume KG, aligned with Territory & Category totals)
+        const distributorList = [
+            { name: "PT TANI MAKMUR", territory: "timur", freshCorn: { com: 1180, act: 1215 }, vegetables: { com: 1720, act: 1785 } },
+            { name: "CV AGRO NUSANTARA", territory: "timur", freshCorn: { com: 1020, act: 1045 }, vegetables: { com: 1510, act: 1555 } },
+            { name: "PT SURYA BENIH", territory: "timur", freshCorn: { com: 890, act: 910 }, vegetables: { com: 1365, act: 1395 } },
+            { name: "UD SUMBER PANEN", territory: "timur", freshCorn: { com: 750, act: 750 }, vegetables: { com: 1200, act: 1220 } },
+            { name: "PT MITRA HIJAU", territory: "barat", freshCorn: { com: 1150, act: 1205 }, vegetables: { com: 1690, act: 1750 } },
+            { name: "CV BINTANG TANI", territory: "barat", freshCorn: { com: 985, act: 1020 }, vegetables: { com: 1485, act: 1530 } },
+            { name: "PT KARYA AGRI", territory: "barat", freshCorn: { com: 880, act: 910 }, vegetables: { com: 1330, act: 1365 } },
+            { name: "UD JAYA MAKMUR", territory: "barat", freshCorn: { com: 790, act: 805 }, vegetables: { com: 1190, act: 1210 } }
+        ];
+
+        const months = ["JANUARI", "FEBRUARI", "MARET", "APRIL", "MEI", "JUNI", "JULI", "AGUSTUS", "SEPTEMBER", "OKTOBER", "NOVEMBER", "DESEMBER"];
+        let currentMonthIdx = 7; // AGUSTUS
+        let currentYear = 2026;
+
+        let selectedTerritories = { timur: true, barat: true };
+        let currentTerritory = 'all';
+        let prod1Territory = 'all';
+        let prod2Territory = 'all';
+        let rightDimension = 'product'; // 'product' | 'distributor'
+        let distributorSort = 'volume'; // 'volume' | 'pct'
+
+        let selectedWeeks = [true, true, true, true];
+        let showTotal = false;
+
+        let weeklyChartInstance = null;
+        let productChartInstance = null;
+        let productChartInstance2 = null;
+        let currentTab = 'pog';
+
+        function switchTab(tab) {
+            currentTab = tab;
+            ['pog', 'activity', 'poplan'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (btn) {
+                    if (t === tab) {
+                        btn.className = "tab-btn px-2.5 sm:px-3.5 py-1.5 rounded-xl font-bold transition shadow-sm bg-blue-600 text-white whitespace-nowrap shrink-0";
+                    } else {
+                        btn.className = "tab-btn px-2.5 sm:px-3.5 py-1.5 rounded-xl font-semibold transition text-slate-600 hover:text-slate-900 hover:bg-white/60 whitespace-nowrap shrink-0";
+                    }
+                }
+            });
+            updateDashboard();
+        }
+
+
+
+        function changeMonth(delta) {
+            currentMonthIdx += delta;
+            if (currentMonthIdx < 0) {
+                currentMonthIdx = 11;
+                currentYear--;
+            } else if (currentMonthIdx > 11) {
+                currentMonthIdx = 0;
+                currentYear++;
+            }
+            updateDashboard();
+        }
+
+        // Tab-specific Datasets: POG (KG), PO PLAN (KG, distinct figures), ACTIVITY (Activity Counts)
+        const tabDatasets = {
+            pog: {
+                unitMain: 'KG',
+                unitShort: 'KG',
+                targetLabel: 'Commitment',
+                targetShort: 'Com',
+                metaText: '13 Produk · KG',
+                freshCorn: freshCornData,
+                vegetables: vegetablesData,
+                distributors: distributorList
+            },
+            poplan: {
+                unitMain: 'KG',
+                unitShort: 'KG',
+                targetLabel: 'PO Plan',
+                targetShort: 'Plan',
+                metaText: '13 Produk · PO Plan (KG)',
+                freshCorn: {
+                    timur: {
+                        commitment: [
+                            [260, 275, 290, 305], // MADU 59: 1130
+                            [230, 245, 260, 275], // HIBRIX 72: 1010
+                            [205, 220, 235, 245], // ANARA: 905
+                            [185, 195, 210, 220], // REVA: 810
+                            [145, 155, 170, 180]  // LILAC: 650
+                        ],
+                        actual: [
+                            [250, 280, 285, 295], // MADU 59: 1110
+                            [240, 250, 255, 280], // HIBRIX 72: 1025
+                            [210, 215, 240, 255], // ANARA: 920
+                            [180, 190, 205, 215], // REVA: 790
+                            [150, 165, 175, 185]  // LILAC: 675
+                        ]
+                    },
+                    barat: {
+                        commitment: [
+                            [245, 260, 275, 290], // MADU 59: 1070
+                            [215, 230, 245, 255], // HIBRIX 72: 945
+                            [195, 205, 220, 230], // ANARA: 850
+                            [175, 185, 195, 205], // REVA: 760
+                            [165, 175, 185, 195]  // LILAC: 720
+                        ],
+                        actual: [
+                            [255, 270, 285, 305], // MADU 59: 1115
+                            [220, 235, 240, 260], // HIBRIX 72: 955
+                            [190, 210, 225, 235], // ANARA: 860
+                            [180, 190, 200, 210], // REVA: 780
+                            [170, 180, 190, 200]  // LILAC: 740
+                        ]
+                    }
+                },
+                vegetables: {
+                    timur: {
+                        commitment: [
+                            [225, 235, 245, 255], // DEBY: 960
+                            [210, 220, 230, 240], // NONA: 900
+                            [190, 200, 210, 220], // TO 3919: 820
+                            [235, 245, 255, 265], // SHIMA: 1000
+                            [200, 210, 220, 230], // AGNI: 860
+                            [180, 190, 200, 210], // LAVANTA: 780
+                            [165, 175, 180, 190], // GOGOR: 710
+                            [150, 160, 170, 180]  // HERRA: 660
+                        ],
+                        actual: [
+                            [230, 240, 250, 260], // DEBY: 980
+                            [205, 225, 235, 245], // NONA: 910
+                            [195, 205, 215, 225], // TO 3919: 840
+                            [240, 250, 260, 275], // SHIMA: 1025
+                            [195, 215, 225, 235], // AGNI: 870
+                            [185, 195, 205, 215], // LAVANTA: 800
+                            [160, 170, 185, 195], // GOGOR: 710
+                            [155, 165, 175, 185]  // HERRA: 680
+                        ]
+                    },
+                    barat: {
+                        commitment: [
+                            [215, 225, 235, 245], // DEBY: 920
+                            [205, 215, 220, 230], // NONA: 870
+                            [185, 195, 205, 215], // TO 3919: 800
+                            [225, 235, 245, 255], // SHIMA: 960
+                            [195, 205, 215, 225], // AGNI: 840
+                            [175, 185, 195, 205], // LAVANTA: 760
+                            [160, 170, 175, 185], // GOGOR: 690
+                            [145, 155, 165, 175]  // HERRA: 640
+                        ],
+                        actual: [
+                            [220, 230, 240, 255], // DEBY: 945
+                            [200, 210, 225, 235], // NONA: 870
+                            [190, 200, 210, 220], // TO 3919: 820
+                            [230, 245, 250, 265], // SHIMA: 990
+                            [190, 200, 210, 220], // AGNI: 820
+                            [180, 190, 200, 210], // LAVANTA: 780
+                            [165, 175, 180, 190], // GOGOR: 710
+                            [150, 160, 170, 180]  // HERRA: 660
+                        ]
+                    }
+                },
+                distributors: [
+                    { name: "PT TANI MAKMUR", territory: "timur", freshCorn: { com: 1380, act: 1405 }, vegetables: { com: 1990, act: 2035 } },
+                    { name: "CV AGRO NUSANTARA", territory: "timur", freshCorn: { com: 1195, act: 1190 }, vegetables: { com: 1740, act: 1775 } },
+                    { name: "PT SURYA BENIH", territory: "timur", freshCorn: { com: 1040, act: 1045 }, vegetables: { com: 1570, act: 1595 } },
+                    { name: "UD SUMBER PANEN", territory: "timur", freshCorn: { com: 890, act: 880 }, vegetables: { com: 1390, act: 1410 } },
+                    { name: "PT MITRA HIJAU", territory: "barat", freshCorn: { com: 1320, act: 1365 }, vegetables: { com: 1930, act: 1975 } },
+                    { name: "CV BINTANG TANI", territory: "barat", freshCorn: { com: 1145, act: 1175 }, vegetables: { com: 1685, act: 1715 } },
+                    { name: "PT KARYA AGRI", territory: "barat", freshCorn: { com: 995, act: 1015 }, vegetables: { com: 1515, act: 1540 } },
+                    { name: "UD JAYA MAKMUR", territory: "barat", freshCorn: { com: 885, act: 895 }, vegetables: { com: 1350, act: 1365 } }
+                ]
+            },
+            activity: {
+                unitMain: 'Aktivitas',
+                unitShort: 'Akt',
+                targetLabel: 'Target',
+                targetShort: 'Tgt',
+                metaText: '13 Produk · Jumlah Aktivitas',
+                freshCorn: {
+                    timur: {
+                        commitment: [
+                            [6, 7, 8, 8], // MADU 59: 29
+                            [5, 6, 7, 7], // HIBRIX 72: 25
+                            [5, 5, 6, 6], // ANARA: 22
+                            [4, 5, 5, 6], // REVA: 20
+                            [4, 4, 5, 5]  // LILAC: 18
+                        ],
+                        actual: [
+                            [7, 8, 7, 9], // MADU 59: 31
+                            [6, 6, 7, 8], // HIBRIX 72: 27
+                            [5, 6, 6, 7], // ANARA: 24
+                            [4, 5, 6, 6], // REVA: 21
+                            [4, 5, 5, 5]  // LILAC: 19
+                        ]
+                    },
+                    barat: {
+                        commitment: [
+                            [6, 6, 7, 8], // MADU 59: 27
+                            [5, 6, 6, 7], // HIBRIX 72: 24
+                            [4, 5, 6, 6], // ANARA: 21
+                            [4, 4, 5, 5], // REVA: 18
+                            [4, 4, 5, 5]  // LILAC: 18
+                        ],
+                        actual: [
+                            [6, 7, 8, 8], // MADU 59: 29
+                            [5, 6, 7, 7], // HIBRIX 72: 25
+                            [5, 5, 6, 7], // ANARA: 23
+                            [4, 5, 5, 6], // REVA: 20
+                            [4, 4, 5, 5]  // LILAC: 18
+                        ]
+                    }
+                },
+                vegetables: {
+                    timur: {
+                        commitment: [
+                            [5, 6, 6, 7], // DEBY: 24
+                            [5, 5, 6, 6], // NONA: 22
+                            [4, 5, 5, 6], // TO 3919: 20
+                            [6, 6, 7, 7], // SHIMA: 26
+                            [5, 5, 6, 6], // AGNI: 22
+                            [4, 5, 5, 5], // LAVANTA: 19
+                            [4, 4, 5, 5], // GOGOR: 18
+                            [3, 4, 4, 5]  // HERRA: 16
+                        ],
+                        actual: [
+                            [6, 6, 7, 7], // DEBY: 26
+                            [5, 6, 6, 7], // NONA: 24
+                            [5, 5, 6, 6], // TO 3919: 22
+                            [6, 7, 7, 8], // SHIMA: 28
+                            [5, 6, 6, 6], // AGNI: 23
+                            [4, 5, 6, 5], // LAVANTA: 20
+                            [4, 5, 5, 5], // GOGOR: 19
+                            [4, 4, 5, 4]  // HERRA: 17
+                        ]
+                    },
+                    barat: {
+                        commitment: [
+                            [5, 5, 6, 7], // DEBY: 23
+                            [5, 5, 5, 6], // NONA: 21
+                            [4, 5, 5, 5], // TO 3919: 19
+                            [5, 6, 6, 7], // SHIMA: 24
+                            [5, 5, 5, 6], // AGNI: 21
+                            [4, 4, 5, 5], // LAVANTA: 18
+                            [4, 4, 4, 5], // GOGOR: 17
+                            [3, 4, 4, 4]  // HERRA: 15
+                        ],
+                        actual: [
+                            [5, 6, 6, 7], // DEBY: 24
+                            [5, 5, 6, 6], // NONA: 22
+                            [4, 5, 6, 5], // TO 3919: 20
+                            [6, 6, 7, 7], // SHIMA: 26
+                            [5, 6, 5, 6], // AGNI: 22
+                            [4, 5, 5, 5], // LAVANTA: 19
+                            [4, 4, 5, 5], // GOGOR: 18
+                            [3, 4, 4, 5]  // HERRA: 16
+                        ]
+                    }
+                },
+                distributors: [
+                    { name: "PT TANI MAKMUR", territory: "timur", freshCorn: { com: 35, act: 38 }, vegetables: { com: 50, act: 54 } },
+                    { name: "CV AGRO NUSANTARA", territory: "timur", freshCorn: { com: 30, act: 32 }, vegetables: { com: 44, act: 47 } },
+                    { name: "PT SURYA BENIH", territory: "timur", freshCorn: { com: 26, act: 28 }, vegetables: { com: 39, act: 42 } },
+                    { name: "UD SUMBER PANEN", territory: "timur", freshCorn: { com: 23, act: 24 }, vegetables: { com: 34, act: 36 } },
+                    { name: "PT MITRA HIJAU", territory: "barat", freshCorn: { com: 33, act: 36 }, vegetables: { com: 48, act: 51 } },
+                    { name: "CV BINTANG TANI", territory: "barat", freshCorn: { com: 28, act: 30 }, vegetables: { com: 41, act: 44 } },
+                    { name: "PT KARYA AGRI", territory: "barat", freshCorn: { com: 25, act: 26 }, vegetables: { com: 37, act: 39 } },
+                    { name: "UD JAYA MAKMUR", territory: "barat", freshCorn: { com: 22, act: 23 }, vegetables: { com: 32, act: 33 } }
+                ]
+            }
+        };
+
+        function getActiveTabConfig() {
+            return tabDatasets[currentTab] || tabDatasets.pog;
+        }
+
+        function updateTabLabelsUI() {
+            const cfg = getActiveTabConfig();
+            document.querySelectorAll('.unit-label-main').forEach(el => {
+                el.innerText = cfg.unitMain;
+            });
+            document.querySelectorAll('.unit-label-short').forEach(el => {
+                el.innerText = cfg.unitShort;
+            });
+            document.querySelectorAll('.legend-target-short').forEach(el => {
+                el.innerText = cfg.targetShort;
+            });
+            const prodMeta = document.getElementById('dimProductMeta');
+            if (prodMeta) {
+                prodMeta.innerText = cfg.metaText;
+            }
+            const legendContainer = document.getElementById('legendContainer');
+            if (legendContainer) {
+                legendContainer.innerHTML = `
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[3px] shadow-xs" style="background-color: #0251b0;"></span> ${cfg.targetLabel}</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[3px] border border-slate-300 shadow-xs" style="background-color: #d1ff42;"></span> ${cfg.actualLabel}</span>
+                `;
+            }
+        }
+
+        // Essential Core Aggregators for Fresh Corn & Vegetables
+        function getFreshCornData(territory) {
+            const numProds = freshCornProducts.length;
+            const fcData = getActiveTabConfig().freshCorn;
+            let prodCom = new Array(numProds).fill(0);
+            let prodAct = new Array(numProds).fill(0);
+
+            for (let p = 0; p < numProds; p++) {
+                for (let i = 0; i < 4; i++) {
+                    let cTimur = fcData.timur.commitment[p][i];
+                    let aTimur = fcData.timur.actual[p][i];
+                    let cBarat = fcData.barat.commitment[p][i];
+                    let aBarat = fcData.barat.actual[p][i];
+
+                    if (territory === 'all') {
+                        prodCom[p] += (cTimur + cBarat);
+                        prodAct[p] += (aTimur + aBarat);
+                    } else if (territory === 'timur') {
+                        prodCom[p] += cTimur;
+                        prodAct[p] += aTimur;
+                    } else if (territory === 'barat') {
+                        prodCom[p] += cBarat;
+                        prodAct[p] += aBarat;
+                    }
+                }
+            }
+            return { prodCom, prodAct };
+        }
+
+        function getVegetablesData(territory) {
+            const numProds = vegetableProducts.length;
+            const vegData = getActiveTabConfig().vegetables;
+            let prodCom = new Array(numProds).fill(0);
+            let prodAct = new Array(numProds).fill(0);
+
+            for (let p = 0; p < numProds; p++) {
+                for (let i = 0; i < 4; i++) {
+                    let cTimur = vegData.timur.commitment[p][i];
+                    let aTimur = vegData.timur.actual[p][i];
+                    let cBarat = vegData.barat.commitment[p][i];
+                    let aBarat = vegData.barat.actual[p][i];
+
+                    if (territory === 'all') {
+                        prodCom[p] += (cTimur + cBarat);
+                        prodAct[p] += (aTimur + aBarat);
+                    } else if (territory === 'timur') {
+                        prodCom[p] += cTimur;
+                        prodAct[p] += aTimur;
+                    } else if (territory === 'barat') {
+                        prodCom[p] += cBarat;
+                        prodAct[p] += aBarat;
+                    }
+                }
+            }
+            return { prodCom, prodAct };
+        }
+
+        function getDistributorChartData(category, territory) {
+            if (territory === 'none') {
+                return { labels: [], prodCom: [], prodAct: [], meta: [] };
+            }
+
+            const distList = getActiveTabConfig().distributors;
+            const filtered = distList
+                .filter(d => territory === 'all' || d.territory === territory)
+                .map(d => {
+                    const stats = d[category];
+                    const pct = stats.com > 0 ? Math.round((stats.act / stats.com) * 100) : 0;
+                    const gap = stats.act - stats.com;
+                    return {
+                        name: d.name,
+                        territory: d.territory === 'timur' ? 'Timur' : 'Barat',
+                        com: stats.com,
+                        act: stats.act,
+                        pct: pct,
+                        gap: gap
+                    };
+                });
+
+            filtered.sort((a, b) => {
+                if (distributorSort === 'pct') {
+                    const ratioA = a.com > 0 ? a.act / a.com : 0;
+                    const ratioB = b.com > 0 ? b.act / b.com : 0;
+                    if (Math.abs(ratioB - ratioA) > 0.0001) return ratioB - ratioA;
+                }
+                if (b.act !== a.act) return b.act - a.act;
+                return b.com - a.com;
+            });
+
+            return {
+                labels: filtered.map(item => [item.name]),
+                prodCom: filtered.map(item => item.com),
+                prodAct: filtered.map(item => item.act),
+                meta: filtered
+            };
+        }
+
+        function setRightDimension(dim) {
+            rightDimension = dim;
+            updateDimensionControlsUI();
+            updateProductChart1();
+            updateProductChart2();
+        }
+
+        function setDistributorSort(sortBy) {
+            distributorSort = sortBy;
+            updateDimensionControlsUI();
+            if (rightDimension === 'distributor') {
+                updateProductChart1();
+                updateProductChart2();
+            }
+        }
+
+        function updateDimensionControlsUI() {
+            const btnProduct = document.getElementById('btn-dim-product');
+            const btnDistributor = document.getElementById('btn-dim-distributor');
+            const activeClass = "flex-1 sm:flex-initial justify-center px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl font-bold transition bg-blue-600 text-white shadow-sm whitespace-nowrap shrink-0 flex items-center gap-1.5";
+            const inactiveClass = "flex-1 sm:flex-initial justify-center px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-xl font-semibold transition text-slate-600 hover:text-slate-900 whitespace-nowrap shrink-0 flex items-center gap-1.5";
+
+            if (btnProduct) btnProduct.className = rightDimension === 'product' ? activeClass : inactiveClass;
+            if (btnDistributor) btnDistributor.className = rightDimension === 'distributor' ? activeClass : inactiveClass;
+
+            const prodMeta = document.getElementById('dimProductMeta');
+            const distSort = document.getElementById('dimDistributorSort');
+            if (prodMeta && distSort) {
+                if (rightDimension === 'distributor') {
+                    prodMeta.classList.add('hidden');
+                    distSort.classList.remove('hidden');
+                } else {
+                    prodMeta.classList.remove('hidden');
+                    distSort.classList.add('hidden');
+                }
+            }
+
+            const btnSortVol = document.getElementById('btn-dist-sort-volume');
+            const btnSortPct = document.getElementById('btn-dist-sort-pct');
+            const sortActive = "flex-1 sm:flex-initial text-center px-2.5 py-1 sm:py-0.5 rounded-lg font-bold transition bg-blue-600 text-white shadow-sm whitespace-nowrap shrink-0";
+            const sortInactive = "flex-1 sm:flex-initial text-center px-2.5 py-1 sm:py-0.5 rounded-lg font-semibold transition text-slate-600 hover:text-slate-900 whitespace-nowrap shrink-0";
+            if (btnSortVol) btnSortVol.className = distributorSort === 'volume' ? sortActive : sortInactive;
+            if (btnSortPct) btnSortPct.className = distributorSort === 'pct' ? sortActive : sortInactive;
+
+            const sub1 = document.getElementById('dimSubtitle1');
+            const sub2 = document.getElementById('dimSubtitle2');
+            const labelText = rightDimension === 'distributor' ? 'Per Distributor' : 'Per Produk';
+            if (sub1) sub1.innerText = labelText;
+            if (sub2) sub2.innerText = labelText;
+        }
+
+        function getAggregatedData() {
+            const cfg = getActiveTabConfig();
+            const fcData = cfg.freshCorn;
+            const vegData = cfg.vegetables;
+            let comW = [0, 0, 0, 0];
+            let actW = [0, 0, 0, 0];
+            let timurComW = [0, 0, 0, 0];
+            let baratComW = [0, 0, 0, 0];
+            let timurActW = [0, 0, 0, 0];
+            let baratActW = [0, 0, 0, 0];
+
+            // 1. Fresh Corn
+            for (let p = 0; p < freshCornProducts.length; p++) {
+                for (let i = 0; i < 4; i++) {
+                    let cTimur = fcData.timur.commitment[p][i];
+                    let aTimur = fcData.timur.actual[p][i];
+                    let cBarat = fcData.barat.commitment[p][i];
+                    let aBarat = fcData.barat.actual[p][i];
+
+                    if (currentTerritory === 'all') {
+                        comW[i] += (cTimur + cBarat);
+                        actW[i] += (aTimur + aBarat);
+                        timurComW[i] += cTimur;
+                        baratComW[i] += cBarat;
+                        timurActW[i] += aTimur;
+                        baratActW[i] += aBarat;
+                    } else if (currentTerritory === 'timur') {
+                        comW[i] += cTimur;
+                        actW[i] += aTimur;
+                    } else if (currentTerritory === 'barat') {
+                        comW[i] += cBarat;
+                        actW[i] += aBarat;
+                    }
+                }
+            }
+
+            // 2. Vegetables
+            for (let p = 0; p < vegetableProducts.length; p++) {
+                for (let i = 0; i < 4; i++) {
+                    let cTimur = vegData.timur.commitment[p][i];
+                    let aTimur = vegData.timur.actual[p][i];
+                    let cBarat = vegData.barat.commitment[p][i];
+                    let aBarat = vegData.barat.actual[p][i];
+
+                    if (currentTerritory === 'all') {
+                        comW[i] += (cTimur + cBarat);
+                        actW[i] += (aTimur + aBarat);
+                        timurComW[i] += cTimur;
+                        baratComW[i] += cBarat;
+                        timurActW[i] += aTimur;
+                        baratActW[i] += aBarat;
+                    } else if (currentTerritory === 'timur') {
+                        comW[i] += cTimur;
+                        actW[i] += aTimur;
+                    } else if (currentTerritory === 'barat') {
+                        comW[i] += cBarat;
+                        actW[i] += aBarat;
+                    }
+                }
+            }
+
+            return { comW, actW, timurComW, baratComW, timurActW, baratActW };
+        }
+
+        function updateGradientCard(id, act, com, isCurrency) {
+            const actEl = document.getElementById(`act-${id}`);
+            const comEl = document.getElementById(`com-${id}`);
+            if (actEl) {
+                actEl.innerText = isCurrency ? ('Rp ' + act.toLocaleString('id-ID') + ' Jt') : act.toLocaleString('id-ID');
+            }
+            if (comEl) {
+                comEl.innerText = com.toLocaleString('id-ID');
+            }
+            
+            const gap = act - com;
+            const gapEl = document.getElementById(`gap-${id}`);
+            if (gapEl) {
+                gapEl.innerText = (gap >= 0 ? '+' : '') + gap.toLocaleString('id-ID');
+            }
+
+            const pct = com > 0 ? Math.round((act / com) * 100) : 0;
+            const badgeEl = document.getElementById(`badge-${id}`);
+            if (badgeEl) {
+                badgeEl.innerText = `${pct}%`;
+            }
+
+            const barEl = document.getElementById(`bar-${id}`);
+            if (barEl) {
+                barEl.style.width = `${Math.min(pct, 100)}%`;
+            }
+        }
+
+        function updateKPICard1() {
+            const p1 = getFreshCornData(prod1Territory);
+            const p1Com = p1.prodCom.reduce((a, b) => a + b, 0);
+            const p1Act = p1.prodAct.reduce((a, b) => a + b, 0);
+            updateGradientCard('tot-1', p1Act, p1Com, false);
+            updateTerritoryBadge('totTerritoryLabel1', prod1Territory);
+        }
+
+        function updateKPICard2() {
+            const p2 = getVegetablesData(prod2Territory);
+            const p2Com = p2.prodCom.reduce((a, b) => a + b, 0);
+            const p2Act = p2.prodAct.reduce((a, b) => a + b, 0);
+            updateGradientCard('tot-2', p2Act, p2Com, false);
+            updateTerritoryBadge('totTerritoryLabel2', prod2Territory);
+        }
+
+        function updateWeeklyKPICards(data) {
+            if (!data || !data.comW || !data.actW) return;
+
+            // 1. TOTAL: Full monthly data (angka total dalam satu bulan W1..W4)
+            const totCom = data.comW.reduce((acc, val) => acc + val, 0);
+            const totAct = data.actW.reduce((acc, val) => acc + val, 0);
+            updateGradientCard('kpi-total', totAct, totCom, false);
+
+            const tagTotal = document.getElementById('tag-kpi-total');
+            if (tagTotal) {
+                tagTotal.innerText = months[currentMonthIdx];
+            }
+
+            // 2. MTD (Month to Date): Selected week(s) data
+            const activeIndices = [];
+            selectedWeeks.forEach((isSelected, i) => {
+                if (isSelected) activeIndices.push(i);
+            });
+            const indices = activeIndices.length > 0 ? activeIndices : [0, 1, 2, 3];
+
+            const mtdCom = indices.reduce((acc, i) => acc + data.comW[i], 0);
+            const mtdAct = indices.reduce((acc, i) => acc + data.actW[i], 0);
+            updateGradientCard('kpi-mtd', mtdAct, mtdCom, false);
+
+            const tagMtd = document.getElementById('tag-kpi-mtd');
+            if (tagMtd) {
+                if (activeIndices.length === 4 || activeIndices.length === 0) {
+                    tagMtd.innerText = 'W1-W4';
+                } else {
+                    tagMtd.innerText = activeIndices.map(i => `W${i+1}`).join(',');
+                }
+            }
+
+            // 3. REMAINING (formerly ROY): Total dikurang MTD
+            const remCom = Math.max(0, totCom - mtdCom);
+            const remAct = Math.max(0, totAct - mtdAct);
+            updateGradientCard('kpi-roy', remAct, remCom, false);
+
+            const tagRoy = document.getElementById('tag-kpi-roy');
+            if (tagRoy) {
+                const remainingIndices = [0, 1, 2, 3].filter(i => !activeIndices.includes(i));
+                if (activeIndices.length === 0 || activeIndices.length === 4 || remainingIndices.length === 0) {
+                    tagRoy.innerText = '0 WEEK';
+                } else {
+                    tagRoy.innerText = remainingIndices.map(i => `W${i+1}`).join(',');
+                }
+            }
+        }
+
+        function updateTerritoryBadge(elemId, territory) {
+            const badge = document.getElementById(elemId);
+            if (!badge) return;
+            if (territory === 'all') {
+                badge.innerText = 'Timur & Barat';
+            } else if (territory === 'timur') {
+                badge.innerText = 'Timur';
+            } else if (territory === 'barat') {
+                badge.innerText = 'Barat';
+            } else {
+                badge.innerText = '-';
+            }
+            badge.className = 'text-[9px] font-bold text-white bg-white/20 px-2 py-0.5 rounded-full border border-white/20 whitespace-nowrap shrink-0';
+        }
+
+        function setProd1Territory(t) {
+            prod1Territory = t;
+            updateProductButtonsUI();
+            updateProductChart1();
+            updateKPICard1();
+        }
+
+        function setProd2Territory(t) {
+            prod2Territory = t;
+            updateProductButtonsUI();
+            updateProductChart2();
+            updateKPICard2();
+        }
+
+        function updateProductButtonsUI() {
+            ['all', 'timur', 'barat'].forEach(t => {
+                const btn1 = document.getElementById(`btn-p1-${t}`);
+                if (btn1) {
+                    btn1.className = prod1Territory === t 
+                        ? 'px-1.5 py-0.5 rounded-md font-bold transition bg-blue-600 text-white shadow-sm'
+                        : 'px-1.5 py-0.5 rounded-md font-medium transition text-slate-600 hover:text-slate-900';
+                }
+                const btn2 = document.getElementById(`btn-p2-${t}`);
+                if (btn2) {
+                    btn2.className = prod2Territory === t 
+                        ? 'px-1.5 py-0.5 rounded-md font-bold transition bg-blue-600 text-white shadow-sm'
+                        : 'px-1.5 py-0.5 rounded-md font-medium transition text-slate-600 hover:text-slate-900';
+                }
+            });
+        }
+
+        function toggleWeek(index) {
+            selectedWeeks[index] = !selectedWeeks[index];
+            updateWeekButtonsUI();
+            const data = getAggregatedData();
+            updateWeeklyChart(data);
+            updateWeeklyKPICards(data);
+        }
+
+        function toggleTotal() {
+            showTotal = !showTotal;
+            updateWeekButtonsUI();
+            const data = getAggregatedData();
+            updateWeeklyChart(data);
+            updateWeeklyKPICards(data);
+        }
+
+        function updateWeekButtonsUI() {
+            selectedWeeks.forEach((isSelected, idx) => {
+                const btn = document.getElementById(`btn-week-${idx}`);
+                if (!btn) return;
+                if (isSelected) {
+                    btn.className = "week-btn text-xs px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-xl font-bold transition bg-blue-600 text-white shadow-sm text-center whitespace-nowrap";
+                } else {
+                    btn.className = "week-btn text-xs px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-xl font-semibold transition text-slate-600 hover:text-slate-900 text-center whitespace-nowrap";
+                }
+            });
+
+            const totalBtn = document.getElementById('btn-total');
+            if (totalBtn) {
+                if (showTotal) {
+                    totalBtn.className = "week-btn text-xs px-2.5 py-1 rounded-lg font-bold transition bg-sky-500 text-white shadow-sm";
+                } else {
+                    totalBtn.className = "week-btn text-xs px-2.5 py-1 rounded-lg font-medium transition text-slate-500 hover:text-slate-800 bg-white border border-slate-200/80";
+                }
+            }
+        }
+
+        function updatePeriodTitle() {
+            const titleEl = document.getElementById('periodTitle');
+            if (!titleEl) return;
+            if (currentTerritory === 'barat') {
+                titleEl.innerHTML = `West - <span class="text-blue-600">Vegetables</span>`;
+            } else if (currentTerritory === 'timur') {
+                titleEl.innerHTML = `East - <span class="text-blue-600">Vegetables</span>`;
+            } else if (currentTerritory === 'none') {
+                titleEl.innerHTML = `Pilih Wilayah - <span class="text-blue-600">Vegetables</span>`;
+            } else {
+                titleEl.innerHTML = `Indonesia - <span class="text-blue-600">Vegetables</span>`;
+            }
+        }
+
+        function getEffectiveTerritory() {
+            if (selectedTerritories.timur && selectedTerritories.barat) return 'all';
+            if (selectedTerritories.timur) return 'timur';
+            if (selectedTerritories.barat) return 'barat';
+            return 'none';
+        }
+
+        function toggleTerritory(territory) {
+            selectedTerritories[territory] = !selectedTerritories[territory];
+            applySelectedTerritories();
+        }
+
+        function applySelectedTerritories() {
+            const territory = getEffectiveTerritory();
+            currentTerritory = territory;
+            prod1Territory = territory;
+            prod2Territory = territory;
+            updateProductButtonsUI();
+            updatePeriodTitle();
+
+            ['timur', 'barat'].forEach(t => {
+                const btn = document.getElementById(`btn-${t}`);
+                if (!btn) return;
+                if (selectedTerritories[t]) {
+                    btn.className = "territory-btn flex-1 sm:flex-initial text-center px-3 py-1.5 sm:py-1 rounded-xl font-semibold transition bg-blue-600 text-white shadow-sm whitespace-nowrap";
+                } else {
+                    btn.className = "territory-btn flex-1 sm:flex-initial text-center px-3 py-1.5 sm:py-1 rounded-xl font-semibold text-slate-600 hover:text-slate-900 transition whitespace-nowrap";
+                }
+            });
+
+            updateTabLabelsUI();
+            updateDashboard();
+        }
+
+        function setTerritory(territory) {
+            if (territory === 'all') {
+                selectedTerritories = { timur: true, barat: true };
+            } else if (territory === 'timur') {
+                selectedTerritories = { timur: true, barat: false };
+            } else if (territory === 'barat') {
+                selectedTerritories = { timur: false, barat: true };
+            } else {
+                selectedTerritories = { timur: false, barat: false };
+            }
+            applySelectedTerritories();
+        }
+
+        function updateWeeklyChart(data) {
+            const chartCanvas = document.getElementById('weeklyChart');
+            if (!chartCanvas) return;
+            const ctx = chartCanvas.getContext('2d');
+            
+            if(weeklyChartInstance) {
+                weeklyChartInstance.destroy();
+            }
+
+            const isMobile = window.innerWidth < 640;
+            const allWeekLabels = isMobile
+                ? ['W1', 'W2', 'W3', 'W4']
+                : ['Week 1 (W1)', 'Week 2 (W2)', 'Week 3 (W3)', 'Week 4 (W4)'];
+            const activeLabels = [];
+            const activeIndices = [];
+
+            selectedWeeks.forEach((isSelected, i) => {
+                if (isSelected) {
+                    activeLabels.push(allWeekLabels[i]);
+                    activeIndices.push(i);
+                }
+            });
+
+            const chartLabels = [...activeLabels];
+
+            let datasets = [];
+            let isStacked = (currentTerritory === 'all');
+
+            if(isStacked) {
+                const comTimurNom = activeIndices.map(i => data.timurComW[i]);
+                const comBaratNom = activeIndices.map(i => data.baratComW[i]);
+                const actTimurNom = activeIndices.map(i => data.timurActW[i]);
+                const actBaratNom = activeIndices.map(i => data.baratActW[i]);
+
+                const comTimurPct = [];
+                const comBaratPct = [];
+                const actTimurPct = [];
+                const actBaratPct = [];
+                const totalActualPct = [];
+                const actTimurVsComPct = [];
+                const actBaratVsComPct = [];
+
+                for (let k = 0; k < comTimurNom.length; k++) {
+                    const cT = comTimurNom[k];
+                    const cB = comBaratNom[k];
+                    const aT = actTimurNom[k];
+                    const aB = actBaratNom[k];
+                    const totalCom = cT + cB;
+                    const safeCom = totalCom > 0 ? totalCom : 1;
+
+                    const pctCT = totalCom > 0 ? (cT / safeCom) * 100 : 0;
+                    const pctCB = totalCom > 0 ? (cB / safeCom) * 100 : 0;
+                    const pctAT = totalCom > 0 ? (aT / safeCom) * 100 : 0;
+                    const pctAB = totalCom > 0 ? (aB / safeCom) * 100 : 0;
+                    const totAct = totalCom > 0 ? ((aT + aB) / safeCom) * 100 : 0;
+
+                    comTimurPct.push(Math.round(pctCT * 10) / 10);
+                    comBaratPct.push(Math.round(pctCB * 10) / 10);
+                    actTimurPct.push(Math.round(pctAT * 10) / 10);
+                    actBaratPct.push(Math.round(pctAB * 10) / 10);
+                    totalActualPct.push(Math.round(totAct * 10) / 10);
+
+                    // Achievement percentages per region vs their respective commitments
+                    const pTimur = cT > 0 ? Math.round(((aT / cT) * 100) * 10) / 10 : 0;
+                    const pBarat = cB > 0 ? Math.round(((aB / cB) * 100) * 10) / 10 : 0;
+                    actTimurVsComPct.push(pTimur);
+                    actBaratVsComPct.push(pBarat);
+                }
+
+                const cfgStacked = getActiveTabConfig();
+                const targetPrefix = currentTab === 'pog' ? 'Commit' : cfgStacked.targetLabel;
+                datasets = [
+                    {
+                        label: `${targetPrefix} Timur`,
+                        data: comTimurPct,
+                        rawNominals: comTimurNom,
+                        backgroundColor: '#0251b0', // User blue #0251b0 (Timur lebih terang)
+                        hoverBackgroundColor: '#023f8a',
+                        borderRadius: { topLeft: 0, topRight: 0, bottomLeft: 16, bottomRight: 16 },
+                        stack: 'commitment'
+                    },
+                    {
+                        label: `${targetPrefix} Barat`,
+                        data: comBaratPct,
+                        rawNominals: comBaratNom,
+                        totalNominals: comTimurNom.map((v, idx) => v + comBaratNom[idx]),
+                        backgroundColor: '#012b5e', // Deep Midnight Navy (Barat lebih gelap)
+                        hoverBackgroundColor: '#011e42',
+                        borderRadius: { topLeft: 16, topRight: 16, bottomLeft: 0, bottomRight: 0 },
+                        stack: 'commitment',
+                        isCommitTop: true
+                    },
+                    {
+                        label: 'Actual Timur',
+                        data: actTimurPct,
+                        rawNominals: actTimurNom,
+                        segmentPcts: actTimurVsComPct,
+                        backgroundColor: '#d1ff42', // User neon lime #d1ff42 (Timur lebih terang)
+                        hoverBackgroundColor: '#bde835',
+                        borderRadius: { topLeft: 0, topRight: 0, bottomLeft: 16, bottomRight: 16 },
+                        stack: 'actual'
+                    },
+                    {
+                        label: 'Actual Barat',
+                        data: actBaratPct,
+                        rawNominals: actBaratNom,
+                        segmentPcts: actBaratVsComPct,
+                        totalNominals: actTimurNom.map((v, idx) => v + actBaratNom[idx]),
+                        backgroundColor: '#a3e635', // Fresh vibrant Lime 400 (Barat lebih gelap dari #d1ff42, tapi tetap cerah)
+                        hoverBackgroundColor: '#84cc16',
+                        borderRadius: { topLeft: 16, topRight: 16, bottomLeft: 0, bottomRight: 0 },
+                        stack: 'actual',
+                        isActualTop: true,
+                        totalActualPcts: totalActualPct
+                    }
+                ];
+            } else {
+                const comNom = activeIndices.map(i => data.comW[i]);
+                const actNom = activeIndices.map(i => data.actW[i]);
+
+                const comPct = [];
+                const actPct = [];
+
+                for (let k = 0; k < comNom.length; k++) {
+                    const c = comNom[k];
+                    const a = actNom[k];
+                    const safeC = c > 0 ? c : 1;
+
+                    comPct.push(c > 0 ? 100 : 0);
+                    actPct.push(c > 0 ? Math.round(((a / safeC) * 100) * 10) / 10 : 0);
+                }
+
+                const isBarat = currentTerritory === 'barat';
+                const comColor = isBarat ? '#012b5e' : '#0251b0';
+                const actColor = isBarat ? '#a3e635' : '#d1ff42';
+
+                const cfg = getActiveTabConfig();
+                datasets = [
+                    {
+                        label: cfg.targetLabel,
+                        data: comPct,
+                        rawNominals: comNom,
+                        totalNominals: comNom,
+                        backgroundColor: comColor,
+                        borderRadius: { topLeft: 16, topRight: 16, bottomLeft: 16, bottomRight: 16 },
+                        isCommitTop: true
+                    },
+                    {
+                        label: 'Actual',
+                        data: actPct,
+                        rawNominals: actNom,
+                        totalNominals: actNom,
+                        backgroundColor: actColor,
+                        borderRadius: { topLeft: 16, topRight: 16, bottomLeft: 16, bottomRight: 16 },
+                        isActualTop: true,
+                        totalActualPcts: actPct
+                    }
+                ];
+            }
+
+            // Dynamically scale categoryPercentage according to selected week count
+            // This prevents gap between commitment and actual even when only 1 week is selected!
+            const numActiveWeeks = activeLabels.length;
+            let dynamicCategoryPercentage = 0.84;
+            if (numActiveWeeks === 1) {
+                dynamicCategoryPercentage = 0.28;
+            } else if (numActiveWeeks === 2) {
+                dynamicCategoryPercentage = 0.52;
+            } else if (numActiveWeeks === 3) {
+                dynamicCategoryPercentage = 0.70;
+            }
+
+            const tabCfg = getActiveTabConfig();
+            weeklyChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: chartLabels,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    categoryPercentage: dynamicCategoryPercentage,
+                    barPercentage: 1.0,
+                    layout: {
+                        padding: {
+                            top: isMobile ? 16 : 8
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            titleColor: '#f8fafc',
+                            bodyColor: '#cbd5e1',
+                            padding: 12,
+                            cornerRadius: 12,
+                            boxPadding: 4,
+                            usePointStyle: true,
+                            callbacks: {
+                                label: function(context) {
+                                    const rawNom = context.dataset.rawNominals ? context.dataset.rawNominals[context.dataIndex] : null;
+                                    const pct = context.raw;
+                                    if (rawNom !== null && rawNom !== undefined) {
+                                        return ` ${context.dataset.label}: ${pct}% (${rawNom.toLocaleString('id-ID')} ${tabCfg.unitShort})`;
+                                    }
+                                    return ` ${context.dataset.label}: ${pct}%`;
+                                },
+                                afterBody: function(contexts) {
+                                    if (!contexts || contexts.length === 0) return '';
+                                    const idx = contexts[0].dataIndex;
+                                    let actNom = 0;
+                                    let comNom = 0;
+                                    contexts.forEach(c => {
+                                        const ds = c.dataset;
+                                        if (ds.stack === 'actual' || ds.label === 'Actual') {
+                                            actNom += (ds.rawNominals ? ds.rawNominals[idx] : 0);
+                                        }
+                                        if (ds.stack === 'commitment' || ds.isCommitTop) {
+                                            comNom += (ds.rawNominals ? ds.rawNominals[idx] : 0);
+                                        }
+                                    });
+                                    if (comNom > 0) {
+                                        const totalPct = Math.round((actNom / comNom) * 1000) / 10;
+                                        const gap = actNom - comNom;
+                                        return ` Total Actual: ${totalPct}%\n Total Nilai: ${actNom.toLocaleString('id-ID')} / ${comNom.toLocaleString('id-ID')} ${tabCfg.unitShort}\n Gap: ${gap >= 0 ? '+' : ''}${gap.toLocaleString('id-ID')} ${tabCfg.unitShort}`;
+                                    }
+                                    return '';
+                                }
+                            }
+                        },
+                        datalabels: {
+                            labels: {
+                                // Value label inside top for every bar segment ("inside top, dan tampilkan semua")
+                                // With percentage underneath value for Actual Timur and Actual Barat
+                                segment: {
+                                    anchor: 'end',
+                                    align: 'bottom',
+                                    offset: isMobile ? 2 : 4,
+                                    color: function(context) {
+                                        const ds = context.dataset;
+                                        if (ds.stack === 'actual' || ds.label === 'Actual') {
+                                            return '#0f172a'; // High contrast dark text on lime
+                                        }
+                                        return '#ffffff'; // White text on blue
+                                    },
+                                    textStrokeColor: function(context) {
+                                        const ds = context.dataset;
+                                        if (ds.stack === 'actual' || ds.label === 'Actual') {
+                                            return 'rgba(255, 255, 255, 0.4)';
+                                        }
+                                        return 'rgba(15, 23, 42, 0.65)';
+                                    },
+                                    textStrokeWidth: function(context) {
+                                        const ds = context.dataset;
+                                        if (ds.stack === 'actual' || ds.label === 'Actual') {
+                                            return 1;
+                                        }
+                                        return isMobile ? 1.8 : 2.5;
+                                    },
+                                    font: { size: isMobile ? 8 : 10, weight: '700', lineHeight: 1.1 },
+                                    textAlign: 'center',
+                                    display: function(context) {
+                                        if (currentTerritory !== 'all') return false;
+                                        const raw = context.dataset.rawNominals ? context.dataset.rawNominals[context.dataIndex] : context.dataset.data[context.dataIndex];
+                                        return raw > 0;
+                                    },
+                                    formatter: function(value, context) {
+                                        const raw = context.dataset.rawNominals ? context.dataset.rawNominals[context.dataIndex] : value;
+                                        if (!raw || raw <= 0) return '';
+                                        if (currentTerritory === 'all' && context.dataset.segmentPcts) {
+                                            const segPct = context.dataset.segmentPcts[context.dataIndex];
+                                            if (segPct !== undefined && segPct !== null) {
+                                                return [raw.toLocaleString('id-ID'), `${segPct}%`];
+                                            }
+                                        }
+                                        return raw.toLocaleString('id-ID');
+                                    }
+                                },
+                                // Overall total outside top ("outside top untuk total keseluruhan") with total percentage underneath actual
+                                total: {
+                                    anchor: 'end',
+                                    align: 'top',
+                                    offset: isMobile ? 2 : 4,
+                                    display: function(context) {
+                                        return !!(context.dataset.isCommitTop || context.dataset.isActualTop);
+                                    },
+                                    color: '#0f172a',
+                                    font: { size: isMobile ? 8.5 : 10, weight: '800', lineHeight: 1.1 },
+                                    textAlign: 'center',
+                                    formatter: function(value, context) {
+                                        const tot = context.dataset.totalNominals ? context.dataset.totalNominals[context.dataIndex] : (context.dataset.rawNominals ? context.dataset.rawNominals[context.dataIndex] : 0);
+                                        if (context.dataset.isActualTop && context.dataset.totalActualPcts) {
+                                            const totalPct = context.dataset.totalActualPcts[context.dataIndex];
+                                            const pctStr = `${Math.round(totalPct * 10) / 10}%`;
+                                            return tot > 0 ? [tot.toLocaleString('id-ID'), pctStr] : '';
+                                        }
+                                        if (context.dataset.isCommitTop) {
+                                            return tot > 0 ? tot.toLocaleString('id-ID') : '';
+                                        }
+                                        return '';
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            border: { display: false },
+                            ticks: { color: '#475569', font: { size: isMobile ? 10 : 11, weight: '600' } }
+                        },
+                        y: {
+                            display: false,
+                            min: 0,
+                            suggestedMax: isMobile ? 148 : 140
+                        }
+                    }
+                }
+            });
+        }
+
+        function formatChartYLabel(rawLabel, isMobile) {
+            const text = Array.isArray(rawLabel) ? rawLabel.join(' ') : String(rawLabel);
+            if (isMobile) {
+                return text;
+            }
+            return Array.isArray(rawLabel) ? rawLabel : [text];
+        }
+
+        function renderProductChart(canvasId, currentInst, territory, labels, dataGetter, setInst, isRevenue) {
+            const chartCanvas = document.getElementById(canvasId);
+            if (!chartCanvas) return;
+            const ctx = chartCanvas.getContext('2d');
+            const isMobile = window.innerWidth < 640;
+            
+            const result = dataGetter(territory);
+            const rawLabels = result.labels || labels || [];
+            const chartLabels = rawLabels.map(lbl => formatChartYLabel(lbl, isMobile));
+            const flatLabels = rawLabels.map(lbl => Array.isArray(lbl) ? lbl.join(' ') : String(lbl));
+            const prodCom = result.prodCom;
+            const prodAct = result.prodAct;
+            const itemMeta = result.meta || null;
+
+            const wrapperEl = chartCanvas.parentElement;
+            if (wrapperEl) {
+                if (isMobile) {
+                    const rowCount = Math.max(1, flatLabels.length);
+                    wrapperEl.style.height = `${rowCount * 54 + 18}px`;
+                } else {
+                    wrapperEl.style.height = '';
+                }
+            }
+
+            if(currentInst) {
+                currentInst.destroy();
+            }
+
+            const mobileTopLabelsPlugin = {
+                id: 'mobileTopLabels',
+                afterDatasetsDraw(chart) {
+                    if (!isMobile) return;
+                    const meta0 = chart.getDatasetMeta(0);
+                    if (!meta0 || !meta0.data || meta0.data.length === 0) return;
+                    const chartCtx = chart.ctx;
+                    const chartArea = chart.chartArea;
+                    chartCtx.save();
+                    chartCtx.font = "700 9.5px 'Inter', -apple-system, BlinkMacSystemFont, sans-serif";
+                    chartCtx.fillStyle = '#334155';
+                    chartCtx.textAlign = 'left';
+                    chartCtx.textBaseline = 'bottom';
+
+                    for (let i = 0; i < meta0.data.length; i++) {
+                        const bar0 = meta0.data[i];
+                        const labelStr = flatLabels[i];
+                        if (!bar0 || !labelStr) continue;
+                        const textY = bar0.y - (bar0.height / 2) - 4;
+                        const textX = chartArea.left + 2;
+                        if (itemMeta && itemMeta[i]) {
+                            chartCtx.fillText(labelStr, textX, textY);
+                            const nameW = chartCtx.measureText(labelStr).width;
+                            chartCtx.save();
+                            chartCtx.font = "600 8.5px 'Inter', -apple-system, BlinkMacSystemFont, sans-serif";
+                            chartCtx.fillStyle = '#94a3b8';
+                            chartCtx.fillText(` · ${itemMeta[i].territory}`, textX + nameW, textY);
+                            chartCtx.restore();
+                        } else {
+                            chartCtx.fillText(labelStr, textX, textY);
+                        }
+                    }
+                    chartCtx.restore();
+                }
+            };
+
+            const tabCfg = getActiveTabConfig();
+            const newInst = new Chart(ctx, {
+                type: 'bar',
+                plugins: [mobileTopLabelsPlugin],
+                data: {
+                    labels: chartLabels,
+                    datasets: [
+                        {
+                            label: tabCfg.targetLabel,
+                            data: prodCom,
+                            backgroundColor: '#0251b0', // Biru
+                            hoverBackgroundColor: '#023f8a',
+                            borderRadius: isMobile ? 5 : 6
+                        },
+                        {
+                            label: 'Actual',
+                            data: prodAct,
+                            backgroundColor: '#d1ff42', // Lime
+                            hoverBackgroundColor: '#bde835',
+                            borderRadius: isMobile ? 5 : 6
+                        }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    categoryPercentage: isMobile ? 0.54 : 0.8,
+                    barPercentage: isMobile ? 0.84 : 0.9,
+                    layout: {
+                        padding: {
+                            top: isMobile ? 14 : 0,
+                            left: isMobile ? 2 : 0,
+                            right: isMobile ? 40 : 38
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            titleColor: '#f8fafc',
+                            bodyColor: '#cbd5e1',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                title: function(contexts) {
+                                    if (!contexts || contexts.length === 0) return '';
+                                    const idx = contexts[0].dataIndex;
+                                    const baseTitle = flatLabels[idx] || '';
+                                    if (itemMeta && itemMeta[idx]) {
+                                        return `${baseTitle} (${itemMeta[idx].territory})`;
+                                    }
+                                    return baseTitle;
+                                },
+                                label: function(context) {
+                                    return ` ${context.dataset.label}: ${context.raw.toLocaleString('id-ID')} ${tabCfg.unitMain}`;
+                                },
+                                afterBody: function(contexts) {
+                                    if (!contexts || contexts.length === 0) return '';
+                                    const idx = contexts[0].dataIndex;
+                                    const com = prodCom[idx] || 0;
+                                    const act = prodAct[idx] || 0;
+                                    if (com > 0) {
+                                        const pct = Math.round((act / com) * 100);
+                                        const gap = act - com;
+                                        return ` Pencapaian: ${pct}% · Gap: ${gap >= 0 ? '+' : ''}${gap.toLocaleString('id-ID')} ${tabCfg.unitShort}`;
+                                    }
+                                    return '';
+                                }
+                            }
+                        },
+                        datalabels: {
+                            labels: {
+                                outsideValue: {
+                                    anchor: 'end',
+                                    align: 'right',
+                                    offset: isMobile ? 3 : 4,
+                                    color: function(context) {
+                                        return context.dataset.label === 'Actual' ? '#0f172a' : '#475569';
+                                    },
+                                    font: function(context) {
+                                        return {
+                                            size: isMobile ? 8.5 : 9,
+                                            weight: context.dataset.label === 'Actual' ? '800' : '700'
+                                        };
+                                    },
+                                    formatter: function(value) {
+                                        if (!value || value <= 0) return '';
+                                        return value.toLocaleString('id-ID');
+                                    }
+                                },
+                                insidePct: {
+                                    anchor: 'end',
+                                    align: 'left',
+                                    offset: isMobile ? 4 : 6,
+                                    display: function(context) {
+                                        if (context.dataset.label !== 'Actual') return false;
+                                        const val = context.dataset.data?.[context.dataIndex] || 0;
+                                        const comVal = context.chart.data.datasets[0]?.data?.[context.dataIndex] || 0;
+                                        return val > 0 && comVal > 0;
+                                    },
+                                    color: '#0f172a',
+                                    font: {
+                                        size: isMobile ? 8.5 : 9,
+                                        weight: '800'
+                                    },
+                                    formatter: function(value, context) {
+                                        if (!value || value <= 0) return '';
+                                        const comVal = context.chart.data.datasets[0]?.data?.[context.dataIndex] || 0;
+                                        if (comVal > 0) {
+                                            const pct = Math.round((value / comVal) * 100);
+                                            return `${pct}%`;
+                                        }
+                                        return '';
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            display: false
+                        },
+                        y: {
+                            display: !isMobile,
+                            grid: { display: false },
+                            ticks: { 
+                                color: '#334155', 
+                                font: { size: 9, weight: '700' },
+                                lineHeight: 1.15
+                            }
+                        }
+                    }
+                }
+            });
+
+            setInst(newInst);
+        }
+
+        function updateProductChart1() {
+            if (rightDimension === 'distributor') {
+                renderProductChart('productChart', productChartInstance, prod1Territory, null, (t) => getDistributorChartData('freshCorn', t), (inst) => { productChartInstance = inst; }, false);
+            } else {
+                renderProductChart('productChart', productChartInstance, prod1Territory, freshCornProducts, getFreshCornData, (inst) => { productChartInstance = inst; }, false);
+            }
+        }
+
+        function updateProductChart2() {
+            if (rightDimension === 'distributor') {
+                renderProductChart('productChart2', productChartInstance2, prod2Territory, null, (t) => getDistributorChartData('vegetables', t), (inst) => { productChartInstance2 = inst; }, false);
+            } else {
+                renderProductChart('productChart2', productChartInstance2, prod2Territory, vegetableProducts, getVegetablesData, (inst) => { productChartInstance2 = inst; }, false);
+            }
+        }
+
+        function updateDashboard() {
+            updateTabLabelsUI();
+            const data = getAggregatedData();
+
+            updateKPICard1();
+            updateKPICard2();
+
+            updateWeeklyChart(data);
+            updateWeeklyKPICards(data);
+            updateProductChart1();
+            updateProductChart2();
+        }
+
+        let lastBreakpointMobile = window.innerWidth < 640;
+        let resizeTimer = null;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function() {
+                const nowMobile = window.innerWidth < 640;
+                if (nowMobile !== lastBreakpointMobile) {
+                    lastBreakpointMobile = nowMobile;
+                    updateDashboard();
+                }
+            }, 150);
+        });
+
+        function initDashboard() {
+            updateWeekButtonsUI();
+            updateProductButtonsUI();
+            updateDimensionControlsUI();
+            applySelectedTerritories();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initDashboard);
+        } else {
+            initDashboard();
+        }
+        window.onload = function() {
+            initDashboard();
+        };
+    </script>
+</body>
+</html>
