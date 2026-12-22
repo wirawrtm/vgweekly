@@ -61,64 +61,64 @@
 <body class="bg-gradient-to-b from-[#e4edfb] via-[#f1f5fb] to-[#e9eff8] sm:bg-none sm:bg-[#f0f4f9] text-slate-800 min-h-screen flex flex-col p-3 sm:p-5 gap-3.5 sm:gap-4 overflow-x-hidden">
 
     <!-- TOP HEADER CARD: MOBILE EXECUTIVE DARK HERO / DESKTOP CLEAN WHITE BAR -->
-    <header class="relative overflow-hidden bg-gradient-to-br from-[#06183b] via-[#0a2d6e] to-[#0251b0] sm:bg-none sm:bg-white rounded-[24px] sm:rounded-[26px] p-4 sm:p-5 shadow-[0_18px_38px_-12px_rgba(2,81,176,0.42)] sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] sm:border sm:border-slate-100 shrink-0">
+    <header class="relative overflow-hidden bg-gradient-to-br from-[#06183b] via-[#0a2d6e] to-[#0251b0] sm:bg-none sm:bg-white rounded-[28px] sm:rounded-[30px] p-3 sm:p-4 shadow-[0_18px_38px_-12px_rgba(2,81,176,0.42)] sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] sm:border sm:border-slate-100 shrink-0">
         <!-- Ambient Radial Glow (Mobile Only) -->
         <div aria-hidden="true" class="sm:hidden pointer-events-none absolute -top-16 -right-12 w-48 h-48 rounded-full bg-[#38bdf8]/25 blur-2xl"></div>
         <div aria-hidden="true" class="sm:hidden pointer-events-none absolute -bottom-16 -left-10 w-40 h-40 rounded-full bg-[#d1ff42]/15 blur-2xl"></div>
 
         <!-- Mobile: 2 tidy rows; Desktop: single row -->
-        <div class="relative z-10 flex flex-col lg:flex-row lg:flex-wrap lg:items-center gap-3 sm:gap-3.5 lg:gap-4">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:flex-wrap lg:items-center gap-2 sm:gap-3 lg:gap-3.5">
             <!-- Row 1 (Mobile): Title + Nav Menu Tabs -->
-            <div class="flex flex-wrap items-center justify-between lg:justify-start gap-2.5 sm:gap-4 w-full lg:w-auto">
+            <div class="flex flex-wrap items-center justify-between lg:justify-start gap-2 sm:gap-3.5 w-full lg:w-auto">
                 <div class="flex items-center shrink-0">
-                    <h1 id="periodTitle" class="text-[19px] sm:text-2xl font-extrabold text-white sm:text-slate-900 tracking-tight select-none whitespace-nowrap">
+                    <h1 id="periodTitle" class="text-[18px] sm:text-xl font-extrabold text-white sm:text-slate-900 tracking-tight select-none whitespace-nowrap">
                         Indonesia - <span class="text-[#d1ff42] sm:text-blue-600">Vegetables</span>
                     </h1>
                 </div>
 
-                <div class="h-7 w-[1px] bg-slate-200 hidden lg:block"></div>
+                <div class="h-6 w-[1px] bg-slate-200 hidden lg:block"></div>
 
                 <!-- Navigation Menu Tabs: POG, ACTIVITY, PO PLAN -->
-                <div class="flex items-center gap-1 bg-white/[0.12] sm:bg-slate-100/90 backdrop-blur-md p-1 rounded-2xl border border-white/15 sm:border-slate-200/70 text-[11px] sm:text-xs font-medium w-full sm:w-auto justify-between sm:justify-start shrink-0">
-                    <button onclick="switchTab('pog')" id="tab-pog" class="tab-btn tap-press flex-1 sm:flex-initial min-h-[38px] sm:min-h-0 px-2.5 sm:px-3.5 py-1.5 rounded-xl font-extrabold transition shadow-sm bg-[#d1ff42] text-slate-950 sm:bg-blue-600 sm:text-white whitespace-nowrap shrink-0">
+                <div class="flex items-center gap-0.5 sm:gap-1 bg-white/[0.12] sm:bg-slate-100/90 backdrop-blur-md p-0.5 sm:p-1 rounded-full border border-white/15 sm:border-slate-200/70 text-[10.5px] sm:text-[11px] font-medium w-full sm:w-auto justify-between sm:justify-start shrink-0">
+                    <button onclick="switchTab('pog')" id="tab-pog" class="tab-btn tap-press flex-1 sm:flex-initial min-h-[28px] sm:min-h-0 px-2 sm:px-3 py-1 rounded-full font-extrabold transition shadow-sm bg-[#d1ff42] text-slate-950 sm:bg-blue-600 sm:text-white whitespace-nowrap shrink-0">
                         POG
                     </button>
-                    <button onclick="switchTab('activity')" id="tab-activity" class="tab-btn tap-press flex-1 sm:flex-initial min-h-[38px] sm:min-h-0 px-2.5 sm:px-3.5 py-1.5 rounded-xl font-semibold transition text-white/80 hover:text-white hover:bg-white/10 sm:text-slate-600 sm:hover:text-slate-900 sm:hover:bg-white/60 whitespace-nowrap shrink-0">
+                    <button onclick="switchTab('activity')" id="tab-activity" class="tab-btn tap-press flex-1 sm:flex-initial min-h-[28px] sm:min-h-0 px-2 sm:px-3 py-1 rounded-full font-semibold transition text-white/80 hover:text-white hover:bg-white/10 sm:text-slate-600 sm:hover:text-slate-900 sm:hover:bg-white/60 whitespace-nowrap shrink-0">
                         ACTIVITY
                     </button>
-                    <button onclick="switchTab('poplan')" id="tab-poplan" class="tab-btn tap-press flex-1 sm:flex-initial min-h-[38px] sm:min-h-0 px-2.5 sm:px-3.5 py-1.5 rounded-xl font-semibold transition text-white/80 hover:text-white hover:bg-white/10 sm:text-slate-600 sm:hover:text-slate-900 sm:hover:bg-white/60 whitespace-nowrap shrink-0">
+                    <button onclick="switchTab('poplan')" id="tab-poplan" class="tab-btn tap-press flex-1 sm:flex-initial min-h-[28px] sm:min-h-0 px-2 sm:px-3 py-1 rounded-full font-semibold transition text-white/80 hover:text-white hover:bg-white/10 sm:text-slate-600 sm:hover:text-slate-900 sm:hover:bg-white/60 whitespace-nowrap shrink-0">
                         PO PLAN
                     </button>
                 </div>
             </div>
 
-            <div class="h-7 w-[1px] bg-slate-200 hidden lg:block"></div>
+            <div class="h-6 w-[1px] bg-slate-200 hidden lg:block"></div>
 
             <!-- Row 2 (Mobile): Global Territory Filter + Week Filter -->
-            <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3.5 lg:gap-4 w-full lg:w-auto">
+            <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-1.5 sm:gap-3 lg:gap-3.5 w-full lg:w-auto">
                 <!-- Global Territory Filter -->
-                <div class="flex items-center justify-between sm:justify-start gap-1.5 bg-white/10 sm:bg-slate-100/90 backdrop-blur-md p-1 rounded-2xl border border-white/15 sm:border-slate-200/70 text-xs font-medium w-full sm:w-auto">
-                    <span class="text-[11px] text-blue-100/90 sm:text-slate-500 font-semibold px-2.5 sm:px-2 flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                <div class="flex items-center justify-between sm:justify-start gap-1 bg-white/10 sm:bg-slate-100/90 backdrop-blur-md p-0.5 sm:p-1 rounded-full border border-white/15 sm:border-slate-200/70 text-[10.5px] sm:text-[11px] font-medium w-full sm:w-auto">
+                    <span class="text-[10px] sm:text-[11px] text-blue-100/90 sm:text-slate-500 font-semibold px-2 flex items-center gap-1 whitespace-nowrap shrink-0">
                         <i class="fa-solid fa-location-dot text-[#d1ff42] sm:text-slate-400"></i> Wilayah
                     </span>
-                    <div class="flex items-center gap-1 flex-1 sm:flex-initial">
-                        <button onclick="toggleTerritory('timur')" id="btn-timur" class="territory-btn tap-press flex-1 sm:flex-initial min-h-[38px] sm:min-h-0 text-center px-3 py-1.5 sm:py-1 rounded-xl font-bold transition bg-white text-[#06183b] sm:bg-blue-600 sm:text-white shadow-sm whitespace-nowrap">Timur</button>
-                        <button onclick="toggleTerritory('barat')" id="btn-barat" class="territory-btn tap-press flex-1 sm:flex-initial min-h-[38px] sm:min-h-0 text-center px-3 py-1.5 sm:py-1 rounded-xl font-bold transition bg-white text-[#06183b] sm:bg-blue-600 sm:text-white shadow-sm whitespace-nowrap">Barat</button>
+                    <div class="flex items-center gap-0.5 sm:gap-1 flex-1 sm:flex-initial">
+                        <button onclick="toggleTerritory('timur')" id="btn-timur" class="territory-btn tap-press flex-1 sm:flex-initial min-h-[28px] sm:min-h-0 text-center px-2.5 py-1 sm:py-0.5 rounded-full font-bold transition bg-white text-[#06183b] sm:bg-blue-600 sm:text-white shadow-sm whitespace-nowrap">Timur</button>
+                        <button onclick="toggleTerritory('barat')" id="btn-barat" class="territory-btn tap-press flex-1 sm:flex-initial min-h-[28px] sm:min-h-0 text-center px-2.5 py-1 sm:py-0.5 rounded-full font-bold transition bg-white text-[#06183b] sm:bg-blue-600 sm:text-white shadow-sm whitespace-nowrap">Barat</button>
                     </div>
                 </div>
 
-                <div class="h-7 w-[1px] bg-slate-200 hidden lg:block"></div>
+                <div class="h-6 w-[1px] bg-slate-200 hidden lg:block"></div>
 
                 <!-- Week Toggle Filter Buttons -->
-                <div class="flex items-center justify-between sm:justify-start gap-1.5 bg-white/10 sm:bg-slate-100/90 backdrop-blur-md p-1 rounded-2xl border border-white/15 sm:border-slate-200/70 text-xs font-medium w-full sm:w-auto">
-                    <span class="text-[11px] text-blue-100/90 sm:text-slate-500 font-semibold px-2.5 sm:px-2 flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                <div class="flex items-center justify-between sm:justify-start gap-1 bg-white/10 sm:bg-slate-100/90 backdrop-blur-md p-0.5 sm:p-1 rounded-full border border-white/15 sm:border-slate-200/70 text-[10.5px] sm:text-[11px] font-medium w-full sm:w-auto">
+                    <span class="text-[10px] sm:text-[11px] text-blue-100/90 sm:text-slate-500 font-semibold px-2 flex items-center gap-1 whitespace-nowrap shrink-0">
                         <i class="fa-solid fa-calendar-week text-[#d1ff42] sm:text-slate-400"></i> Week
                     </span>
-                    <div class="grid grid-cols-4 sm:flex items-center gap-1 flex-1 sm:flex-initial">
-                        <button onclick="toggleWeek(0)" id="btn-week-0" title="Toggle Week 1" class="week-btn tap-press min-h-[38px] sm:min-h-0 text-xs px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-xl font-bold transition bg-white text-[#06183b] sm:bg-blue-600 sm:text-white shadow-sm text-center whitespace-nowrap">W1</button>
-                        <button onclick="toggleWeek(1)" id="btn-week-1" title="Toggle Week 2" class="week-btn tap-press min-h-[38px] sm:min-h-0 text-xs px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-xl font-bold transition bg-white text-[#06183b] sm:bg-blue-600 sm:text-white shadow-sm text-center whitespace-nowrap">W2</button>
-                        <button onclick="toggleWeek(2)" id="btn-week-2" title="Toggle Week 3" class="week-btn tap-press min-h-[38px] sm:min-h-0 text-xs px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-xl font-bold transition bg-white text-[#06183b] sm:bg-blue-600 sm:text-white shadow-sm text-center whitespace-nowrap">W3</button>
-                        <button onclick="toggleWeek(3)" id="btn-week-3" title="Toggle Week 4" class="week-btn tap-press min-h-[38px] sm:min-h-0 text-xs px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-xl font-bold transition bg-white text-[#06183b] sm:bg-blue-600 sm:text-white shadow-sm text-center whitespace-nowrap">W4</button>
+                    <div class="grid grid-cols-4 sm:flex items-center gap-0.5 sm:gap-1 flex-1 sm:flex-initial">
+                        <button onclick="toggleWeek(0)" id="btn-week-0" title="Toggle Week 1" class="week-btn tap-press min-h-[28px] sm:min-h-0 text-[10.5px] sm:text-[11px] px-1.5 sm:px-2 py-1 sm:py-0.5 rounded-full font-bold transition bg-white text-[#06183b] sm:bg-blue-600 sm:text-white shadow-sm text-center whitespace-nowrap">W1</button>
+                        <button onclick="toggleWeek(1)" id="btn-week-1" title="Toggle Week 2" class="week-btn tap-press min-h-[28px] sm:min-h-0 text-[10.5px] sm:text-[11px] px-1.5 sm:px-2 py-1 sm:py-0.5 rounded-full font-bold transition bg-white text-[#06183b] sm:bg-blue-600 sm:text-white shadow-sm text-center whitespace-nowrap">W2</button>
+                        <button onclick="toggleWeek(2)" id="btn-week-2" title="Toggle Week 3" class="week-btn tap-press min-h-[28px] sm:min-h-0 text-[10.5px] sm:text-[11px] px-1.5 sm:px-2 py-1 sm:py-0.5 rounded-full font-bold transition bg-white text-[#06183b] sm:bg-blue-600 sm:text-white shadow-sm text-center whitespace-nowrap">W3</button>
+                        <button onclick="toggleWeek(3)" id="btn-week-3" title="Toggle Week 4" class="week-btn tap-press min-h-[28px] sm:min-h-0 text-[10.5px] sm:text-[11px] px-1.5 sm:px-2 py-1 sm:py-0.5 rounded-full font-bold transition bg-white text-[#06183b] sm:bg-blue-600 sm:text-white shadow-sm text-center whitespace-nowrap">W4</button>
                     </div>
                 </div>
             </div>
@@ -244,7 +244,7 @@
             </div>
 
             <!-- Full-width Weekly Bar Chart -->
-            <div class="relative w-full h-[250px] sm:h-[300px] flex-1 bg-slate-50/70 sm:bg-transparent rounded-2xl sm:rounded-none p-2 sm:p-0 border border-slate-100 sm:border-0">
+            <div class="relative w-full h-[350px] sm:h-[300px] sm:flex-1 bg-slate-50/70 sm:bg-transparent rounded-2xl sm:rounded-none p-2.5 sm:p-0 border border-slate-100 sm:border-0">
                 <canvas id="weeklyChart"></canvas>
             </div>
         </section>
@@ -567,9 +567,9 @@
                 const btn = document.getElementById(`tab-${t}`);
                 if (btn) {
                     if (t === tab) {
-                        btn.className = "tab-btn tap-press flex-1 sm:flex-initial min-h-[38px] sm:min-h-0 px-2.5 sm:px-3.5 py-1.5 rounded-xl font-extrabold transition shadow-sm bg-[#d1ff42] text-slate-950 sm:bg-blue-600 sm:text-white whitespace-nowrap shrink-0";
+                        btn.className = "tab-btn tap-press flex-1 sm:flex-initial min-h-[28px] sm:min-h-0 px-2 sm:px-3 py-1 rounded-full font-extrabold transition shadow-sm bg-[#d1ff42] text-slate-950 sm:bg-blue-600 sm:text-white whitespace-nowrap shrink-0";
                     } else {
-                        btn.className = "tab-btn tap-press flex-1 sm:flex-initial min-h-[38px] sm:min-h-0 px-2.5 sm:px-3.5 py-1.5 rounded-xl font-semibold transition text-white/80 hover:text-white hover:bg-white/10 sm:text-slate-600 sm:hover:text-slate-900 sm:hover:bg-white/60 whitespace-nowrap shrink-0";
+                        btn.className = "tab-btn tap-press flex-1 sm:flex-initial min-h-[28px] sm:min-h-0 px-2 sm:px-3 py-1 rounded-full font-semibold transition text-white/80 hover:text-white hover:bg-white/10 sm:text-slate-600 sm:hover:text-slate-900 sm:hover:bg-white/60 whitespace-nowrap shrink-0";
                     }
                 }
             });
@@ -1212,9 +1212,9 @@
                 const btn = document.getElementById(`btn-week-${idx}`);
                 if (!btn) return;
                 if (isSelected) {
-                    btn.className = "week-btn tap-press min-h-[38px] sm:min-h-0 text-xs px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-xl font-bold transition bg-white text-[#06183b] sm:bg-blue-600 sm:text-white shadow-sm text-center whitespace-nowrap";
+                    btn.className = "week-btn tap-press min-h-[28px] sm:min-h-0 text-[10.5px] sm:text-[11px] px-1.5 sm:px-2 py-1 sm:py-0.5 rounded-full font-bold transition bg-white text-[#06183b] sm:bg-blue-600 sm:text-white shadow-sm text-center whitespace-nowrap";
                 } else {
-                    btn.className = "week-btn tap-press min-h-[38px] sm:min-h-0 text-xs px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-xl font-semibold transition text-white/75 hover:text-white hover:bg-white/10 sm:text-slate-600 sm:hover:text-slate-900 sm:hover:bg-transparent text-center whitespace-nowrap";
+                    btn.className = "week-btn tap-press min-h-[28px] sm:min-h-0 text-[10.5px] sm:text-[11px] px-1.5 sm:px-2 py-1 sm:py-0.5 rounded-full font-semibold transition text-white/75 hover:text-white hover:bg-white/10 sm:text-slate-600 sm:hover:text-slate-900 sm:hover:bg-transparent text-center whitespace-nowrap";
                 }
             });
 
@@ -1266,9 +1266,9 @@
                 const btn = document.getElementById(`btn-${t}`);
                 if (!btn) return;
                 if (selectedTerritories[t]) {
-                    btn.className = "territory-btn tap-press flex-1 sm:flex-initial min-h-[38px] sm:min-h-0 text-center px-3 py-1.5 sm:py-1 rounded-xl font-bold transition bg-white text-[#06183b] sm:bg-blue-600 sm:text-white shadow-sm whitespace-nowrap";
+                    btn.className = "territory-btn tap-press flex-1 sm:flex-initial min-h-[28px] sm:min-h-0 text-center px-2.5 py-1 sm:py-0.5 rounded-full font-bold transition bg-white text-[#06183b] sm:bg-blue-600 sm:text-white shadow-sm whitespace-nowrap";
                 } else {
-                    btn.className = "territory-btn tap-press flex-1 sm:flex-initial min-h-[38px] sm:min-h-0 text-center px-3 py-1.5 sm:py-1 rounded-xl font-semibold text-white/75 hover:text-white hover:bg-white/10 sm:text-slate-600 sm:hover:text-slate-900 sm:hover:bg-transparent transition whitespace-nowrap";
+                    btn.className = "territory-btn tap-press flex-1 sm:flex-initial min-h-[28px] sm:min-h-0 text-center px-2.5 py-1 sm:py-0.5 rounded-full font-semibold text-white/75 hover:text-white hover:bg-white/10 sm:text-slate-600 sm:hover:text-slate-900 sm:hover:bg-transparent transition whitespace-nowrap";
                 }
             });
 
@@ -1594,7 +1594,7 @@
                     barPercentage: 1.0,
                     layout: {
                         padding: {
-                            top: isMobile ? 16 : 8
+                            top: isMobile ? 20 : 8
                         }
                     },
                     plugins: {
@@ -1723,7 +1723,7 @@
                         y: {
                             display: false,
                             min: 0,
-                            suggestedMax: isMobile ? 148 : 140
+                            suggestedMax: isMobile ? 128 : 140
                         }
                     }
                 }
