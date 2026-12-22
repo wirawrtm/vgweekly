@@ -1511,6 +1511,8 @@
                         rawNominals: comNom,
                         totalNominals: comNom,
                         backgroundColor: comColor,
+                        borderColor: isMobile ? 'rgba(255, 255, 255, 0.7)' : 'transparent',
+                        borderWidth: isMobile ? 1.5 : 0,
                         borderSkipped: false,
                         borderRadius: { topLeft: singleRad, topRight: singleRad, bottomLeft: singleRad, bottomRight: singleRad },
                         isCommitTop: true
@@ -1521,6 +1523,8 @@
                         rawNominals: actNom,
                         totalNominals: actNom,
                         backgroundColor: actColor,
+                        borderColor: isMobile ? 'rgba(255, 255, 255, 0.92)' : 'transparent',
+                        borderWidth: isMobile ? 2 : 0,
                         borderSkipped: false,
                         borderRadius: { topLeft: singleRad, topRight: singleRad, bottomLeft: singleRad, bottomRight: singleRad },
                         isActualTop: true,
@@ -1532,13 +1536,13 @@
             // Dynamically scale categoryPercentage according to selected week count
             // This prevents gap between commitment and actual even when only 1 week is selected!
             const numActiveWeeks = activeLabels.length;
-            let dynamicCategoryPercentage = 0.84;
+            let dynamicCategoryPercentage = isMobile ? 0.90 : 0.84;
             if (numActiveWeeks === 1) {
-                dynamicCategoryPercentage = 0.28;
+                dynamicCategoryPercentage = isMobile ? 0.34 : 0.28;
             } else if (numActiveWeeks === 2) {
-                dynamicCategoryPercentage = 0.52;
+                dynamicCategoryPercentage = isMobile ? 0.58 : 0.52;
             } else if (numActiveWeeks === 3) {
-                dynamicCategoryPercentage = 0.70;
+                dynamicCategoryPercentage = isMobile ? 0.76 : 0.70;
             }
 
             const weeklyBarDepthPlugin = {
@@ -1590,7 +1594,7 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     categoryPercentage: dynamicCategoryPercentage,
-                    barPercentage: 1.0,
+                    barPercentage: isMobile ? 1.12 : 1.0,
                     layout: {
                         padding: {
                             top: isMobile ? 20 : 8
@@ -1755,7 +1759,7 @@
             if (wrapperEl) {
                 if (isMobile) {
                     const rowCount = Math.max(1, flatLabels.length);
-                    wrapperEl.style.height = `${rowCount * 64 + 14}px`;
+                    wrapperEl.style.height = `${rowCount * 78 + 14}px`;
                 } else {
                     wrapperEl.style.height = '';
                 }
@@ -1764,44 +1768,6 @@
             if(currentInst) {
                 currentInst.destroy();
             }
-
-            const mobileRowCardsPlugin = {
-                id: 'mobileRowCards',
-                beforeDatasetsDraw(chart) {
-                    if (!isMobile) return;
-                    const meta0 = chart.getDatasetMeta(0);
-                    const meta1 = chart.getDatasetMeta(1);
-                    if (!meta0 || !meta0.data || meta0.data.length === 0) return;
-                    const chartCtx = chart.ctx;
-                    const chartArea = chart.chartArea;
-                    const left = Math.max(2, chartArea.left - 2);
-                    const width = chart.width - left - 2;
-                    chartCtx.save();
-
-                    for (let i = 0; i < meta0.data.length; i++) {
-                        const bar0 = meta0.data[i];
-                        const bar1 = meta1?.data?.[i];
-                        if (!bar0) continue;
-                        const topY = Math.max(2, bar0.y - (bar0.height / 2) - 21);
-                        const bottomY = Math.min(chart.height - 2, (bar1 ? bar1.y + (bar1.height / 2) : bar0.y + (bar0.height / 2)) + 7);
-                        const h = Math.max(36, bottomY - topY);
-                        const r = 16;
-
-                        chartCtx.beginPath();
-                        if (typeof chartCtx.roundRect === 'function') {
-                            chartCtx.roundRect(left, topY, width, h, r);
-                        } else {
-                            chartCtx.rect(left, topY, width, h);
-                        }
-                        chartCtx.fillStyle = i % 2 === 0 ? '#f8fafc' : '#f1f6fd';
-                        chartCtx.fill();
-                        chartCtx.lineWidth = 1;
-                        chartCtx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
-                        chartCtx.stroke();
-                    }
-                    chartCtx.restore();
-                }
-            };
 
             const mobileTopLabelsPlugin = {
                 id: 'mobileTopLabels',
@@ -1821,8 +1787,8 @@
                         const bar0 = meta0.data[i];
                         const labelStr = flatLabels[i];
                         if (!bar0 || !labelStr) continue;
-                        const textY = bar0.y - (bar0.height / 2) - 5;
-                        const textX = chartArea.left + 8;
+                        const textY = bar0.y - (bar0.height / 2) - 4;
+                        const textX = chartArea.left;
                         if (itemMeta && itemMeta[i]) {
                             chartCtx.fillText(labelStr, textX, textY);
                             const nameW = chartCtx.measureText(labelStr).width;
@@ -1866,7 +1832,7 @@
             const tabCfg = getActiveTabConfig();
             const newInst = new Chart(ctx, {
                 type: 'bar',
-                plugins: [mobileRowCardsPlugin, mobileTopLabelsPlugin],
+                plugins: [mobileTopLabelsPlugin],
                 data: {
                     labels: chartLabels,
                     datasets: [
@@ -1875,16 +1841,20 @@
                             data: prodCom,
                             backgroundColor: hGradBlue,
                             hoverBackgroundColor: '#023f8a',
+                            borderColor: isMobile ? 'rgba(255, 255, 255, 0.7)' : 'transparent',
+                            borderWidth: isMobile ? 1.5 : 0,
                             borderSkipped: false,
-                            borderRadius: isMobile ? 8 : 7
+                            borderRadius: isMobile ? 12 : 7
                         },
                         {
                             label: 'Actual',
                             data: prodAct,
                             backgroundColor: hGradLime,
                             hoverBackgroundColor: '#bde835',
+                            borderColor: isMobile ? 'rgba(255, 255, 255, 0.92)' : 'transparent',
+                            borderWidth: isMobile ? 2 : 0,
                             borderSkipped: false,
-                            borderRadius: isMobile ? 8 : 7
+                            borderRadius: isMobile ? 12 : 7
                         }
                     ]
                 },
@@ -1892,12 +1862,12 @@
                     indexAxis: 'y',
                     responsive: true,
                     maintainAspectRatio: false,
-                    categoryPercentage: isMobile ? 0.50 : 0.8,
-                    barPercentage: isMobile ? 0.84 : 0.9,
+                    categoryPercentage: isMobile ? 0.65 : 0.8,
+                    barPercentage: isMobile ? 1.24 : 0.9,
                     layout: {
                         padding: {
-                            top: isMobile ? 18 : 0,
-                            left: isMobile ? 8 : 0,
+                            top: isMobile ? 16 : 0,
+                            left: 0,
                             right: isMobile ? 46 : 38
                         }
                     },
@@ -1959,7 +1929,7 @@
                                 insidePct: {
                                     anchor: 'end',
                                     align: 'left',
-                                    offset: isMobile ? 4 : 6,
+                                    offset: isMobile ? 7 : 6,
                                     display: function(context) {
                                         if (context.dataset.label !== 'Actual') return false;
                                         const val = context.dataset.data?.[context.dataIndex] || 0;
@@ -1968,7 +1938,7 @@
                                     },
                                     color: '#0f172a',
                                     font: {
-                                        size: isMobile ? 8.5 : 9,
+                                        size: isMobile ? 10 : 9,
                                         weight: '800'
                                     },
                                     formatter: function(value, context) {
