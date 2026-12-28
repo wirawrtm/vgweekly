@@ -58,7 +58,7 @@
         }
     </style>
 </head>
-<body class="bg-gradient-to-b from-[#e4edfb] via-[#f1f5fb] to-[#e9eff8] sm:bg-none sm:bg-[#f0f4f9] text-slate-800 min-h-screen lg:h-screen lg:overflow-hidden flex flex-col p-3 sm:p-4 lg:p-3 gap-3.5 sm:gap-3 lg:gap-2.5 overflow-x-hidden">
+<body class="bg-gradient-to-b from-[#cfe2ff] via-[#dceaff] to-[#c9defd] sm:bg-none sm:bg-[#f0f4f9] text-slate-800 min-h-screen lg:h-screen lg:overflow-hidden flex flex-col p-3 sm:p-4 lg:p-3 gap-3.5 sm:gap-3 lg:gap-2.5 overflow-x-hidden">
 
     <!-- TOP HEADER: MOBILE CARDLESS EDITORIAL BAR / DESKTOP CLEAN WHITE BAR -->
     <header class="relative sm:overflow-hidden bg-transparent sm:bg-white rounded-none sm:rounded-[30px] p-0 pt-2 sm:px-5 sm:py-3.5 lg:px-4 lg:py-2 shadow-none sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border-0 sm:border sm:border-slate-100 shrink-0">
@@ -76,7 +76,7 @@
             <!-- Tabs + Territory on ONE row (mobile/tablet), dissolved into proportional flex items on desktop -->
             <div class="mt-3 sm:mt-2.5 lg:mt-0 flex flex-nowrap items-center justify-between sm:justify-start gap-2 sm:gap-3 lg:contents w-full">
                 <!-- Navigation Menu Tabs: POG, ACTIVITY, PO PLAN -->
-                <div class="flex-1 sm:flex-initial flex items-center gap-1 bg-white/90 sm:bg-slate-100/90 backdrop-blur-md p-1 rounded-full border border-blue-200/60 sm:border-slate-200/70 shadow-[0_6px_18px_-6px_rgba(2,81,176,0.14)] sm:shadow-none text-[10px] sm:text-[11px] font-medium min-w-0">
+                <div class="flex-1 sm:flex-initial flex items-center gap-1 bg-gradient-to-r from-[#e8f1ff]/95 to-[#dceaff]/95 sm:bg-none sm:bg-slate-100/90 backdrop-blur-md p-1 rounded-full border border-blue-300/60 sm:border-slate-200/70 shadow-[0_6px_18px_-6px_rgba(2,81,176,0.18)] sm:shadow-none text-[10px] sm:text-[11px] font-medium min-w-0">
                     <button onclick="switchTab('pog')" id="tab-pog" class="tab-btn tap-press flex-auto sm:flex-initial text-center min-h-[28px] sm:min-h-0 px-1.5 sm:px-3 py-1 rounded-full font-extrabold transition bg-gradient-to-r from-[#06245c] via-[#0251b0] to-[#0284ff] text-white shadow-[0_4px_10px_-2px_rgba(2,81,176,0.42)] sm:bg-none sm:bg-blue-600 sm:shadow-sm whitespace-nowrap shrink-0">
                         POG
                     </button>
@@ -91,7 +91,7 @@
                 <div class="h-6 w-[1px] bg-slate-200 hidden lg:block shrink-0"></div>
 
                 <!-- Global Territory Filter -->
-                <div class="flex items-center gap-1 bg-white/90 sm:bg-slate-100/90 backdrop-blur-md p-1 rounded-full border border-blue-200/60 sm:border-slate-200/70 shadow-[0_6px_18px_-6px_rgba(2,81,176,0.14)] sm:shadow-none text-[10px] sm:text-[11px] font-medium shrink-0">
+                <div class="flex items-center gap-1 bg-gradient-to-r from-[#e8f1ff]/95 to-[#dceaff]/95 sm:bg-none sm:bg-slate-100/90 backdrop-blur-md p-1 rounded-full border border-blue-300/60 sm:border-slate-200/70 shadow-[0_6px_18px_-6px_rgba(2,81,176,0.18)] sm:shadow-none text-[10px] sm:text-[11px] font-medium shrink-0">
                     <span class="text-[10px] sm:text-[11px] text-slate-500 font-semibold pl-1.5 pr-0.5 sm:px-2 flex items-center gap-1.5 whitespace-nowrap shrink-0">
                         <i class="fa-solid fa-location-dot text-[#0251b0] sm:text-slate-400"></i>
                         <span class="hidden sm:inline">Wilayah</span>
@@ -106,7 +106,7 @@
             <div class="h-6 w-[1px] bg-slate-200 hidden lg:block shrink-0"></div>
 
             <!-- Week Toggle Filter Buttons -->
-            <div class="mt-0.5 sm:mt-0.5 lg:mt-0 flex items-center justify-between sm:justify-start gap-1.5 sm:gap-1 bg-white/90 sm:bg-slate-100/90 backdrop-blur-md p-1 rounded-full border border-blue-200/60 sm:border-slate-200/70 shadow-[0_6px_18px_-6px_rgba(2,81,176,0.14)] sm:shadow-none text-[10px] sm:text-[11px] font-medium w-full sm:w-auto shrink-0">
+            <div class="mt-0.5 sm:mt-0.5 lg:mt-0 flex items-center justify-between sm:justify-start gap-1.5 sm:gap-1 bg-gradient-to-r from-[#e8f1ff]/95 to-[#dceaff]/95 sm:bg-none sm:bg-slate-100/90 backdrop-blur-md p-1 rounded-full border border-blue-300/60 sm:border-slate-200/70 shadow-[0_6px_18px_-6px_rgba(2,81,176,0.18)] sm:shadow-none text-[10px] sm:text-[11px] font-medium w-full sm:w-auto shrink-0">
                 <span class="text-[10px] sm:text-[11px] text-slate-500 font-semibold pl-2.5 pr-1 sm:px-2 flex items-center gap-1.5 whitespace-nowrap shrink-0">
                     <i class="fa-solid fa-calendar-week text-[#0251b0] sm:text-slate-400"></i> Week
                 </span>
@@ -124,7 +124,7 @@
     <main id="view-pog" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 lg:gap-3 flex-1 lg:min-h-0 items-stretch">
         
         <!-- LEFT: WEEKLY MONITORING CONTAINER (Balanced 50/50 Col 6 on lg/xl) -->
-        <section class="lg:col-span-6 xl:col-span-6 bg-white/95 sm:bg-white rounded-[24px] sm:rounded-[26px] p-4 sm:p-5 lg:p-3.5 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12)] sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-white sm:border-slate-100 flex flex-col justify-between min-w-0 lg:min-h-0">
+        <section class="lg:col-span-6 xl:col-span-6 bg-gradient-to-b from-[#eff6ff] via-[#e6f0ff] to-[#dceafe] sm:bg-none sm:bg-white rounded-[24px] sm:rounded-[26px] p-4 sm:p-5 lg:p-3.5 shadow-[0_14px_34px_-12px_rgba(2,81,176,0.24)] sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-blue-200/80 sm:border-slate-100 flex flex-col justify-between min-w-0 lg:min-h-0">
             
             <!-- 3 KPI CARDS: On mobile TOTAL sits prominently on top with SVG radial ring, MTD + REMAINING 2-up below; on sm+ 3-up in original order -->
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5 lg:gap-2.5 mb-4 lg:mb-2.5 shrink-0">
@@ -221,10 +221,10 @@
             </div>
 
             <!-- TITLE & CONTROLS ROW -->
-            <div class="flex flex-wrap justify-between items-center gap-2 sm:gap-3 mb-2.5 sm:mb-3 lg:mb-1.5 pt-1 sm:pt-0 border-t border-slate-100 sm:border-0 shrink-0">
+            <div class="flex flex-wrap justify-between items-center gap-2 sm:gap-3 mb-2.5 sm:mb-3 lg:mb-1.5 pt-2 sm:pt-0 border-t border-blue-200/70 sm:border-0 shrink-0">
                 <div>
                     <h2 class="text-xs sm:text-sm lg:text-[13px] font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                        <span class="w-6 h-6 sm:w-auto sm:h-auto rounded-lg bg-blue-50 sm:bg-transparent flex items-center justify-center">
+                        <span class="w-6 h-6 sm:w-auto sm:h-auto rounded-lg bg-blue-100/90 border border-blue-200/70 sm:border-0 sm:bg-transparent flex items-center justify-center">
                             <i class="fa-solid fa-chart-column text-[11px] sm:text-sm" style="color: #0251b0;"></i>
                         </span>
                         Weekly Monitoring
@@ -239,7 +239,7 @@
             </div>
 
             <!-- Full-width Weekly Bar Chart -->
-            <div class="relative w-full h-[350px] sm:h-[280px] lg:h-auto sm:flex-1 lg:min-h-0 bg-slate-50/70 sm:bg-transparent rounded-2xl sm:rounded-none p-2.5 sm:p-0 border border-slate-100 sm:border-0">
+            <div class="relative w-full h-[350px] sm:h-[280px] lg:h-auto sm:flex-1 lg:min-h-0 bg-gradient-to-b from-[#e4efff]/85 to-[#d7e6ff]/75 sm:bg-none sm:bg-transparent rounded-2xl sm:rounded-none p-2.5 sm:p-0 border border-blue-200/70 sm:border-0">
                 <canvas id="weeklyChart"></canvas>
             </div>
         </section>
@@ -247,8 +247,8 @@
         <!-- RIGHT: DUAL PRODUCT / DISTRIBUTOR CONTAINERS (Balanced 50/50 Col 6 on lg/xl) -->
         <section class="lg:col-span-6 xl:col-span-6 flex flex-col gap-3.5 sm:gap-3 lg:gap-2.5 items-stretch min-w-0 lg:min-h-0">
             <!-- DIMENSION SWITCHER BAR -->
-            <div class="bg-gradient-to-br from-white via-[#f5f9ff] to-[#e8f1ff] rounded-full p-1.5 sm:px-3.5 sm:py-1.5 shadow-[0_14px_30px_-10px_rgba(2,81,176,0.18)] border border-blue-100/90 ring-1 ring-inset ring-white flex flex-row flex-nowrap items-center justify-between gap-1.5 sm:gap-2 shrink-0">
-                <div class="flex items-center gap-0.5 sm:gap-1 bg-gradient-to-r from-[#e6effc] to-[#eef4fc] p-0.5 sm:p-1 rounded-full border border-blue-200/70 shadow-[inset_0_1px_3px_rgba(15,23,42,0.06)] text-[10px] sm:text-[11px] font-medium shrink-0">
+            <div class="bg-gradient-to-r from-[#eaf2ff] via-[#e1ecff] to-[#d6e6ff] sm:bg-gradient-to-br sm:from-white sm:via-[#f5f9ff] sm:to-[#e8f1ff] rounded-full p-1.5 sm:px-3.5 sm:py-1.5 shadow-[0_14px_30px_-10px_rgba(2,81,176,0.22)] border border-blue-200/85 sm:border-blue-100/90 ring-1 ring-inset ring-white/70 sm:ring-white flex flex-row flex-nowrap items-center justify-between gap-1.5 sm:gap-2 shrink-0">
+                <div class="flex items-center gap-0.5 sm:gap-1 bg-gradient-to-r from-[#dbe8fe] to-[#e6effc] sm:from-[#e6effc] sm:to-[#eef4fc] p-0.5 sm:p-1 rounded-full border border-blue-300/60 sm:border-blue-200/70 shadow-[inset_0_1px_3px_rgba(15,23,42,0.06)] text-[10px] sm:text-[11px] font-medium shrink-0">
                     <span class="hidden xl:flex text-[11px] text-[#0a2d6e]/75 font-bold px-2 items-center gap-1.5 whitespace-nowrap shrink-0">
                         <i class="fa-solid fa-layer-group text-[#0251b0]"></i> Dimensi:
                     </span>
@@ -261,7 +261,7 @@
                 </div>
 
                 <!-- Right Context / Sort Controls -->
-                <div id="dimProductMeta" class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-[#0251b0] bg-gradient-to-r from-blue-50/90 to-sky-50/90 border border-blue-200/70 px-2.5 sm:px-3 py-1 rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] whitespace-nowrap shrink-0">
+                <div id="dimProductMeta" class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-[#0251b0] bg-gradient-to-r from-[#d5e5ff] to-[#e4efff] sm:from-blue-50/90 sm:to-sky-50/90 border border-blue-300/70 sm:border-blue-200/70 px-2.5 sm:px-3 py-1 rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] whitespace-nowrap shrink-0">
                     13 Produk · KG
                 </div>
                 <div id="dimDistributorSort" class="hidden flex items-center gap-0.5 sm:gap-1 bg-gradient-to-r from-[#e6effc] to-[#eef4fc] p-0.5 sm:p-1 rounded-full border border-blue-200/70 shadow-[inset_0_1px_3px_rgba(15,23,42,0.06)] text-[10px] sm:text-[11px] font-medium shrink-0">
@@ -276,7 +276,7 @@
             <!-- DUAL CARDS GRID -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-3 items-stretch flex-1 lg:min-h-0">
                 <!-- BOX 1: TOTAL QTY (FRESH CORN) KPI CARD + CHART 1 -->
-                <div class="bg-white rounded-[24px] sm:rounded-[26px] shadow-[0_14px_34px_-12px_rgba(2,81,176,0.16)] sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-white sm:border-slate-100 flex flex-col justify-between overflow-hidden min-w-0 lg:min-h-0">
+                <div class="bg-gradient-to-b from-[#eff6ff] via-[#e6f0ff] to-[#dceafe] sm:bg-none sm:bg-white rounded-[24px] sm:rounded-[26px] shadow-[0_14px_34px_-12px_rgba(2,81,176,0.22)] sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-blue-200/80 sm:border-slate-100 flex flex-col justify-between overflow-hidden min-w-0 lg:min-h-0">
                     <!-- KPI CARD: FRESH CORN -->
                     <div class="bg-gradient-to-br from-[#0251b0] via-[#0066ff] to-[#0099ff] sm:bg-gradient-to-r sm:from-[#0099ff] sm:to-[#0066ff] text-white p-4 sm:p-5 lg:p-3 rounded-b-[22px] shadow-[0_10px_24px_-8px_rgba(0,102,255,0.45)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between shrink-0">
                         <div class="flex items-center justify-between gap-3">
@@ -343,7 +343,7 @@
                 </div>
 
                 <!-- BOX 2: TOTAL QTY (VEGETABLES) KPI CARD + CHART 2 -->
-                <div class="bg-white rounded-[24px] sm:rounded-[26px] shadow-[0_14px_34px_-12px_rgba(6,36,92,0.16)] sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-white sm:border-slate-100 flex flex-col justify-between overflow-hidden min-w-0 lg:min-h-0">
+                <div class="bg-gradient-to-b from-[#eff6ff] via-[#e6f0ff] to-[#dceafe] sm:bg-none sm:bg-white rounded-[24px] sm:rounded-[26px] shadow-[0_14px_34px_-12px_rgba(6,36,92,0.22)] sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-blue-200/80 sm:border-slate-100 flex flex-col justify-between overflow-hidden min-w-0 lg:min-h-0">
                     <!-- KPI CARD: VEGETABLES -->
                     <div class="bg-gradient-to-br from-[#06245c] via-[#0251b0] to-[#0284c7] sm:bg-gradient-to-r sm:from-[#0099ff] sm:to-[#0066ff] text-white p-4 sm:p-5 lg:p-3 rounded-b-[22px] shadow-[0_10px_24px_-8px_rgba(2,81,176,0.45)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between shrink-0">
                         <div class="flex items-center justify-between gap-3">
