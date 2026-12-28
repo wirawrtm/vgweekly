@@ -191,8 +191,8 @@
     <!-- MAIN DASHBOARD CONTENT GRID (POG VIEW) -->
     <main id="view-pog" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 lg:gap-3 flex-1 lg:min-h-0 items-stretch">
         
-        <!-- LEFT: WEEKLY MONITORING CONTAINER (Balanced 50/50 Col 6 on lg/xl) -->
-        <section class="lg:col-span-6 xl:col-span-6 bg-gradient-to-b from-[#eff6ff] via-[#e6f0ff] to-[#dceafe] sm:bg-none sm:bg-white rounded-[24px] sm:rounded-[26px] p-4 sm:p-5 lg:p-3.5 shadow-[0_14px_34px_-12px_rgba(2,81,176,0.16)] sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-[#c7ddff] sm:border-slate-100 flex flex-col justify-between min-w-0 lg:min-h-0">
+        <!-- LEFT: WEEKLY MONITORING CONTAINER (Balanced 50/50 Col 6 on lg/xl; dropped to mid-height of TOTAL card on mobile for half-overlap) -->
+        <section class="lg:col-span-6 xl:col-span-6 mt-[58px] sm:mt-0 bg-gradient-to-b from-[#eff6ff] via-[#e6f0ff] to-[#dceafe] sm:bg-none sm:bg-white rounded-[24px] sm:rounded-[26px] p-4 sm:p-5 lg:p-3.5 shadow-[0_14px_34px_-12px_rgba(2,81,176,0.16)] sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-[#c7ddff] sm:border-slate-100 flex flex-col justify-between min-w-0 lg:min-h-0">
             
             <!-- 3 KPI CARDS: On mobile TOTAL sits prominently on top with SVG radial ring, MTD + REMAINING 2-up below; on sm+ 3-up in original order -->
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5 lg:gap-2.5 mb-4 lg:mb-2.5 shrink-0">
@@ -248,8 +248,8 @@
                     </div>
                 </div>
 
-                <!-- CARD 3: TOTAL (Hero anchor with Right-Side Card-Height Semicircle Gauge on mobile; 3rd column on sm+) -->
-                <div class="order-1 sm:order-3 col-span-2 sm:col-span-1 bg-gradient-to-br from-[#dcff5c] via-[#c7f932] to-[#98df1a] sm:bg-gradient-to-r sm:from-[#d1ff42] sm:to-[#a3e635] text-slate-900 rounded-[22px] sm:rounded-[20px] p-4 lg:p-3 shadow-[0_14px_28px_-10px_rgba(132,204,22,0.5)] ring-1 ring-inset ring-white/60 border border-lime-300/60 relative overflow-hidden flex flex-col justify-between min-w-0">
+                <!-- CARD 3: TOTAL (Hero anchor with Right-Side Card-Height Semicircle Gauge on mobile, half-overlapping above section; 3rd column on sm+) -->
+                <div class="order-1 sm:order-3 col-span-2 sm:col-span-1 -mt-[76px] sm:mt-0 z-10 sm:z-auto bg-gradient-to-br from-[#dcff5c] via-[#c7f932] to-[#98df1a] sm:bg-gradient-to-r sm:from-[#d1ff42] sm:to-[#a3e635] text-slate-900 rounded-[22px] sm:rounded-[20px] p-4 lg:p-3 shadow-[0_14px_28px_-10px_rgba(132,204,22,0.5)] ring-1 ring-inset ring-white/60 border border-lime-300/60 relative overflow-hidden flex flex-col justify-between min-w-0">
                     <!-- Mobile Right-Side Full-Height Semicircle Gauge -->
                     <div class="sm:hidden pointer-events-none absolute -inset-y-5 right-0 flex items-center justify-end" aria-hidden="true">
                         <svg class="h-full w-auto block" viewBox="0 0 100 140">
