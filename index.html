@@ -138,7 +138,7 @@
             <div class="h-6 w-[1px] bg-slate-200 hidden lg:block shrink-0"></div>
 
             <!-- Region & Week Filters Row (fixed show/hide dock on mobile, dissolved on desktop) -->
-            <div id="mobileFilterBar" class="col-span-2 mt-1 sm:mt-0 flex flex-nowrap items-center justify-between gap-1.5 sm:gap-3 w-full lg:contents">
+            <div id="mobileFilterBar" class="is-mobile-hidden col-span-2 mt-1 sm:mt-0 flex flex-nowrap items-center justify-between gap-1.5 sm:gap-3 w-full lg:contents">
                 <!-- Global Territory Filter -->
                 <div class="flex items-center justify-between sm:justify-start gap-1.5 sm:gap-1 bg-white/85 sm:bg-slate-100/90 backdrop-blur-md p-1 rounded-full border border-[#b9d4fc]/80 sm:border-slate-200/70 shadow-xs sm:shadow-none text-[10px] sm:text-[11px] font-medium shrink-0">
                     <span class="text-[10px] sm:text-[11px] text-slate-500 font-semibold pl-2 pr-1 sm:px-2 flex items-center gap-1.5 whitespace-nowrap shrink-0 min-[360px]:min-w-[64px] sm:min-w-0">
@@ -174,14 +174,14 @@
         id="mobileFilterToggleBtn"
         type="button"
         onclick="toggleMobileFilterBar()"
-        aria-expanded="true"
+        aria-expanded="false"
         aria-controls="mobileFilterBar"
         aria-label="Show or hide filters"
-        class="sm:hidden fixed right-3 bottom-[max(0.85rem,env(safe-area-inset-bottom))] z-50 w-12 h-12 rounded-full p-2 bg-gradient-to-br from-white via-[#eef5ff] to-[#dbeafe] border border-[#9fc2fa] shadow-[0_10px_26px_-4px_rgba(2,81,176,0.36)] ring-2 ring-[#0284ff]/75 flex items-center justify-center tap-press transition-all duration-200"
+        class="sm:hidden fixed right-3 bottom-[max(0.85rem,env(safe-area-inset-bottom))] z-50 w-12 h-12 rounded-full p-2 bg-gradient-to-br from-white via-[#eef5ff] to-[#dbeafe] border border-[#9fc2fa] shadow-[0_10px_26px_-4px_rgba(2,81,176,0.30)] ring-1 ring-[#b9d4fc] flex items-center justify-center tap-press transition-all duration-200"
     >
         <img src="/assets/aistudio/1D75F32A-2885-4F36-B170-4F036E6DA858_bda141cb.png" alt="Toggle Filters" width="174" height="192" class="w-full h-full object-contain select-none pointer-events-none" />
-        <span id="mobileFilterToggleBadge" class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#0251b0] text-white text-[8px] flex items-center justify-center border border-white shadow-xs pointer-events-none">
-            <i class="fa-solid fa-xmark"></i>
+        <span id="mobileFilterToggleBadge" class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#0284ff] text-white text-[8px] flex items-center justify-center border border-white shadow-xs pointer-events-none">
+            <i class="fa-solid fa-sliders"></i>
         </span>
     </button>
 
@@ -2115,7 +2115,7 @@
             }, 150);
         });
 
-        let isMobileFilterOpen = true;
+        let isMobileFilterOpen = false;
 
         function syncMobileFilterUI() {
             const bar = document.getElementById('mobileFilterBar');
@@ -2140,6 +2140,43 @@
             isMobileFilterOpen = !isMobileFilterOpen;
             syncMobileFilterUI();
         }
+
+        let outsideTapStart = null;
+
+        function shouldAutoHideMobileFilter(target) {
+            if (window.innerWidth >= 640 || !isMobileFilterOpen || !target || !target.closest) return false;
+            return !target.closest('#mobileFilterBar') && !target.closest('#mobileFilterToggleBtn');
+        }
+
+        document.addEventListener('pointerdown', function(e) {
+            if (shouldAutoHideMobileFilter(e.target)) {
+                outsideTapStart = { x: e.clientX, y: e.clientY };
+            } else {
+                outsideTapStart = null;
+            }
+        }, { passive: true });
+
+        document.addEventListener('pointerup', function(e) {
+            if (!outsideTapStart) return;
+            const dx = Math.abs(e.clientX - outsideTapStart.x);
+            const dy = Math.abs(e.clientY - outsideTapStart.y);
+            outsideTapStart = null;
+            if (dx <= 10 && dy <= 10 && shouldAutoHideMobileFilter(e.target)) {
+                isMobileFilterOpen = false;
+                syncMobileFilterUI();
+            }
+        }, { passive: true });
+
+        document.addEventListener('pointercancel', function() {
+            outsideTapStart = null;
+        }, { passive: true });
+
+        document.addEventListener('click', function(e) {
+            if (shouldAutoHideMobileFilter(e.target)) {
+                isMobileFilterOpen = false;
+                syncMobileFilterUI();
+            }
+        });
 
         function initDashboard() {
             syncThemeColor();
