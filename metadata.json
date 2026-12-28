@@ -1,6 +1,6 @@
 {
   "name": "Executive Summary Dashboard",
-  "description": "Executive Performance Dashboard - Commitment vs Actual monitoring across territories and products.",
+  "description": "Executive Performance Dashboard - Commitment vs Actual monitoring across territories and hybrids.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

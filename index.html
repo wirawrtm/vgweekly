@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="bg-[#cfe2ff] sm:bg-[#f0f4f9]">
+<html lang="en" class="bg-[#cfe2ff] sm:bg-[#f0f4f9]">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -7,9 +7,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>Executive Summary Dashboard - Commitment vs Actual</title>
-    <meta name="description" content="Executive Performance Dashboard - Commitment vs Actual monitoring across territories and products." />
+    <meta name="description" content="Executive Performance Dashboard - Commitment vs Actual monitoring across territories and hybrids." />
     <meta property="og:title" content="Executive Summary Dashboard - Commitment vs Actual" />
-    <meta property="og:description" content="Executive Performance Dashboard - Commitment vs Actual monitoring across territories and products." />
+    <meta property="og:description" content="Executive Performance Dashboard - Commitment vs Actual monitoring across territories and hybrids." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- Tailwind CSS CDN -->
@@ -105,11 +105,11 @@
                 <div class="flex items-center gap-1 bg-[#e8f1ff]/90 sm:bg-slate-100/90 backdrop-blur-md p-1 rounded-full border border-[#b9d4fc]/80 sm:border-slate-200/70 shadow-[0_6px_18px_-6px_rgba(2,81,176,0.16)] sm:shadow-none text-[10px] sm:text-[11px] font-medium shrink-0">
                     <span class="text-[10px] sm:text-[11px] text-slate-500 font-semibold pl-1.5 pr-0.5 sm:px-2 flex items-center gap-1.5 whitespace-nowrap shrink-0">
                         <i class="fa-solid fa-location-dot text-[#0251b0] sm:text-slate-400"></i>
-                        <span class="hidden sm:inline">Wilayah</span>
+                        <span class="hidden sm:inline">Region</span>
                     </span>
                     <div class="flex items-center gap-1">
-                        <button onclick="toggleTerritory('timur')" id="btn-timur" class="territory-btn tap-press min-h-[28px] sm:min-h-0 text-center px-2.5 py-1 rounded-full font-bold transition bg-gradient-to-r from-[#06245c] via-[#0251b0] to-[#0284ff] text-white shadow-[0_4px_10px_-2px_rgba(2,81,176,0.4)] sm:bg-none sm:bg-blue-600 sm:shadow-sm whitespace-nowrap">Timur</button>
-                        <button onclick="toggleTerritory('barat')" id="btn-barat" class="territory-btn tap-press min-h-[28px] sm:min-h-0 text-center px-2.5 py-1 rounded-full font-bold transition bg-gradient-to-r from-[#06245c] via-[#0251b0] to-[#0284ff] text-white shadow-[0_4px_10px_-2px_rgba(2,81,176,0.4)] sm:bg-none sm:bg-blue-600 sm:shadow-sm whitespace-nowrap">Barat</button>
+                        <button onclick="toggleTerritory('timur')" id="btn-timur" class="territory-btn tap-press min-h-[28px] sm:min-h-0 text-center px-2.5 py-1 rounded-full font-bold transition bg-gradient-to-r from-[#06245c] via-[#0251b0] to-[#0284ff] text-white shadow-[0_4px_10px_-2px_rgba(2,81,176,0.4)] sm:bg-none sm:bg-blue-600 sm:shadow-sm whitespace-nowrap">East</button>
+                        <button onclick="toggleTerritory('barat')" id="btn-barat" class="territory-btn tap-press min-h-[28px] sm:min-h-0 text-center px-2.5 py-1 rounded-full font-bold transition bg-gradient-to-r from-[#06245c] via-[#0251b0] to-[#0284ff] text-white shadow-[0_4px_10px_-2px_rgba(2,81,176,0.4)] sm:bg-none sm:bg-blue-600 sm:shadow-sm whitespace-nowrap">West</button>
                     </div>
                 </div>
             </div>
@@ -197,7 +197,7 @@
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center justify-between sm:justify-between gap-2">
                                 <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wider text-slate-800 uppercase">TOTAL SUMMARY</span>
-                                <span id="tag-kpi-total" class="text-[9px] font-extrabold text-slate-950 bg-black/10 px-2.5 py-0.5 rounded-full border border-black/10 whitespace-nowrap shrink-0">AGUSTUS</span>
+                                <span id="tag-kpi-total" class="text-[9px] font-extrabold text-slate-950 bg-black/10 px-2.5 py-0.5 rounded-full border border-black/10 whitespace-nowrap shrink-0">AUGUST</span>
                             </div>
                             <div class="mt-1.5 lg:mt-1 flex items-baseline gap-1.5">
                                 <span id="act-kpi-total" class="text-[28px] sm:text-[26px] lg:text-[22px] leading-none lg:leading-tight font-extrabold tracking-tight text-slate-950 tabular-nums">0</span>
@@ -261,10 +261,10 @@
             <div class="bg-gradient-to-r from-[#eaf2ff] via-[#e3eeff] to-[#d9e8ff] sm:from-white sm:via-[#f5f9ff] sm:to-[#e8f1ff] rounded-full p-1.5 sm:px-3.5 sm:py-1.5 shadow-[0_14px_30px_-10px_rgba(2,81,176,0.18)] border border-[#c7ddff] sm:border-blue-100/90 ring-1 ring-inset ring-white/70 sm:ring-white flex flex-row flex-nowrap items-center justify-between gap-1.5 sm:gap-2 shrink-0">
                 <div class="flex items-center gap-0.5 sm:gap-1 bg-gradient-to-r from-[#dbe9fe] to-[#e4efff] sm:from-[#e6effc] sm:to-[#eef4fc] p-0.5 sm:p-1 rounded-full border border-blue-200/70 shadow-[inset_0_1px_3px_rgba(15,23,42,0.06)] text-[10px] sm:text-[11px] font-medium shrink-0">
                     <span class="hidden xl:flex text-[11px] text-[#0a2d6e]/75 font-bold px-2 items-center gap-1.5 whitespace-nowrap shrink-0">
-                        <i class="fa-solid fa-layer-group text-[#0251b0]"></i> Dimensi:
+                        <i class="fa-solid fa-layer-group text-[#0251b0]"></i> Dimension:
                     </span>
                     <button onclick="setRightDimension('product')" id="btn-dim-product" class="tap-press min-h-[30px] sm:min-h-0 justify-center px-2.5 sm:px-3 py-1 rounded-full font-bold transition bg-gradient-to-r from-[#06245c] via-[#0251b0] to-[#0284ff] text-white shadow-[0_6px_14px_-3px_rgba(2,81,176,0.45)] ring-1 ring-inset ring-white/25 whitespace-nowrap shrink-0 flex items-center gap-1.5">
-                        <i class="fa-solid fa-boxes-stacked text-[10px] text-[#d1ff42]"></i> <span class="sm:hidden">Produk</span><span class="hidden sm:inline">Product Wise</span>
+                        <i class="fa-solid fa-boxes-stacked text-[10px] text-[#d1ff42]"></i> <span class="sm:hidden">Hybrids</span><span class="hidden sm:inline">Hybrid Wise</span>
                     </button>
                     <button onclick="setRightDimension('distributor')" id="btn-dim-distributor" class="tap-press min-h-[30px] sm:min-h-0 justify-center px-2.5 sm:px-3 py-1 rounded-full font-semibold transition text-slate-600 hover:text-[#06245c] hover:bg-white/70 whitespace-nowrap shrink-0 flex items-center gap-1.5">
                         <i class="fa-solid fa-truck-field text-[10px]"></i> <span class="sm:hidden">Distributor</span><span class="hidden sm:inline">Distributor Wise</span>
@@ -273,10 +273,10 @@
 
                 <!-- Right Context / Sort Controls -->
                 <div id="dimProductMeta" class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-[#0251b0] bg-gradient-to-r from-[#dbeafe]/90 to-[#e0f2fe]/90 sm:from-blue-50/90 sm:to-sky-50/90 border border-blue-200/70 px-2.5 sm:px-3 py-1 rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] whitespace-nowrap shrink-0">
-                    13 Produk · KG
+                    13 Hybrids · KG
                 </div>
                 <div id="dimDistributorSort" class="hidden flex items-center gap-0.5 sm:gap-1 bg-gradient-to-r from-[#dbe9fe] to-[#e4efff] sm:from-[#e6effc] sm:to-[#eef4fc] p-0.5 sm:p-1 rounded-full border border-blue-200/70 shadow-[inset_0_1px_3px_rgba(15,23,42,0.06)] text-[10px] sm:text-[11px] font-medium shrink-0">
-                    <span class="hidden xl:inline text-[#0a2d6e]/75 font-bold pl-2 pr-1 whitespace-nowrap shrink-0">Urutkan:</span>
+                    <span class="hidden xl:inline text-[#0a2d6e]/75 font-bold pl-2 pr-1 whitespace-nowrap shrink-0">Sort:</span>
                     <div class="flex items-center gap-0.5 sm:gap-1">
                         <button onclick="setDistributorSort('volume')" id="btn-dist-sort-volume" class="tap-press min-h-[30px] sm:min-h-0 text-center px-2.5 py-1 sm:py-0.5 rounded-full font-bold transition bg-gradient-to-r from-[#06245c] via-[#0251b0] to-[#0284ff] text-white shadow-[0_4px_10px_-2px_rgba(2,81,176,0.4)] ring-1 ring-inset ring-white/25 whitespace-nowrap shrink-0">Volume</button>
                         <button onclick="setDistributorSort('pct')" id="btn-dist-sort-pct" class="tap-press min-h-[30px] sm:min-h-0 text-center px-2.5 py-1 sm:py-0.5 rounded-full font-semibold transition text-slate-600 hover:text-[#06245c] hover:bg-white/70 whitespace-nowrap shrink-0">Ach %</button>
@@ -298,7 +298,7 @@
                                         <span class="sm:hidden inline-flex w-5 h-5 rounded-full bg-white/15 items-center justify-center"><i class="fa-solid fa-seedling text-[10px] text-[#d1ff42]"></i></span>
                                         Fresh Corn
                                     </h3>
-                                    <span id="totTerritoryLabel1" class="text-[9px] font-bold text-white bg-white/20 px-2 py-0.5 rounded-full border border-white/20 whitespace-nowrap shrink-0">Semua</span>
+                                    <span id="totTerritoryLabel1" class="text-[9px] font-bold text-white bg-white/20 px-2 py-0.5 rounded-full border border-white/20 whitespace-nowrap shrink-0">East &amp; West</span>
                                 </div>
                                 
                                 <!-- Main Qty Value -->
@@ -339,7 +339,7 @@
                     <div class="p-3.5 sm:p-5 lg:p-3 pt-3 sm:pt-3.5 lg:pt-2.5 flex flex-col flex-1 lg:min-h-0 justify-between">
                         <!-- Dimension Subheader & Legend Row -->
                         <div class="flex items-center justify-between gap-1.5 mb-2.5 sm:mb-2 lg:mb-1 shrink-0">
-                            <span id="dimSubtitle1" class="text-[11px] font-extrabold uppercase tracking-wide text-slate-600 sm:text-slate-500 whitespace-nowrap truncate">Per Produk</span>
+                            <span id="dimSubtitle1" class="text-[11px] font-extrabold uppercase tracking-wide text-slate-600 sm:text-slate-500 whitespace-nowrap truncate">By Hybrid</span>
                             <div class="flex items-center gap-2 text-[10px] font-semibold text-slate-600 shrink-0">
                                 <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-[2px]" style="background-color: #0251b0;"></span> <span class="legend-target-short">Com</span></span>
                                 <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-[2px] border border-slate-300" style="background-color: #d1ff42;"></span> Act</span>
@@ -365,7 +365,7 @@
                                         <span class="sm:hidden inline-flex w-5 h-5 rounded-full bg-white/15 items-center justify-center"><i class="fa-solid fa-leaf text-[10px] text-[#d1ff42]"></i></span>
                                         Vegetables
                                     </h3>
-                                    <span id="totTerritoryLabel2" class="text-[9px] font-bold text-white bg-white/20 px-2 py-0.5 rounded-full border border-white/20 whitespace-nowrap shrink-0">Semua</span>
+                                    <span id="totTerritoryLabel2" class="text-[9px] font-bold text-white bg-white/20 px-2 py-0.5 rounded-full border border-white/20 whitespace-nowrap shrink-0">East &amp; West</span>
                                 </div>
                                 
                                 <!-- Main Qty Value -->
@@ -406,7 +406,7 @@
                     <div class="p-3.5 sm:p-5 lg:p-3 pt-3 sm:pt-3.5 lg:pt-2.5 flex flex-col flex-1 lg:min-h-0 justify-between">
                         <!-- Dimension Subheader & Legend Row -->
                         <div class="flex items-center justify-between gap-1.5 mb-2.5 sm:mb-2 lg:mb-1 shrink-0">
-                            <span id="dimSubtitle2" class="text-[11px] font-extrabold uppercase tracking-wide text-slate-600 sm:text-slate-500 whitespace-nowrap truncate">Per Produk</span>
+                            <span id="dimSubtitle2" class="text-[11px] font-extrabold uppercase tracking-wide text-slate-600 sm:text-slate-500 whitespace-nowrap truncate">By Hybrid</span>
                             <div class="flex items-center gap-2 text-[10px] font-semibold text-slate-600 shrink-0">
                                 <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-[2px]" style="background-color: #0251b0;"></span> <span class="legend-target-short">Com</span></span>
                                 <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-[2px] border border-slate-300" style="background-color: #d1ff42;"></span> Act</span>
@@ -456,34 +456,34 @@
         const freshCornData = {
             timur: {
                 commitment: [
-                    [220, 240, 250, 260], // MADU 59: 970
-                    [195, 210, 225, 235], // HIBRIX 72: 865
-                    [175, 185, 205, 215], // ANARA: 780
-                    [160, 170, 185, 195], // REVA: 710
-                    [110, 125, 135, 145]  // LILAC: 515
+                    [440, 480, 500, 520], // MADU 59: 1940
+                    [390, 420, 450, 470], // HIBRIX 72: 1730
+                    [350, 370, 410, 430], // ANARA: 1560
+                    [320, 340, 370, 390], // REVA: 1420
+                    [220, 250, 270, 290]  // LILAC: 1030
                 ],
                 actual: [
-                    [215, 250, 245, 275], // MADU 59: 985
-                    [200, 215, 220, 245], // HIBRIX 72: 880
-                    [180, 190, 200, 225], // ANARA: 795
-                    [155, 175, 190, 205], // REVA: 725
-                    [120, 130, 140, 145]  // LILAC: 535
+                    [430, 500, 490, 550], // MADU 59: 1970
+                    [400, 430, 440, 490], // HIBRIX 72: 1760
+                    [360, 380, 400, 450], // ANARA: 1590
+                    [310, 350, 380, 410], // REVA: 1450
+                    [240, 260, 280, 290]  // LILAC: 1070
                 ]
             },
             barat: {
                 commitment: [
-                    [200, 220, 235, 245], // MADU 59: 900
-                    [180, 195, 210, 225], // HIBRIX 72: 810
-                    [165, 175, 190, 200], // ANARA: 730
-                    [150, 160, 175, 185], // REVA: 670
-                    [155, 170, 180, 190]  // LILAC: 695
+                    [400, 440, 470, 490], // MADU 59: 1800
+                    [360, 390, 420, 450], // HIBRIX 72: 1620
+                    [330, 350, 380, 400], // ANARA: 1460
+                    [300, 320, 350, 370], // REVA: 1340
+                    [310, 340, 360, 380]  // LILAC: 1390
                 ],
                 actual: [
-                    [210, 230, 240, 255], // MADU 59: 935
-                    [185, 200, 215, 235], // HIBRIX 72: 835
-                    [170, 180, 195, 210], // ANARA: 755
-                    [155, 165, 180, 195], // REVA: 695
-                    [160, 175, 185, 200]  // LILAC: 720
+                    [420, 460, 480, 510], // MADU 59: 1870
+                    [370, 400, 430, 470], // HIBRIX 72: 1670
+                    [340, 360, 390, 420], // ANARA: 1510
+                    [310, 330, 360, 390], // REVA: 1390
+                    [320, 350, 370, 400]  // LILAC: 1440
                 ]
             }
         };
@@ -492,64 +492,64 @@
         const vegetablesData = {
             timur: {
                 commitment: [
-                    [190, 205, 200, 215], // DEBY: 810
-                    [185, 190, 200, 210], // NONA: 785
-                    [170, 180, 185, 195], // TO 3919: 730
-                    [200, 210, 215, 225], // SHIMA: 850
-                    [175, 185, 190, 200], // AGNI: 750
-                    [160, 170, 175, 185], // LAVANTA: 690
-                    [145, 150, 155, 160], // GOGOR: 610
-                    [135, 140, 145, 150]  // HERRA: 570
+                    [19, 20.5, 20, 21.5],   // DEBY: 81
+                    [18.5, 19, 20, 21],     // NONA: 78.5
+                    [17, 18, 18.5, 19.5],   // TO 3919: 73
+                    [20, 21, 21.5, 22.5],   // SHIMA: 85
+                    [17.5, 18.5, 19, 20],   // AGNI: 75
+                    [16, 17, 17.5, 18.5],   // LAVANTA: 69
+                    [14.5, 15, 15.5, 16],   // GOGOR: 61
+                    [13.5, 14, 14.5, 15]    // HERRA: 57
                 ],
                 actual: [
-                    [195, 210, 205, 220], // DEBY: 830
-                    [190, 195, 205, 215], // NONA: 805
-                    [175, 185, 190, 200], // TO 3919: 750
-                    [205, 215, 220, 230], // SHIMA: 870
-                    [180, 190, 195, 205], // AGNI: 770
-                    [165, 175, 180, 190], // LAVANTA: 710
-                    [150, 155, 160, 165], // GOGOR: 630
-                    [140, 145, 150, 155]  // HERRA: 590
+                    [19.5, 21, 20.5, 22],   // DEBY: 83
+                    [19, 19.5, 20.5, 21.5], // NONA: 80.5
+                    [17.5, 18.5, 19, 20],   // TO 3919: 75
+                    [20.5, 21.5, 22, 23],   // SHIMA: 87
+                    [18, 19, 19.5, 20.5],   // AGNI: 77
+                    [16.5, 17.5, 18, 19],   // LAVANTA: 71
+                    [15, 15.5, 16, 16.5],   // GOGOR: 63
+                    [14, 14.5, 15, 15.5]    // HERRA: 59
                 ]
             },
             barat: {
                 commitment: [
-                    [195, 200, 205, 210], // DEBY: 810
-                    [180, 185, 195, 205], // NONA: 765
-                    [165, 175, 180, 190], // TO 3919: 710
-                    [200, 205, 215, 220], // SHIMA: 840
-                    [180, 185, 190, 195], // AGNI: 750
-                    [160, 165, 170, 180], // LAVANTA: 675
-                    [140, 145, 150, 160], // GOGOR: 595
-                    [130, 135, 140, 145]  // HERRA: 550
+                    [19.5, 20, 20.5, 21],   // DEBY: 81
+                    [18, 18.5, 19.5, 20.5], // NONA: 76.5
+                    [16.5, 17.5, 18, 19],   // TO 3919: 71
+                    [20, 20.5, 21.5, 22],   // SHIMA: 84
+                    [18, 18.5, 19, 19.5],   // AGNI: 75
+                    [16, 16.5, 17, 18],     // LAVANTA: 67.5
+                    [14, 14.5, 15, 16],     // GOGOR: 59.5
+                    [13, 13.5, 14, 14.5]    // HERRA: 55
                 ],
                 actual: [
-                    [200, 205, 210, 215], // DEBY: 830
-                    [185, 190, 200, 210], // NONA: 785
-                    [170, 180, 185, 195], // TO 3919: 730
-                    [205, 210, 220, 225], // SHIMA: 860
-                    [185, 190, 195, 200], // AGNI: 770
-                    [165, 170, 175, 185], // LAVANTA: 695
-                    [145, 150, 155, 165], // GOGOR: 615
-                    [135, 140, 145, 150]  // HERRA: 570
+                    [20, 20.5, 21, 21.5],   // DEBY: 83
+                    [18.5, 19, 20, 21],     // NONA: 78.5
+                    [17, 18, 18.5, 19.5],   // TO 3919: 73
+                    [20.5, 21, 22, 22.5],   // SHIMA: 86
+                    [18.5, 19, 19.5, 20],   // AGNI: 77
+                    [16.5, 17, 17.5, 18.5], // LAVANTA: 69.5
+                    [14.5, 15, 15.5, 16.5], // GOGOR: 61.5
+                    [13.5, 14, 14.5, 15]    // HERRA: 57
                 ]
             }
         };
 
         // Distributor Wise Business Data (Volume KG, aligned with Territory & Category totals)
         const distributorList = [
-            { name: "PT TANI MAKMUR", territory: "timur", freshCorn: { com: 1180, act: 1215 }, vegetables: { com: 1720, act: 1785 } },
-            { name: "CV AGRO NUSANTARA", territory: "timur", freshCorn: { com: 1020, act: 1045 }, vegetables: { com: 1510, act: 1555 } },
-            { name: "PT SURYA BENIH", territory: "timur", freshCorn: { com: 890, act: 910 }, vegetables: { com: 1365, act: 1395 } },
-            { name: "UD SUMBER PANEN", territory: "timur", freshCorn: { com: 750, act: 750 }, vegetables: { com: 1200, act: 1220 } },
-            { name: "PT MITRA HIJAU", territory: "barat", freshCorn: { com: 1150, act: 1205 }, vegetables: { com: 1690, act: 1750 } },
-            { name: "CV BINTANG TANI", territory: "barat", freshCorn: { com: 985, act: 1020 }, vegetables: { com: 1485, act: 1530 } },
-            { name: "PT KARYA AGRI", territory: "barat", freshCorn: { com: 880, act: 910 }, vegetables: { com: 1330, act: 1365 } },
-            { name: "UD JAYA MAKMUR", territory: "barat", freshCorn: { com: 790, act: 805 }, vegetables: { com: 1190, act: 1210 } }
+            { name: "PT TANI MAKMUR", territory: "timur", freshCorn: { com: 2360, act: 2430 }, vegetables: { com: 172, act: 178.5 } },
+            { name: "CV AGRO NUSANTARA", territory: "timur", freshCorn: { com: 2040, act: 2090 }, vegetables: { com: 151, act: 155.5 } },
+            { name: "PT SURYA BENIH", territory: "timur", freshCorn: { com: 1780, act: 1820 }, vegetables: { com: 136.5, act: 139.5 } },
+            { name: "UD SUMBER PANEN", territory: "timur", freshCorn: { com: 1500, act: 1500 }, vegetables: { com: 120, act: 122 } },
+            { name: "PT MITRA HIJAU", territory: "barat", freshCorn: { com: 2300, act: 2410 }, vegetables: { com: 169, act: 175 } },
+            { name: "CV BINTANG TANI", territory: "barat", freshCorn: { com: 1970, act: 2040 }, vegetables: { com: 148.5, act: 153 } },
+            { name: "PT KARYA AGRI", territory: "barat", freshCorn: { com: 1760, act: 1820 }, vegetables: { com: 133, act: 136.5 } },
+            { name: "UD JAYA MAKMUR", territory: "barat", freshCorn: { com: 1580, act: 1610 }, vegetables: { com: 119, act: 121 } }
         ];
 
-        const months = ["JANUARI", "FEBRUARI", "MARET", "APRIL", "MEI", "JUNI", "JULI", "AGUSTUS", "SEPTEMBER", "OKTOBER", "NOVEMBER", "DESEMBER"];
-        let currentMonthIdx = 7; // AGUSTUS
+        const months = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+        let currentMonthIdx = 7; // AUGUST
         let currentYear = 2026;
 
         let selectedTerritories = { timur: true, barat: true };
@@ -604,7 +604,7 @@
                 targetLabel: 'Commitment',
                 targetShort: 'Com',
                 actualLabel: 'Actual',
-                metaText: '13 Produk · KG',
+                metaText: '13 Hybrids · KG',
                 freshCorn: freshCornData,
                 vegetables: vegetablesData,
                 distributors: distributorList
@@ -615,194 +615,194 @@
                 targetLabel: 'PO Plan',
                 targetShort: 'Plan',
                 actualLabel: 'Actual',
-                metaText: '13 Produk · PO Plan (KG)',
+                metaText: '13 Hybrids · PO Plan (KG)',
                 freshCorn: {
                     timur: {
                         commitment: [
-                            [260, 275, 290, 305], // MADU 59: 1130
-                            [230, 245, 260, 275], // HIBRIX 72: 1010
-                            [205, 220, 235, 245], // ANARA: 905
-                            [185, 195, 210, 220], // REVA: 810
-                            [145, 155, 170, 180]  // LILAC: 650
+                            [520, 550, 580, 610], // MADU 59: 2260
+                            [460, 490, 520, 550], // HIBRIX 72: 2020
+                            [410, 440, 470, 490], // ANARA: 1810
+                            [370, 390, 420, 440], // REVA: 1620
+                            [290, 310, 340, 360]  // LILAC: 1300
                         ],
                         actual: [
-                            [250, 280, 285, 295], // MADU 59: 1110
-                            [240, 250, 255, 280], // HIBRIX 72: 1025
-                            [210, 215, 240, 255], // ANARA: 920
-                            [180, 190, 205, 215], // REVA: 790
-                            [150, 165, 175, 185]  // LILAC: 675
+                            [500, 560, 570, 590], // MADU 59: 2220
+                            [480, 500, 510, 560], // HIBRIX 72: 2050
+                            [420, 430, 480, 510], // ANARA: 1840
+                            [360, 380, 410, 430], // REVA: 1580
+                            [300, 330, 350, 370]  // LILAC: 1350
                         ]
                     },
                     barat: {
                         commitment: [
-                            [245, 260, 275, 290], // MADU 59: 1070
-                            [215, 230, 245, 255], // HIBRIX 72: 945
-                            [195, 205, 220, 230], // ANARA: 850
-                            [175, 185, 195, 205], // REVA: 760
-                            [165, 175, 185, 195]  // LILAC: 720
+                            [490, 520, 550, 580], // MADU 59: 2140
+                            [430, 460, 490, 510], // HIBRIX 72: 1890
+                            [390, 410, 440, 460], // ANARA: 1700
+                            [350, 370, 390, 410], // REVA: 1520
+                            [330, 350, 370, 390]  // LILAC: 1440
                         ],
                         actual: [
-                            [255, 270, 285, 305], // MADU 59: 1115
-                            [220, 235, 240, 260], // HIBRIX 72: 955
-                            [190, 210, 225, 235], // ANARA: 860
-                            [180, 190, 200, 210], // REVA: 780
-                            [170, 180, 190, 200]  // LILAC: 740
+                            [510, 540, 570, 610], // MADU 59: 2230
+                            [440, 470, 480, 520], // HIBRIX 72: 1910
+                            [380, 420, 450, 470], // ANARA: 1720
+                            [360, 380, 400, 420], // REVA: 1560
+                            [340, 360, 380, 400]  // LILAC: 1480
                         ]
                     }
                 },
                 vegetables: {
                     timur: {
                         commitment: [
-                            [225, 235, 245, 255], // DEBY: 960
-                            [210, 220, 230, 240], // NONA: 900
-                            [190, 200, 210, 220], // TO 3919: 820
-                            [235, 245, 255, 265], // SHIMA: 1000
-                            [200, 210, 220, 230], // AGNI: 860
-                            [180, 190, 200, 210], // LAVANTA: 780
-                            [165, 175, 180, 190], // GOGOR: 710
-                            [150, 160, 170, 180]  // HERRA: 660
+                            [22.5, 23.5, 24.5, 25.5], // DEBY: 96
+                            [21, 22, 23, 24],         // NONA: 90
+                            [19, 20, 21, 22],         // TO 3919: 82
+                            [23.5, 24.5, 25.5, 26.5], // SHIMA: 100
+                            [20, 21, 22, 23],         // AGNI: 86
+                            [18, 19, 20, 21],         // LAVANTA: 78
+                            [16.5, 17.5, 18, 19],     // GOGOR: 71
+                            [15, 16, 17, 18]          // HERRA: 66
                         ],
                         actual: [
-                            [230, 240, 250, 260], // DEBY: 980
-                            [205, 225, 235, 245], // NONA: 910
-                            [195, 205, 215, 225], // TO 3919: 840
-                            [240, 250, 260, 275], // SHIMA: 1025
-                            [195, 215, 225, 235], // AGNI: 870
-                            [185, 195, 205, 215], // LAVANTA: 800
-                            [160, 170, 185, 195], // GOGOR: 710
-                            [155, 165, 175, 185]  // HERRA: 680
+                            [23, 24, 25, 26],         // DEBY: 98
+                            [20.5, 22.5, 23.5, 24.5], // NONA: 91
+                            [19.5, 20.5, 21.5, 22.5], // TO 3919: 84
+                            [24, 25, 26, 27.5],       // SHIMA: 102.5
+                            [19.5, 21.5, 22.5, 23.5], // AGNI: 87
+                            [18.5, 19.5, 20.5, 21.5], // LAVANTA: 80
+                            [16, 17, 18.5, 19.5],     // GOGOR: 71
+                            [15.5, 16.5, 17.5, 18.5]  // HERRA: 68
                         ]
                     },
                     barat: {
                         commitment: [
-                            [215, 225, 235, 245], // DEBY: 920
-                            [205, 215, 220, 230], // NONA: 870
-                            [185, 195, 205, 215], // TO 3919: 800
-                            [225, 235, 245, 255], // SHIMA: 960
-                            [195, 205, 215, 225], // AGNI: 840
-                            [175, 185, 195, 205], // LAVANTA: 760
-                            [160, 170, 175, 185], // GOGOR: 690
-                            [145, 155, 165, 175]  // HERRA: 640
+                            [21.5, 22.5, 23.5, 24.5], // DEBY: 92
+                            [20.5, 21.5, 22, 23],     // NONA: 87
+                            [18.5, 19.5, 20.5, 21.5], // TO 3919: 80
+                            [22.5, 23.5, 24.5, 25.5], // SHIMA: 96
+                            [19.5, 20.5, 21.5, 22.5], // AGNI: 84
+                            [17.5, 18.5, 19.5, 20.5], // LAVANTA: 76
+                            [16, 17, 17.5, 18.5],     // GOGOR: 69
+                            [14.5, 15.5, 16.5, 17.5]  // HERRA: 64
                         ],
                         actual: [
-                            [220, 230, 240, 255], // DEBY: 945
-                            [200, 210, 225, 235], // NONA: 870
-                            [190, 200, 210, 220], // TO 3919: 820
-                            [230, 245, 250, 265], // SHIMA: 990
-                            [190, 200, 210, 220], // AGNI: 820
-                            [180, 190, 200, 210], // LAVANTA: 780
-                            [165, 175, 180, 190], // GOGOR: 710
-                            [150, 160, 170, 180]  // HERRA: 660
+                            [22, 23, 24, 25.5],       // DEBY: 94.5
+                            [20, 21, 22.5, 23.5],     // NONA: 87
+                            [19, 20, 21, 22],         // TO 3919: 82
+                            [23, 24.5, 25, 26.5],     // SHIMA: 99
+                            [19, 20, 21, 22],         // AGNI: 82
+                            [18, 19, 20, 21],         // LAVANTA: 78
+                            [16.5, 17.5, 18, 19],     // GOGOR: 71
+                            [15, 16, 17, 18]          // HERRA: 66
                         ]
                     }
                 },
                 distributors: [
-                    { name: "PT TANI MAKMUR", territory: "timur", freshCorn: { com: 1380, act: 1405 }, vegetables: { com: 1990, act: 2035 } },
-                    { name: "CV AGRO NUSANTARA", territory: "timur", freshCorn: { com: 1195, act: 1190 }, vegetables: { com: 1740, act: 1775 } },
-                    { name: "PT SURYA BENIH", territory: "timur", freshCorn: { com: 1040, act: 1045 }, vegetables: { com: 1570, act: 1595 } },
-                    { name: "UD SUMBER PANEN", territory: "timur", freshCorn: { com: 890, act: 880 }, vegetables: { com: 1390, act: 1410 } },
-                    { name: "PT MITRA HIJAU", territory: "barat", freshCorn: { com: 1320, act: 1365 }, vegetables: { com: 1930, act: 1975 } },
-                    { name: "CV BINTANG TANI", territory: "barat", freshCorn: { com: 1145, act: 1175 }, vegetables: { com: 1685, act: 1715 } },
-                    { name: "PT KARYA AGRI", territory: "barat", freshCorn: { com: 995, act: 1015 }, vegetables: { com: 1515, act: 1540 } },
-                    { name: "UD JAYA MAKMUR", territory: "barat", freshCorn: { com: 885, act: 895 }, vegetables: { com: 1350, act: 1365 } }
+                    { name: "PT TANI MAKMUR", territory: "timur", freshCorn: { com: 2760, act: 2810 }, vegetables: { com: 199, act: 203.5 } },
+                    { name: "CV AGRO NUSANTARA", territory: "timur", freshCorn: { com: 2390, act: 2380 }, vegetables: { com: 174, act: 177.5 } },
+                    { name: "PT SURYA BENIH", territory: "timur", freshCorn: { com: 2080, act: 2090 }, vegetables: { com: 157, act: 159.5 } },
+                    { name: "UD SUMBER PANEN", territory: "timur", freshCorn: { com: 1780, act: 1760 }, vegetables: { com: 139, act: 141 } },
+                    { name: "PT MITRA HIJAU", territory: "barat", freshCorn: { com: 2640, act: 2730 }, vegetables: { com: 193, act: 197.5 } },
+                    { name: "CV BINTANG TANI", territory: "barat", freshCorn: { com: 2290, act: 2350 }, vegetables: { com: 168.5, act: 171.5 } },
+                    { name: "PT KARYA AGRI", territory: "barat", freshCorn: { com: 1990, act: 2030 }, vegetables: { com: 151.5, act: 154 } },
+                    { name: "UD JAYA MAKMUR", territory: "barat", freshCorn: { com: 1770, act: 1790 }, vegetables: { com: 135, act: 136.5 } }
                 ]
             },
             activity: {
-                unitMain: 'Aktivitas',
-                unitShort: 'Akt',
+                unitMain: 'Activities',
+                unitShort: 'Act',
                 targetLabel: 'Target',
                 targetShort: 'Tgt',
                 actualLabel: 'Actual',
-                metaText: '13 Produk · Jumlah Aktivitas',
+                metaText: '13 Hybrids · Total Activities',
                 freshCorn: {
                     timur: {
                         commitment: [
-                            [6, 7, 8, 8], // MADU 59: 29
-                            [5, 6, 7, 7], // HIBRIX 72: 25
-                            [5, 5, 6, 6], // ANARA: 22
-                            [4, 5, 5, 6], // REVA: 20
-                            [4, 4, 5, 5]  // LILAC: 18
+                            [12, 14, 16, 16], // MADU 59: 58
+                            [10, 12, 14, 14], // HIBRIX 72: 50
+                            [10, 10, 12, 12], // ANARA: 44
+                            [8, 10, 10, 12],  // REVA: 40
+                            [8, 8, 10, 10]    // LILAC: 36
                         ],
                         actual: [
-                            [7, 8, 7, 9], // MADU 59: 31
-                            [6, 6, 7, 8], // HIBRIX 72: 27
-                            [5, 6, 6, 7], // ANARA: 24
-                            [4, 5, 6, 6], // REVA: 21
-                            [4, 5, 5, 5]  // LILAC: 19
+                            [14, 16, 14, 18], // MADU 59: 62
+                            [12, 12, 14, 16], // HIBRIX 72: 54
+                            [10, 12, 12, 14], // ANARA: 48
+                            [8, 10, 12, 12],  // REVA: 42
+                            [8, 10, 10, 10]   // LILAC: 38
                         ]
                     },
                     barat: {
                         commitment: [
-                            [6, 6, 7, 8], // MADU 59: 27
-                            [5, 6, 6, 7], // HIBRIX 72: 24
-                            [4, 5, 6, 6], // ANARA: 21
-                            [4, 4, 5, 5], // REVA: 18
-                            [4, 4, 5, 5]  // LILAC: 18
+                            [12, 12, 14, 16], // MADU 59: 54
+                            [10, 12, 12, 14], // HIBRIX 72: 48
+                            [8, 10, 12, 12],  // ANARA: 42
+                            [8, 8, 10, 10],   // REVA: 36
+                            [8, 8, 10, 10]    // LILAC: 36
                         ],
                         actual: [
-                            [6, 7, 8, 8], // MADU 59: 29
-                            [5, 6, 7, 7], // HIBRIX 72: 25
-                            [5, 5, 6, 7], // ANARA: 23
-                            [4, 5, 5, 6], // REVA: 20
-                            [4, 4, 5, 5]  // LILAC: 18
+                            [12, 14, 16, 16], // MADU 59: 58
+                            [10, 12, 14, 14], // HIBRIX 72: 50
+                            [10, 10, 12, 14], // ANARA: 46
+                            [8, 10, 10, 12],  // REVA: 40
+                            [8, 8, 10, 10]    // LILAC: 36
                         ]
                     }
                 },
                 vegetables: {
                     timur: {
                         commitment: [
-                            [5, 6, 6, 7], // DEBY: 24
-                            [5, 5, 6, 6], // NONA: 22
-                            [4, 5, 5, 6], // TO 3919: 20
-                            [6, 6, 7, 7], // SHIMA: 26
-                            [5, 5, 6, 6], // AGNI: 22
-                            [4, 5, 5, 5], // LAVANTA: 19
-                            [4, 4, 5, 5], // GOGOR: 18
-                            [3, 4, 4, 5]  // HERRA: 16
+                            [0.5, 0.6, 0.6, 0.7], // DEBY: 2.4
+                            [0.5, 0.5, 0.6, 0.6], // NONA: 2.2
+                            [0.4, 0.5, 0.5, 0.6], // TO 3919: 2.0
+                            [0.6, 0.6, 0.7, 0.7], // SHIMA: 2.6
+                            [0.5, 0.5, 0.6, 0.6], // AGNI: 2.2
+                            [0.4, 0.5, 0.5, 0.5], // LAVANTA: 1.9
+                            [0.4, 0.4, 0.5, 0.5], // GOGOR: 1.8
+                            [0.3, 0.4, 0.4, 0.5]  // HERRA: 1.6
                         ],
                         actual: [
-                            [6, 6, 7, 7], // DEBY: 26
-                            [5, 6, 6, 7], // NONA: 24
-                            [5, 5, 6, 6], // TO 3919: 22
-                            [6, 7, 7, 8], // SHIMA: 28
-                            [5, 6, 6, 6], // AGNI: 23
-                            [4, 5, 6, 5], // LAVANTA: 20
-                            [4, 5, 5, 5], // GOGOR: 19
-                            [4, 4, 5, 4]  // HERRA: 17
+                            [0.6, 0.6, 0.7, 0.7], // DEBY: 2.6
+                            [0.5, 0.6, 0.6, 0.7], // NONA: 2.4
+                            [0.5, 0.5, 0.6, 0.6], // TO 3919: 2.2
+                            [0.6, 0.7, 0.7, 0.8], // SHIMA: 2.8
+                            [0.5, 0.6, 0.6, 0.6], // AGNI: 2.3
+                            [0.4, 0.5, 0.6, 0.5], // LAVANTA: 2.0
+                            [0.4, 0.5, 0.5, 0.5], // GOGOR: 1.9
+                            [0.4, 0.4, 0.5, 0.4]  // HERRA: 1.7
                         ]
                     },
                     barat: {
                         commitment: [
-                            [5, 5, 6, 7], // DEBY: 23
-                            [5, 5, 5, 6], // NONA: 21
-                            [4, 5, 5, 5], // TO 3919: 19
-                            [5, 6, 6, 7], // SHIMA: 24
-                            [5, 5, 5, 6], // AGNI: 21
-                            [4, 4, 5, 5], // LAVANTA: 18
-                            [4, 4, 4, 5], // GOGOR: 17
-                            [3, 4, 4, 4]  // HERRA: 15
+                            [0.5, 0.5, 0.6, 0.7], // DEBY: 2.3
+                            [0.5, 0.5, 0.5, 0.6], // NONA: 2.1
+                            [0.4, 0.5, 0.5, 0.5], // TO 3919: 1.9
+                            [0.5, 0.6, 0.6, 0.7], // SHIMA: 2.4
+                            [0.5, 0.5, 0.5, 0.6], // AGNI: 2.1
+                            [0.4, 0.4, 0.5, 0.5], // LAVANTA: 1.8
+                            [0.4, 0.4, 0.4, 0.5], // GOGOR: 1.7
+                            [0.3, 0.4, 0.4, 0.4]  // HERRA: 1.5
                         ],
                         actual: [
-                            [5, 6, 6, 7], // DEBY: 24
-                            [5, 5, 6, 6], // NONA: 22
-                            [4, 5, 6, 5], // TO 3919: 20
-                            [6, 6, 7, 7], // SHIMA: 26
-                            [5, 6, 5, 6], // AGNI: 22
-                            [4, 5, 5, 5], // LAVANTA: 19
-                            [4, 4, 5, 5], // GOGOR: 18
-                            [3, 4, 4, 5]  // HERRA: 16
+                            [0.5, 0.6, 0.6, 0.7], // DEBY: 2.4
+                            [0.5, 0.5, 0.6, 0.6], // NONA: 2.2
+                            [0.4, 0.5, 0.6, 0.5], // TO 3919: 2.0
+                            [0.6, 0.6, 0.7, 0.7], // SHIMA: 2.6
+                            [0.5, 0.6, 0.5, 0.6], // AGNI: 2.2
+                            [0.4, 0.5, 0.5, 0.5], // LAVANTA: 1.9
+                            [0.4, 0.4, 0.5, 0.5], // GOGOR: 1.8
+                            [0.3, 0.4, 0.4, 0.5]  // HERRA: 1.6
                         ]
                     }
                 },
                 distributors: [
-                    { name: "PT TANI MAKMUR", territory: "timur", freshCorn: { com: 35, act: 38 }, vegetables: { com: 50, act: 54 } },
-                    { name: "CV AGRO NUSANTARA", territory: "timur", freshCorn: { com: 30, act: 32 }, vegetables: { com: 44, act: 47 } },
-                    { name: "PT SURYA BENIH", territory: "timur", freshCorn: { com: 26, act: 28 }, vegetables: { com: 39, act: 42 } },
-                    { name: "UD SUMBER PANEN", territory: "timur", freshCorn: { com: 23, act: 24 }, vegetables: { com: 34, act: 36 } },
-                    { name: "PT MITRA HIJAU", territory: "barat", freshCorn: { com: 33, act: 36 }, vegetables: { com: 48, act: 51 } },
-                    { name: "CV BINTANG TANI", territory: "barat", freshCorn: { com: 28, act: 30 }, vegetables: { com: 41, act: 44 } },
-                    { name: "PT KARYA AGRI", territory: "barat", freshCorn: { com: 25, act: 26 }, vegetables: { com: 37, act: 39 } },
-                    { name: "UD JAYA MAKMUR", territory: "barat", freshCorn: { com: 22, act: 23 }, vegetables: { com: 32, act: 33 } }
+                    { name: "PT TANI MAKMUR", territory: "timur", freshCorn: { com: 70, act: 76 }, vegetables: { com: 5, act: 5.4 } },
+                    { name: "CV AGRO NUSANTARA", territory: "timur", freshCorn: { com: 60, act: 64 }, vegetables: { com: 4.4, act: 4.7 } },
+                    { name: "PT SURYA BENIH", territory: "timur", freshCorn: { com: 52, act: 56 }, vegetables: { com: 3.9, act: 4.2 } },
+                    { name: "UD SUMBER PANEN", territory: "timur", freshCorn: { com: 46, act: 48 }, vegetables: { com: 3.4, act: 3.6 } },
+                    { name: "PT MITRA HIJAU", territory: "barat", freshCorn: { com: 66, act: 72 }, vegetables: { com: 4.8, act: 5.1 } },
+                    { name: "CV BINTANG TANI", territory: "barat", freshCorn: { com: 56, act: 60 }, vegetables: { com: 4.1, act: 4.4 } },
+                    { name: "PT KARYA AGRI", territory: "barat", freshCorn: { com: 50, act: 52 }, vegetables: { com: 3.7, act: 3.9 } },
+                    { name: "UD JAYA MAKMUR", territory: "barat", freshCorn: { com: 44, act: 46 }, vegetables: { com: 3.2, act: 3.3 } }
                 ]
             }
         };
@@ -835,6 +835,10 @@
             }
         }
 
+        function roundClean(val) {
+            return Math.round(val * 100) / 100;
+        }
+
         // Essential Core Aggregators for Fresh Corn & Vegetables
         function getFreshCornData(territory) {
             const numProds = freshCornProducts.length;
@@ -860,6 +864,8 @@
                         prodAct[p] += aBarat;
                     }
                 }
+                prodCom[p] = roundClean(prodCom[p]);
+                prodAct[p] = roundClean(prodAct[p]);
             }
             return { prodCom, prodAct };
         }
@@ -888,6 +894,8 @@
                         prodAct[p] += aBarat;
                     }
                 }
+                prodCom[p] = roundClean(prodCom[p]);
+                prodAct[p] = roundClean(prodAct[p]);
             }
             return { prodCom, prodAct };
         }
@@ -906,7 +914,7 @@
                     const gap = stats.act - stats.com;
                     return {
                         name: d.name,
-                        territory: d.territory === 'timur' ? 'Timur' : 'Barat',
+                        territory: d.territory === 'timur' ? 'East' : 'West',
                         com: stats.com,
                         act: stats.act,
                         pct: pct,
@@ -986,7 +994,7 @@
 
             const sub1 = document.getElementById('dimSubtitle1');
             const sub2 = document.getElementById('dimSubtitle2');
-            const labelText = rightDimension === 'distributor' ? 'Per Distributor' : 'Per Produk';
+            const labelText = rightDimension === 'distributor' ? 'By Distributor' : 'By Hybrid';
             if (sub1) sub1.innerText = labelText;
             if (sub2) sub2.innerText = labelText;
         }
@@ -1052,20 +1060,31 @@
                 }
             }
 
+            for (let i = 0; i < 4; i++) {
+                comW[i] = roundClean(comW[i]);
+                actW[i] = roundClean(actW[i]);
+                timurComW[i] = roundClean(timurComW[i]);
+                baratComW[i] = roundClean(baratComW[i]);
+                timurActW[i] = roundClean(timurActW[i]);
+                baratActW[i] = roundClean(baratActW[i]);
+            }
+
             return { comW, actW, timurComW, baratComW, timurActW, baratActW };
         }
 
         function updateGradientCard(id, act, com, isCurrency) {
+            const actVal = roundClean(act);
+            const comVal = roundClean(com);
             const actEl = document.getElementById(`act-${id}`);
             const comEl = document.getElementById(`com-${id}`);
             if (actEl) {
-                actEl.innerText = isCurrency ? ('Rp ' + act.toLocaleString('id-ID') + ' Jt') : act.toLocaleString('id-ID');
+                actEl.innerText = isCurrency ? ('IDR ' + actVal.toLocaleString('id-ID') + 'M') : actVal.toLocaleString('id-ID');
             }
             if (comEl) {
-                comEl.innerText = com.toLocaleString('id-ID');
+                comEl.innerText = comVal.toLocaleString('id-ID');
             }
             
-            const gap = act - com;
+            const gap = roundClean(actVal - comVal);
             const gapEl = document.getElementById(`gap-${id}`);
             if (gapEl) {
                 gapEl.innerText = (gap >= 0 ? '+' : '') + gap.toLocaleString('id-ID');
@@ -1163,11 +1182,11 @@
             const badge = document.getElementById(elemId);
             if (!badge) return;
             if (territory === 'all') {
-                badge.innerText = 'Timur & Barat';
+                badge.innerText = 'East & West';
             } else if (territory === 'timur') {
-                badge.innerText = 'Timur';
+                badge.innerText = 'East';
             } else if (territory === 'barat') {
-                badge.innerText = 'Barat';
+                badge.innerText = 'West';
             } else {
                 badge.innerText = '-';
             }
@@ -1250,7 +1269,7 @@
             } else if (currentTerritory === 'timur') {
                 titleEl.innerHTML = `East - <span class="text-[#0251b0] sm:text-blue-600">Vegetables</span>`;
             } else if (currentTerritory === 'none') {
-                titleEl.innerHTML = `Pilih Wilayah - <span class="text-[#0251b0] sm:text-blue-600">Vegetables</span>`;
+                titleEl.innerHTML = `Select Region - <span class="text-[#0251b0] sm:text-blue-600">Vegetables</span>`;
             } else {
                 titleEl.innerHTML = `Indonesia - <span class="text-[#0251b0] sm:text-blue-600">Vegetables</span>`;
             }
@@ -1410,7 +1429,7 @@
                 const barRad = isMobile ? 14 : 16;
                 datasets = [
                     {
-                        label: `${targetPrefix} Timur`,
+                        label: `${targetPrefix} East`,
                         data: comTimurPct,
                         rawNominals: comTimurNom,
                         backgroundColor: gradTimurBlue,
@@ -1422,10 +1441,10 @@
                         stack: 'commitment'
                     },
                     {
-                        label: `${targetPrefix} Barat`,
+                        label: `${targetPrefix} West`,
                         data: comBaratPct,
                         rawNominals: comBaratNom,
-                        totalNominals: comTimurNom.map((v, idx) => v + comBaratNom[idx]),
+                        totalNominals: comTimurNom.map((v, idx) => roundClean(v + comBaratNom[idx])),
                         backgroundColor: gradBaratNavy,
                         hoverBackgroundColor: '#1d4ed8',
                         borderColor: 'rgba(255, 255, 255, 0.28)',
@@ -1436,7 +1455,7 @@
                         isCommitTop: true
                     },
                     {
-                        label: 'Actual Timur',
+                        label: 'Actual East',
                         data: actTimurPct,
                         rawNominals: actTimurNom,
                         segmentPcts: actTimurVsComPct,
@@ -1449,11 +1468,11 @@
                         stack: 'actual'
                     },
                     {
-                        label: 'Actual Barat',
+                        label: 'Actual West',
                         data: actBaratPct,
                         rawNominals: actBaratNom,
                         segmentPcts: actBaratVsComPct,
-                        totalNominals: actTimurNom.map((v, idx) => v + actBaratNom[idx]),
+                        totalNominals: actTimurNom.map((v, idx) => roundClean(v + actBaratNom[idx])),
                         backgroundColor: gradBaratLime,
                         hoverBackgroundColor: '#4ade80',
                         borderColor: 'rgba(255, 255, 255, 0.45)',
@@ -1649,9 +1668,11 @@
                                         }
                                     });
                                     if (comNom > 0) {
-                                        const totalPct = Math.round((actNom / comNom) * 1000) / 10;
-                                        const gap = actNom - comNom;
-                                        return ` Total Actual: ${totalPct}%\n Total Nilai: ${actNom.toLocaleString('id-ID')} / ${comNom.toLocaleString('id-ID')} ${tabCfg.unitShort}\n Gap: ${gap >= 0 ? '+' : ''}${gap.toLocaleString('id-ID')} ${tabCfg.unitShort}`;
+                                        const cleanAct = roundClean(actNom);
+                                        const cleanCom = roundClean(comNom);
+                                        const totalPct = Math.round((cleanAct / cleanCom) * 1000) / 10;
+                                        const gap = roundClean(cleanAct - cleanCom);
+                                        return ` Total Actual: ${totalPct}%\n Total Value: ${cleanAct.toLocaleString('id-ID')} / ${cleanCom.toLocaleString('id-ID')} ${tabCfg.unitShort}\n Gap: ${gap >= 0 ? '+' : ''}${gap.toLocaleString('id-ID')} ${tabCfg.unitShort}`;
                                     }
                                     return '';
                                 }
@@ -1914,8 +1935,8 @@
                                     const act = prodAct[idx] || 0;
                                     if (com > 0) {
                                         const pct = Math.round((act / com) * 100);
-                                        const gap = act - com;
-                                        return ` Pencapaian: ${pct}% · Gap: ${gap >= 0 ? '+' : ''}${gap.toLocaleString('id-ID')} ${tabCfg.unitShort}`;
+                                        const gap = roundClean(act - com);
+                                        return ` Achievement: ${pct}% · Gap: ${gap >= 0 ? '+' : ''}${gap.toLocaleString('id-ID')} ${tabCfg.unitShort}`;
                                     }
                                     return '';
                                 }
