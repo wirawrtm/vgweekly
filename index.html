@@ -109,7 +109,7 @@
 <body class="bg-gradient-to-b from-[#cfe2ff] via-[#dceaff] to-[#c9defd] sm:bg-none sm:bg-[#f0f4f9] text-slate-800 min-h-screen lg:h-screen lg:overflow-hidden flex flex-col px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[calc(max(1rem,env(safe-area-inset-bottom))+6.25rem)] sm:p-4 lg:p-3 gap-3.5 sm:gap-3 lg:gap-2.5 overflow-x-hidden">
 
     <!-- TOP HEADER: MOBILE CARDLESS EDITORIAL BAR / DESKTOP CLEAN WHITE BAR -->
-    <header class="relative sm:overflow-hidden bg-transparent sm:bg-white rounded-none sm:rounded-[30px] p-0 pt-2 sm:px-5 sm:py-3.5 lg:px-4 lg:py-2 shadow-none sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border-0 sm:border sm:border-slate-100 shrink-0">
+    <header class="relative sm:overflow-hidden bg-transparent sm:bg-white rounded-none sm:rounded-[30px] p-0 pt-2 mb-6 sm:mb-0 sm:px-5 sm:py-3.5 lg:px-4 lg:py-2 shadow-none sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border-0 sm:border sm:border-slate-100 shrink-0">
         <!-- Mobile: Enlarged Logo on left, Title + Menu stacked to the right, Region + Week fixed bottom dock; Desktop: single proportional row -->
         <div class="relative z-10 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between lg:flex-nowrap lg:gap-4">
             <!-- Logo & Title (dissolved into grid on mobile so logo spans Title + Menu rows) -->
@@ -245,27 +245,26 @@
                     </div>
                 </div>
 
-                <!-- CARD 3: TOTAL (Hero anchor with SVG Radial Ring on mobile; 3rd column on sm+) -->
+                <!-- CARD 3: TOTAL (Hero anchor with Right-Side Card-Height Semicircle Gauge on mobile; 3rd column on sm+) -->
                 <div class="order-1 sm:order-3 col-span-2 sm:col-span-1 bg-gradient-to-br from-[#dcff5c] via-[#c7f932] to-[#98df1a] sm:bg-gradient-to-r sm:from-[#d1ff42] sm:to-[#a3e635] text-slate-900 rounded-[22px] sm:rounded-[20px] p-4 lg:p-3 shadow-[0_14px_28px_-10px_rgba(132,204,22,0.5)] ring-1 ring-inset ring-white/60 border border-lime-300/60 relative overflow-hidden flex flex-col justify-between min-w-0">
-                    <div class="flex items-center justify-between gap-3">
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center justify-between sm:justify-between gap-2">
-                                <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wider text-slate-800 uppercase">TOTAL SUMMARY</span>
-                                <span id="tag-kpi-total" class="text-[9px] font-extrabold text-slate-950 bg-black/10 px-2.5 py-0.5 rounded-full border border-black/10 whitespace-nowrap shrink-0">AUGUST</span>
-                            </div>
-                            <div class="mt-1.5 lg:mt-1 flex items-baseline gap-1.5">
-                                <span id="act-kpi-total" class="text-[28px] sm:text-[26px] lg:text-[22px] leading-none lg:leading-tight font-extrabold tracking-tight text-slate-950 tabular-nums">0</span>
-                                <span class="text-xs font-bold text-slate-700 unit-label-main">KG</span>
-                            </div>
-                        </div>
+                    <!-- Mobile Right-Side Full-Height Semicircle Gauge -->
+                    <div class="sm:hidden pointer-events-none absolute -inset-y-5 right-0 flex items-center justify-end" aria-hidden="true">
+                        <svg class="h-full w-auto block" viewBox="0 0 100 140">
+                            <path d="M 92 132 A 62 62 0 0 1 92 8 L 92 132 Z" fill="rgba(15,23,42,0.06)" />
+                            <path d="M 92 132 A 62 62 0 0 1 92 8" fill="none" stroke="rgba(15,23,42,0.14)" stroke-width="14" stroke-linecap="round" />
+                            <path id="ring-kpi-total" class="kpi-ring-progress" d="M 92 132 A 62 62 0 0 1 92 8" fill="none" stroke="#0f172a" stroke-width="14" stroke-linecap="round" stroke-dasharray="194.78" stroke-dashoffset="194.78" />
+                        </svg>
+                        <span id="ring-text-kpi-total" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[20px] font-black tracking-tight text-slate-950 tabular-nums">0%</span>
+                    </div>
 
-                        <!-- Mobile SVG Radial Achievement Ring -->
-                        <div class="sm:hidden relative w-14 h-14 shrink-0 flex items-center justify-center">
-                            <svg class="w-14 h-14 -rotate-90" viewBox="0 0 56 56">
-                                <circle cx="28" cy="28" r="22" fill="none" stroke="rgba(15,23,42,0.14)" stroke-width="5.5" />
-                                <circle id="ring-kpi-total" class="kpi-ring-progress" cx="28" cy="28" r="22" fill="none" stroke="#0f172a" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="138.23" stroke-dashoffset="138.23" />
-                            </svg>
-                            <span id="ring-text-kpi-total" class="absolute text-[11px] font-extrabold text-slate-950 tabular-nums">0%</span>
+                    <div class="relative z-10 pr-[84px] sm:pr-0">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wider text-slate-800 uppercase">TOTAL SUMMARY</span>
+                            <span id="tag-kpi-total" class="text-[9px] font-extrabold text-slate-950 bg-black/10 px-2.5 py-0.5 rounded-full border border-black/10 whitespace-nowrap shrink-0">AUGUST</span>
+                        </div>
+                        <div class="mt-1.5 lg:mt-1 flex items-baseline gap-1.5">
+                            <span id="act-kpi-total" class="text-[24px] min-[375px]:text-[28px] sm:text-[26px] lg:text-[22px] leading-none lg:leading-tight font-extrabold tracking-tight text-slate-950 tabular-nums">0</span>
+                            <span class="text-xs font-bold text-slate-700 unit-label-main">KG</span>
                         </div>
                     </div>
 
@@ -278,7 +277,7 @@
                         </div>
                     </div>
 
-                    <div class="mt-3 sm:mt-0 pt-2 sm:pt-0 border-t border-slate-900/[0.12] sm:border-0 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[10px] font-bold text-slate-800 tabular-nums">
+                    <div class="relative z-10 pr-[84px] sm:pr-0 mt-3 sm:mt-0 pt-2 sm:pt-0 border-t border-slate-900/[0.12] sm:border-0 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[9.5px] min-[375px]:text-[10px] font-bold text-slate-800 tabular-nums">
                         <span>TARGET <span id="com-kpi-total" class="font-extrabold text-slate-950">0</span> <span class="unit-label-short">KG</span></span>
                         <span>GAP <span id="gap-kpi-total" class="font-extrabold text-slate-950 bg-white/45 sm:bg-transparent px-2 sm:px-0 py-0.5 sm:py-0 rounded-full">0</span> <span class="unit-label-short">KG</span></span>
                     </div>
@@ -344,31 +343,30 @@
                 <div class="bg-gradient-to-b from-[#eff6ff] via-[#e6f0ff] to-[#dceafe] sm:bg-none sm:bg-white rounded-[24px] sm:rounded-[26px] shadow-[0_14px_34px_-12px_rgba(2,81,176,0.16)] sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-[#c7ddff] sm:border-slate-100 flex flex-col justify-between overflow-hidden min-w-0 lg:min-h-0">
                     <!-- KPI CARD: FRESH CORN -->
                     <div class="bg-gradient-to-br from-[#0251b0] via-[#0066ff] to-[#0099ff] sm:bg-gradient-to-r sm:from-[#0099ff] sm:to-[#0066ff] text-white p-4 sm:p-5 lg:p-3 rounded-b-[22px] shadow-[0_10px_24px_-8px_rgba(0,102,255,0.45)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between shrink-0">
-                        <div class="flex items-center justify-between gap-3">
-                            <div class="min-w-0 flex-1">
-                                <!-- Header with Title and Territory Badge -->
-                                <div class="flex items-center justify-between sm:justify-between gap-2">
-                                    <h3 class="text-xs sm:text-[13px] lg:text-xs font-extrabold tracking-wider text-white uppercase whitespace-nowrap flex items-center gap-1.5">
-                                        <span class="sm:hidden inline-flex w-5 h-5 rounded-full bg-white/15 items-center justify-center"><i class="fa-solid fa-seedling text-[10px] text-[#d1ff42]"></i></span>
-                                        Fresh Corn
-                                    </h3>
-                                    <span id="totTerritoryLabel1" class="text-[9px] font-bold text-white bg-white/20 px-2 py-0.5 rounded-full border border-white/20 whitespace-nowrap shrink-0">East &amp; West</span>
-                                </div>
-                                
-                                <!-- Main Qty Value -->
-                                <div class="mt-2 sm:mt-1.5 lg:mt-1 flex items-baseline gap-1.5">
-                                    <span id="act-tot-1" class="text-[26px] lg:text-[22px] leading-none font-extrabold tracking-tight text-white tabular-nums">0</span>
-                                    <span class="text-xs font-semibold text-blue-100 unit-label-main">KG</span>
-                                </div>
-                            </div>
+                        <!-- Mobile Right-Side Full-Height Semicircle Gauge -->
+                        <div class="sm:hidden pointer-events-none absolute -inset-y-5 right-0 flex items-center justify-end" aria-hidden="true">
+                            <svg class="h-full w-auto block" viewBox="0 0 100 140">
+                                <path d="M 92 132 A 62 62 0 0 1 92 8 L 92 132 Z" fill="rgba(255,255,255,0.08)" />
+                                <path d="M 92 132 A 62 62 0 0 1 92 8" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="14" stroke-linecap="round" />
+                                <path id="ring-tot-1" class="kpi-ring-progress" d="M 92 132 A 62 62 0 0 1 92 8" fill="none" stroke="#d1ff42" stroke-width="14" stroke-linecap="round" stroke-dasharray="194.78" stroke-dashoffset="194.78" />
+                            </svg>
+                            <span id="ring-text-tot-1" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[20px] font-black tracking-tight text-white tabular-nums">0%</span>
+                        </div>
 
-                            <!-- Mobile SVG Radial Ring -->
-                            <div class="sm:hidden relative w-[52px] h-[52px] shrink-0 flex items-center justify-center">
-                                <svg class="w-[52px] h-[52px] -rotate-90" viewBox="0 0 52 52">
-                                    <circle cx="26" cy="26" r="20" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="5" />
-                                    <circle id="ring-tot-1" class="kpi-ring-progress" cx="26" cy="26" r="20" fill="none" stroke="#d1ff42" stroke-width="5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" />
-                                </svg>
-                                <span id="ring-text-tot-1" class="absolute text-[10.5px] font-extrabold text-white tabular-nums">0%</span>
+                        <div class="relative z-10 pr-[84px] sm:pr-0">
+                            <!-- Header with Title and Territory Badge -->
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-xs sm:text-[13px] lg:text-xs font-extrabold tracking-wider text-white uppercase whitespace-nowrap flex items-center gap-1.5">
+                                    <span class="sm:hidden inline-flex w-5 h-5 rounded-full bg-white/15 items-center justify-center"><i class="fa-solid fa-seedling text-[10px] text-[#d1ff42]"></i></span>
+                                    Fresh Corn
+                                </h3>
+                                <span id="totTerritoryLabel1" class="text-[9px] font-bold text-white bg-white/20 px-2 py-0.5 rounded-full border border-white/20 whitespace-nowrap shrink-0">East &amp; West</span>
+                            </div>
+                            
+                            <!-- Main Qty Value -->
+                            <div class="mt-2 sm:mt-1.5 lg:mt-1 flex items-baseline gap-1.5">
+                                <span id="act-tot-1" class="text-[24px] min-[375px]:text-[26px] lg:text-[22px] leading-none font-extrabold tracking-tight text-white tabular-nums">0</span>
+                                <span class="text-xs font-semibold text-blue-100 unit-label-main">KG</span>
                             </div>
                         </div>
 
@@ -383,7 +381,7 @@
                         </div>
 
                         <!-- Bottom Target & Gap Row -->
-                        <div class="mt-3 sm:mt-0 pt-2 sm:pt-0 border-t border-white/15 sm:border-0 flex items-center justify-between text-[10px] font-semibold text-blue-100 tabular-nums">
+                        <div class="relative z-10 pr-[84px] sm:pr-0 mt-3 sm:mt-0 pt-2 sm:pt-0 border-t border-white/15 sm:border-0 flex items-center justify-between text-[9.5px] min-[375px]:text-[10px] font-semibold text-blue-100 tabular-nums">
                             <span>TARGET <span id="com-tot-1" class="font-bold text-white">0</span> <span class="unit-label-short">KG</span></span>
                             <span>GAP <span id="gap-tot-1" class="font-bold text-[#d1ff42] sm:text-white">0</span> <span class="unit-label-short">KG</span></span>
                         </div>
@@ -411,31 +409,30 @@
                 <div class="bg-gradient-to-b from-[#eff6ff] via-[#e6f0ff] to-[#dceafe] sm:bg-none sm:bg-white rounded-[24px] sm:rounded-[26px] shadow-[0_14px_34px_-12px_rgba(6,36,92,0.16)] sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-[#c7ddff] sm:border-slate-100 flex flex-col justify-between overflow-hidden min-w-0 lg:min-h-0">
                     <!-- KPI CARD: VEGETABLES -->
                     <div class="bg-gradient-to-br from-[#06245c] via-[#0251b0] to-[#0284c7] sm:bg-gradient-to-r sm:from-[#0099ff] sm:to-[#0066ff] text-white p-4 sm:p-5 lg:p-3 rounded-b-[22px] shadow-[0_10px_24px_-8px_rgba(2,81,176,0.45)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between shrink-0">
-                        <div class="flex items-center justify-between gap-3">
-                            <div class="min-w-0 flex-1">
-                                <!-- Header with Title and Territory Badge -->
-                                <div class="flex items-center justify-between sm:justify-between gap-2">
-                                    <h3 class="text-xs sm:text-[13px] lg:text-xs font-extrabold tracking-wider text-white uppercase whitespace-nowrap flex items-center gap-1.5">
-                                        <span class="sm:hidden inline-flex w-5 h-5 rounded-full bg-white/15 items-center justify-center"><i class="fa-solid fa-leaf text-[10px] text-[#d1ff42]"></i></span>
-                                        Vegetables
-                                    </h3>
-                                    <span id="totTerritoryLabel2" class="text-[9px] font-bold text-white bg-white/20 px-2 py-0.5 rounded-full border border-white/20 whitespace-nowrap shrink-0">East &amp; West</span>
-                                </div>
-                                
-                                <!-- Main Qty Value -->
-                                <div class="mt-2 sm:mt-1.5 lg:mt-1 flex items-baseline gap-1.5">
-                                    <span id="act-tot-2" class="text-[26px] lg:text-[22px] leading-none font-extrabold tracking-tight text-white tabular-nums">0</span>
-                                    <span class="text-xs font-semibold text-blue-100 unit-label-main">KG</span>
-                                </div>
-                            </div>
+                        <!-- Mobile Right-Side Full-Height Semicircle Gauge -->
+                        <div class="sm:hidden pointer-events-none absolute -inset-y-5 right-0 flex items-center justify-end" aria-hidden="true">
+                            <svg class="h-full w-auto block" viewBox="0 0 100 140">
+                                <path d="M 92 132 A 62 62 0 0 1 92 8 L 92 132 Z" fill="rgba(255,255,255,0.08)" />
+                                <path d="M 92 132 A 62 62 0 0 1 92 8" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="14" stroke-linecap="round" />
+                                <path id="ring-tot-2" class="kpi-ring-progress" d="M 92 132 A 62 62 0 0 1 92 8" fill="none" stroke="#d1ff42" stroke-width="14" stroke-linecap="round" stroke-dasharray="194.78" stroke-dashoffset="194.78" />
+                            </svg>
+                            <span id="ring-text-tot-2" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[20px] font-black tracking-tight text-white tabular-nums">0%</span>
+                        </div>
 
-                            <!-- Mobile SVG Radial Ring -->
-                            <div class="sm:hidden relative w-[52px] h-[52px] shrink-0 flex items-center justify-center">
-                                <svg class="w-[52px] h-[52px] -rotate-90" viewBox="0 0 52 52">
-                                    <circle cx="26" cy="26" r="20" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="5" />
-                                    <circle id="ring-tot-2" class="kpi-ring-progress" cx="26" cy="26" r="20" fill="none" stroke="#d1ff42" stroke-width="5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" />
-                                </svg>
-                                <span id="ring-text-tot-2" class="absolute text-[10.5px] font-extrabold text-white tabular-nums">0%</span>
+                        <div class="relative z-10 pr-[84px] sm:pr-0">
+                            <!-- Header with Title and Territory Badge -->
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-xs sm:text-[13px] lg:text-xs font-extrabold tracking-wider text-white uppercase whitespace-nowrap flex items-center gap-1.5">
+                                    <span class="sm:hidden inline-flex w-5 h-5 rounded-full bg-white/15 items-center justify-center"><i class="fa-solid fa-leaf text-[10px] text-[#d1ff42]"></i></span>
+                                    Vegetables
+                                </h3>
+                                <span id="totTerritoryLabel2" class="text-[9px] font-bold text-white bg-white/20 px-2 py-0.5 rounded-full border border-white/20 whitespace-nowrap shrink-0">East &amp; West</span>
+                            </div>
+                            
+                            <!-- Main Qty Value -->
+                            <div class="mt-2 sm:mt-1.5 lg:mt-1 flex items-baseline gap-1.5">
+                                <span id="act-tot-2" class="text-[24px] min-[375px]:text-[26px] lg:text-[22px] leading-none font-extrabold tracking-tight text-white tabular-nums">0</span>
+                                <span class="text-xs font-semibold text-blue-100 unit-label-main">KG</span>
                             </div>
                         </div>
 
@@ -450,7 +447,7 @@
                         </div>
 
                         <!-- Bottom Target & Gap Row -->
-                        <div class="mt-3 sm:mt-0 pt-2 sm:pt-0 border-t border-white/15 sm:border-0 flex items-center justify-between text-[10px] font-semibold text-blue-100 tabular-nums">
+                        <div class="relative z-10 pr-[84px] sm:pr-0 mt-3 sm:mt-0 pt-2 sm:pt-0 border-t border-white/15 sm:border-0 flex items-center justify-between text-[9.5px] min-[375px]:text-[10px] font-semibold text-blue-100 tabular-nums">
                             <span>TARGET <span id="com-tot-2" class="font-bold text-white">0</span> <span class="unit-label-short">KG</span></span>
                             <span>GAP <span id="gap-tot-2" class="font-bold text-[#d1ff42] sm:text-white">0</span> <span class="unit-label-short">KG</span></span>
                         </div>
@@ -1157,9 +1154,10 @@
 
             const ringEl = document.getElementById(`ring-${id}`);
             if (ringEl) {
-                const dashLen = parseFloat(ringEl.getAttribute('stroke-dasharray') || '125.66');
+                const dashLen = parseFloat(ringEl.getAttribute('stroke-dasharray') || '188.50');
                 const clampedPct = Math.max(0, Math.min(pct, 100));
                 ringEl.style.strokeDashoffset = (dashLen * (1 - clampedPct / 100)).toFixed(2);
+                ringEl.style.opacity = clampedPct <= 0 ? '0' : '1';
             }
             const ringTextEl = document.getElementById(`ring-text-${id}`);
             if (ringTextEl) {
