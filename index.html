@@ -145,7 +145,7 @@
 <body class="bg-gradient-to-b from-[#cfe2ff] via-[#dceaff] to-[#c9defd] sm:bg-none sm:bg-[#f0f4f9] text-slate-800 min-h-screen lg:h-screen lg:overflow-hidden flex flex-col px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[calc(max(1rem,env(safe-area-inset-bottom))+6.25rem)] sm:p-4 lg:p-3 gap-3.5 sm:gap-3 lg:gap-2.5 overflow-x-hidden">
 
     <!-- TOP HEADER: MOBILE CARDLESS EDITORIAL BAR / DESKTOP CLEAN WHITE BAR -->
-    <header class="relative sm:overflow-hidden bg-transparent sm:bg-white rounded-none sm:rounded-[30px] p-0 pt-2 mb-0 sm:px-5 sm:py-3.5 lg:px-4 lg:py-2 shadow-none sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border-0 sm:border sm:border-slate-100 shrink-0">
+    <header class="relative sm:overflow-hidden bg-transparent sm:bg-white rounded-none sm:rounded-[30px] p-0 pt-2 mb-0 sm:px-5 sm:py-3.5 lg:px-4 lg:py-2 shadow-none sm:shadow-[0_14px_34px_-10px_rgba(2,81,176,0.18)] border-0 sm:border sm:border-slate-100 shrink-0">
         <!-- Mobile: Enlarged Logo on left, Title + Menu stacked to the right, Region + Week fixed bottom dock; Desktop: single proportional row -->
         <div class="relative z-10 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between lg:flex-nowrap lg:gap-4">
             <!-- Logo & Title (dissolved into grid on mobile so logo spans Title + Menu rows) -->
@@ -227,12 +227,12 @@
         <div id="mobileTopSummarySlot" class="sm:hidden flex flex-col gap-1.5 min-w-0"></div>
         
         <!-- LEFT: WEEKLY MONITORING CONTAINER (Balanced 50/50 Col 6 on lg/xl) -->
-        <section class="lg:col-span-6 xl:col-span-6 bg-gradient-to-b from-[#eff6ff] via-[#e6f0ff] to-[#dceafe] sm:bg-none sm:bg-white rounded-[24px] sm:rounded-[26px] p-4 sm:p-5 lg:p-3.5 shadow-[0_14px_34px_-12px_rgba(2,81,176,0.16)] sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-[#c7ddff] sm:border-slate-100 flex flex-col justify-between min-w-0 lg:min-h-0">
+        <section class="lg:col-span-6 xl:col-span-6 flex flex-col gap-3 sm:gap-2.5 lg:gap-2.5 items-stretch min-w-0 lg:min-h-0">
             
             <!-- 2 KPI CARDS: MTD & REMAINING (parked here safely while re-rendering, embedded inside Opsi 4 left column) -->
             <div id="weeklyTopKpiRow" class="hidden grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:gap-2.5 mb-4 lg:mb-2.5 shrink-0">
                 <!-- CARD 1: MTD (Month To Date) -->
-                <div id="kpiCardMtd" class="bg-gradient-to-br from-[#0284ff] via-[#0066ff] to-[#0142b5] text-white rounded-[20px] p-3.5 sm:p-4 lg:p-3 shadow-[0_12px_24px_-8px_rgba(0,102,255,0.45)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between min-w-0">
+                <div id="kpiCardMtd" class="h-full bg-gradient-to-br from-[#0284ff] via-[#0066ff] to-[#0142b5] text-white rounded-[28px] sm:rounded-[30px] p-3.5 sm:p-4 lg:p-3 shadow-[0_14px_28px_-8px_rgba(0,102,255,0.48)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between min-w-0">
                     <div>
                         <div class="flex items-center justify-between gap-1">
                             <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wider text-blue-100 uppercase">MTD</span>
@@ -258,7 +258,7 @@
                 </div>
 
                 <!-- CARD 2: REMAINING (formerly ROY) -->
-                <div id="kpiCardRoy" class="bg-gradient-to-br from-[#0277f5] via-[#0251b0] to-[#012d6b] text-white rounded-[20px] p-3.5 sm:p-4 lg:p-3 shadow-[0_12px_24px_-8px_rgba(2,81,176,0.45)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between min-w-0">
+                <div id="kpiCardRoy" class="h-full bg-gradient-to-br from-[#0277f5] via-[#0251b0] to-[#012d6b] text-white rounded-[28px] sm:rounded-[30px] p-3.5 sm:p-4 lg:p-3 shadow-[0_14px_28px_-8px_rgba(2,81,176,0.48)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between min-w-0">
                     <div>
                         <div class="flex items-center justify-between gap-1">
                             <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wider text-blue-100 uppercase">REMAINING</span>
@@ -285,7 +285,7 @@
             </div>
 
             <!-- TITLE & LEGEND ROW -->
-            <div class="flex flex-wrap justify-between items-center gap-2 sm:gap-2.5 mb-2.5 sm:mb-2 lg:mb-1.5 shrink-0">
+            <div class="bg-gradient-to-r from-[#eaf2ff] via-[#e3eeff] to-[#d9e8ff] sm:from-white sm:via-[#f5f9ff] sm:to-[#e8f1ff] rounded-full px-3.5 py-2 sm:px-4 sm:py-2 shadow-[0_14px_30px_-10px_rgba(2,81,176,0.18)] border border-[#c7ddff] sm:border-blue-100/90 ring-1 ring-inset ring-white/70 sm:ring-white flex flex-wrap justify-between items-center gap-2 sm:gap-2.5 shrink-0">
                 <div class="flex flex-wrap items-center gap-2">
                     <h2 class="text-xs sm:text-sm lg:text-[13px] font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-2">
                         <span class="w-6 h-6 sm:w-auto sm:h-auto rounded-lg bg-[#dbeafe] sm:bg-transparent flex items-center justify-center">
@@ -340,9 +340,9 @@
             <!-- DUAL CARDS GRID -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-3 items-stretch flex-1 lg:min-h-0">
                 <!-- BOX 1: TOTAL QTY (FRESH CORN) KPI CARD + CHART 1 -->
-                <div class="bg-gradient-to-b from-[#eff6ff] via-[#e6f0ff] to-[#dceafe] sm:bg-none sm:bg-white rounded-[24px] sm:rounded-[26px] shadow-[0_14px_34px_-12px_rgba(2,81,176,0.16)] sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-[#c7ddff] sm:border-slate-100 flex flex-col justify-between overflow-hidden min-w-0 lg:min-h-0">
+                <div class="bg-gradient-to-b from-[#eff6ff] via-[#e6f0ff] to-[#dceafe] sm:bg-none sm:bg-white rounded-[28px] sm:rounded-[30px] shadow-[0_14px_34px_-10px_rgba(2,81,176,0.20)] sm:shadow-[0_14px_34px_-10px_rgba(2,81,176,0.20)] border border-[#c7ddff] sm:border-slate-100 flex flex-col justify-between overflow-hidden min-w-0 lg:min-h-0">
                     <!-- KPI CARD: FRESH CORN -->
-                    <div class="bg-gradient-to-br from-[#0251b0] via-[#0066ff] to-[#0099ff] sm:bg-gradient-to-r sm:from-[#0099ff] sm:to-[#0066ff] text-white p-4 sm:p-5 lg:p-3 rounded-b-[22px] shadow-[0_10px_24px_-8px_rgba(0,102,255,0.45)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between shrink-0">
+                    <div class="bg-gradient-to-br from-[#0251b0] via-[#0066ff] to-[#0099ff] sm:bg-gradient-to-r sm:from-[#0099ff] sm:to-[#0066ff] text-white p-4 sm:p-5 lg:p-3 rounded-b-[26px] shadow-[0_12px_26px_-8px_rgba(0,102,255,0.48)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between shrink-0">
                         <!-- Mobile Right-Side Full-Height Semicircle Gauge -->
                         <div class="sm:hidden pointer-events-none absolute -inset-y-5 right-0 flex items-center justify-end" aria-hidden="true">
                             <svg class="h-full w-auto block" viewBox="0 0 100 140">
@@ -404,9 +404,9 @@
                 </div>
 
                 <!-- BOX 2: TOTAL QTY (VEGETABLES) KPI CARD + CHART 2 -->
-                <div class="bg-gradient-to-b from-[#eff6ff] via-[#e6f0ff] to-[#dceafe] sm:bg-none sm:bg-white rounded-[24px] sm:rounded-[26px] shadow-[0_14px_34px_-12px_rgba(6,36,92,0.16)] sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-[#c7ddff] sm:border-slate-100 flex flex-col justify-between overflow-hidden min-w-0 lg:min-h-0">
+                <div class="bg-gradient-to-b from-[#eff6ff] via-[#e6f0ff] to-[#dceafe] sm:bg-none sm:bg-white rounded-[28px] sm:rounded-[30px] shadow-[0_14px_34px_-10px_rgba(2,81,176,0.20)] sm:shadow-[0_14px_34px_-10px_rgba(2,81,176,0.20)] border border-[#c7ddff] sm:border-slate-100 flex flex-col justify-between overflow-hidden min-w-0 lg:min-h-0">
                     <!-- KPI CARD: VEGETABLES -->
-                    <div class="bg-gradient-to-br from-[#06245c] via-[#0251b0] to-[#0284c7] sm:bg-gradient-to-r sm:from-[#0099ff] sm:to-[#0066ff] text-white p-4 sm:p-5 lg:p-3 rounded-b-[22px] shadow-[0_10px_24px_-8px_rgba(2,81,176,0.45)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between shrink-0">
+                    <div class="bg-gradient-to-br from-[#06245c] via-[#0251b0] to-[#0284c7] sm:bg-gradient-to-r sm:from-[#0099ff] sm:to-[#0066ff] text-white p-4 sm:p-5 lg:p-3 rounded-b-[26px] shadow-[0_12px_26px_-8px_rgba(2,81,176,0.48)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between shrink-0">
                         <!-- Mobile Right-Side Full-Height Semicircle Gauge -->
                         <div class="sm:hidden pointer-events-none absolute -inset-y-5 right-0 flex items-center justify-end" aria-hidden="true">
                             <svg class="h-full w-auto block" viewBox="0 0 100 140">
@@ -1473,8 +1473,8 @@
                         </div>
                         <div class="flex items-center gap-1 sm:gap-1.5 w-full">
                             <div class="inline-flex items-center rounded-full border border-blue-300/60 bg-white divide-x divide-white/60 overflow-hidden shrink-0 shadow-xs">
-                                <span title="${cfg.targetLabel}" class="inline-flex items-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#0284ff] via-[#0066ff] to-[#0142b5] text-[8px] sm:text-[9.5px] font-extrabold text-white tabular-nums leading-none">${fmtInt(row.com)}</span>
                                 <span title="${actualLabel}" class="inline-flex items-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#dcff5c] via-[#c7f932] to-[#98df1a] text-[8px] sm:text-[9.5px] font-extrabold text-slate-950 tabular-nums leading-none">${fmtInt(row.act)}</span>
+                                <span title="${cfg.targetLabel}" class="inline-flex items-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#0284ff] via-[#0066ff] to-[#0142b5] text-[8px] sm:text-[9.5px] font-extrabold text-white tabular-nums leading-none">${fmtInt(row.com)}</span>
                             </div>
                             <div class="relative flex-1 min-w-[34px] h-[20px] sm:h-[23px] rounded-full bg-slate-200/85 overflow-hidden flex items-center justify-end px-0.5 sm:px-1">
                                 <div class="absolute inset-y-0 left-0 rounded-full transition-all duration-500" style="width: ${fillWidth}%; background: ${row.barBg};"></div>
@@ -1537,7 +1537,7 @@
                 }).join('') : '';
 
                 return `
-                    <div class="rounded-[20px] ${opts.cardClass} p-2.5 shadow-xs flex flex-col justify-between min-w-0 sm:min-h-0">
+                    <div class="rounded-[24px] sm:rounded-[26px] ${opts.cardClass} p-2.5 shadow-[0_10px_24px_-8px_rgba(2,81,176,0.20)] flex flex-col justify-between min-w-0 sm:min-h-0">
                         <div class="shrink-0 mb-1.5">
                             <div class="flex items-center justify-between gap-1">
                                 <div class="flex items-center gap-1.5 min-w-0">
@@ -1592,7 +1592,7 @@
 
             const regionGridCols = (showWest && showEast) ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1';
             const regionEmptyHtml = (!showWest && !showEast)
-                ? `<div class="rounded-[20px] bg-slate-50 border border-slate-200 p-4 flex items-center justify-center text-[11px] font-semibold text-slate-400">Pilih minimal 1 region</div>`
+                ? `<div class="rounded-[24px] sm:rounded-[26px] bg-slate-50 border border-slate-200 p-4 flex items-center justify-center text-[11px] font-semibold text-slate-400">Pilih minimal 1 region</div>`
                 : '';
 
             const totalGapBadgeClass = totalGap >= 0
@@ -1603,7 +1603,7 @@
                 <div class="flex flex-col gap-2 min-w-0">
                     <div class="mt-8 flex items-stretch gap-2.5 min-w-0">
                         <!-- Round-Gauge Total Actual Card (text/KPI summary) -->
-                        <div class="flex-1 min-w-0 rounded-[20px] bg-gradient-to-br from-[#dcff5c] via-[#c7f932] to-[#98df1a] text-slate-900 border border-lime-300/70 ring-1 ring-inset ring-white/60 shadow-[0_14px_28px_-10px_rgba(132,204,22,0.45)] p-3 flex flex-col justify-between overflow-hidden">
+                        <div class="flex-1 min-w-0 rounded-[26px] bg-gradient-to-br from-[#dcff5c] via-[#c7f932] to-[#98df1a] text-slate-900 border border-lime-300/70 ring-1 ring-inset ring-white/60 shadow-[0_14px_30px_-8px_rgba(132,204,22,0.52)] p-3 flex flex-col justify-between overflow-hidden">
                             <div class="flex items-center gap-1.5 min-w-0">
                                 <span class="w-5 h-5 rounded-full bg-black/10 border border-black/10 flex items-center justify-center shrink-0">
                                     <i class="fa-solid fa-bolt text-slate-950 text-[9px]"></i>
@@ -1640,9 +1640,9 @@
                     <div id="opsi4LeftKpiSlot" class="grid grid-cols-2 gap-1.5 min-w-0"></div>
                 </div>
             ` : `
-                <div class="sm:col-span-7 flex flex-col gap-1.5 sm:gap-2 min-w-0">
+                <div class="sm:col-span-7 grid grid-cols-1 grid-rows-2 gap-1.5 sm:gap-2 min-w-0 h-full">
                     <!-- Round-Gauge Total Actual Card (TOTAL SUMMARY color palette) -->
-                    <div class="rounded-[18px] sm:rounded-[20px] bg-gradient-to-br from-[#dcff5c] via-[#c7f932] to-[#98df1a] sm:bg-gradient-to-r sm:from-[#d1ff42] sm:to-[#a3e635] text-slate-900 border border-lime-300/60 ring-1 ring-inset ring-white/60 shadow-[0_14px_28px_-10px_rgba(132,204,22,0.45)] p-2.5 flex items-center justify-between gap-1 min-w-0 overflow-hidden">
+                    <div class="h-full rounded-[28px] sm:rounded-[30px] bg-gradient-to-br from-[#dcff5c] via-[#c7f932] to-[#98df1a] sm:bg-gradient-to-r sm:from-[#d1ff42] sm:to-[#a3e635] text-slate-900 border border-lime-300/60 ring-1 ring-inset ring-white/60 shadow-[0_14px_30px_-8px_rgba(132,204,22,0.52)] p-2.5 flex items-center justify-between gap-1 min-w-0 overflow-hidden">
                         <div class="flex flex-col justify-between self-stretch min-w-0 z-10">
                             <div class="flex items-center gap-1.5 min-w-0">
                                 <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-black/10 border border-black/10 flex items-center justify-center shrink-0">
@@ -1674,7 +1674,7 @@
                     </div>
 
                     <!-- Embedded MTD & REMAINING Cards Slot -->
-                    <div id="opsi4LeftKpiSlot" class="grid grid-cols-2 gap-1.5 sm:gap-2 min-w-0"></div>
+                    <div id="opsi4LeftKpiSlot" class="h-full grid grid-cols-2 gap-1.5 sm:gap-2 min-w-0"></div>
                 </div>
             `;
 
@@ -1684,14 +1684,14 @@
             }
 
             container.innerHTML = `
-                <div class="flex flex-col gap-2 w-full sm:flex-1 sm:min-h-0">
-                    <!-- Mobile: Total per Week full-width row | Desktop: Left (Total Actual + MTD & REMAINING) | Right (Total per Week) -->
+                <div class="flex flex-col gap-3 sm:gap-2.5 w-full sm:flex-1 sm:min-h-0">
+                    <!-- Mobile: Total per Week full-width row | Desktop: Standalone KPI Cards & Total per Week -->
                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 shrink-0 items-stretch">
                         ${isMobile ? '' : leftKpiBlockHtml}
 
                         <!-- Right Column (Desktop) / Separate Full-Width Row (Mobile): Total per Week -->
                         <div class="sm:col-span-5 flex flex-col min-w-0">
-                            <div class="h-full rounded-[18px] sm:rounded-[20px] bg-white border border-blue-100/90 p-2.5 shadow-xs flex flex-col justify-between gap-1.5 min-w-0">
+                            <div class="h-full rounded-[28px] sm:rounded-[30px] bg-white border border-blue-100/90 p-2.5 shadow-[0_14px_30px_-10px_rgba(2,81,176,0.22)] flex flex-col justify-between gap-1.5 min-w-0">
                                 <div class="flex items-center justify-between gap-1 shrink-0">
                                     <div class="flex items-center gap-1.5 min-w-0">
                                         <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
@@ -1708,8 +1708,8 @@
                         </div>
                     </div>
 
-                    <!-- Bottom Row: Stacked on Mobile (West then East) | Side-by-Side on Desktop -->
-                    <div class="grid ${regionGridCols} gap-2 sm:flex-1 sm:min-h-0">
+                    <!-- Bottom Row: Stacked on Mobile (West then East) | Desktop: Separate Bottom Card (West & East) -->
+                    <div class="grid ${regionGridCols} gap-2 sm:flex-1 sm:min-h-0 sm:rounded-[30px] sm:bg-white sm:p-4 lg:p-3 sm:shadow-[0_14px_34px_-10px_rgba(2,81,176,0.20)] sm:border sm:border-slate-100">
                         ${westCardHtml}
                         ${eastCardHtml}
                         ${regionEmptyHtml}
@@ -1780,8 +1780,8 @@
                         </div>
                         <div class="flex items-center gap-1 sm:gap-1.5 w-full">
                             <div class="inline-grid grid-cols-2 min-w-[74px] sm:min-w-[86px] items-center rounded-full border border-blue-300/60 bg-white divide-x divide-white/60 overflow-hidden shrink-0 shadow-xs">
-                                <span title="${tabCfg.targetLabel}" class="inline-flex items-center justify-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#0284ff] via-[#0066ff] to-[#0142b5] text-[8px] sm:text-[9.5px] font-extrabold text-white tabular-nums leading-none">${fmtVal(com)}</span>
                                 <span title="${actualLabel}" class="inline-flex items-center justify-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#dcff5c] via-[#c7f932] to-[#98df1a] text-[8px] sm:text-[9.5px] font-extrabold text-slate-950 tabular-nums leading-none">${fmtVal(act)}</span>
+                                <span title="${tabCfg.targetLabel}" class="inline-flex items-center justify-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#0284ff] via-[#0066ff] to-[#0142b5] text-[8px] sm:text-[9.5px] font-extrabold text-white tabular-nums leading-none">${fmtVal(com)}</span>
                             </div>
                             <div class="relative flex-1 min-w-[34px] h-[20px] sm:h-[22px] rounded-full bg-slate-200/85 overflow-hidden flex items-center justify-end px-0.5 sm:px-1">
                                 <div class="absolute inset-y-0 left-0 rounded-full transition-all duration-500" style="width: ${fillWidth}%; background: ${barBg};"></div>
