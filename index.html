@@ -20,10 +20,6 @@
     <meta name="twitter:card" content="summary_large_image" />
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Chart.js DataLabels Plugin for value labels -->
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts Plus Jakarta Sans -->
@@ -107,12 +103,49 @@
                 pointer-events: none;
             }
         }
+        #opsi4LeftKpiSlot > div {
+            border-radius: 16px;
+            padding: 0.55rem 0.65rem;
+        }
+        @media (min-width: 640px) {
+            #opsi4LeftKpiSlot > div {
+                border-radius: 18px;
+                padding: 0.625rem 0.75rem;
+            }
+        }
+        #opsi4LeftKpiSlot #act-kpi-mtd,
+        #opsi4LeftKpiSlot #act-kpi-roy {
+            font-size: 16px;
+            line-height: 1.1;
+        }
+        @media (min-width: 640px) {
+            #opsi4LeftKpiSlot #act-kpi-mtd,
+            #opsi4LeftKpiSlot #act-kpi-roy {
+                font-size: 17px;
+            }
+        }
+        #opsi4LeftKpiSlot .unit-label-main {
+            font-size: 9.5px;
+        }
+        #opsi4LeftKpiSlot #badge-kpi-mtd,
+        #opsi4LeftKpiSlot #badge-kpi-roy {
+            font-size: 10px;
+        }
+        #opsi4LeftKpiSlot .kpi-mid-bar {
+            margin-top: 0.35rem;
+            margin-bottom: 0.35rem;
+        }
+        #opsi4LeftKpiSlot .kpi-card-footer {
+            font-size: 8.5px;
+            padding-top: 0.25rem;
+            gap: 0.15rem 0.35rem;
+        }
     </style>
 </head>
 <body class="bg-gradient-to-b from-[#cfe2ff] via-[#dceaff] to-[#c9defd] sm:bg-none sm:bg-[#f0f4f9] text-slate-800 min-h-screen lg:h-screen lg:overflow-hidden flex flex-col px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[calc(max(1rem,env(safe-area-inset-bottom))+6.25rem)] sm:p-4 lg:p-3 gap-3.5 sm:gap-3 lg:gap-2.5 overflow-x-hidden">
 
     <!-- TOP HEADER: MOBILE CARDLESS EDITORIAL BAR / DESKTOP CLEAN WHITE BAR -->
-    <header class="relative sm:overflow-hidden bg-transparent sm:bg-white rounded-none sm:rounded-[30px] p-0 pt-2 mb-6 sm:mb-0 sm:px-5 sm:py-3.5 lg:px-4 lg:py-2 shadow-none sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border-0 sm:border sm:border-slate-100 shrink-0">
+    <header class="relative sm:overflow-hidden bg-transparent sm:bg-white rounded-none sm:rounded-[30px] p-0 pt-2 mb-0 sm:px-5 sm:py-3.5 lg:px-4 lg:py-2 shadow-none sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border-0 sm:border sm:border-slate-100 shrink-0">
         <!-- Mobile: Enlarged Logo on left, Title + Menu stacked to the right, Region + Week fixed bottom dock; Desktop: single proportional row -->
         <div class="relative z-10 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between lg:flex-nowrap lg:gap-4">
             <!-- Logo & Title (dissolved into grid on mobile so logo spans Title + Menu rows) -->
@@ -190,14 +223,16 @@
 
     <!-- MAIN DASHBOARD CONTENT GRID (POG VIEW) -->
     <main id="view-pog" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 lg:gap-3 flex-1 lg:min-h-0 items-stretch">
+        <!-- MOBILE TOP SUMMARY SLOT (Visible <640px above Weekly Monitoring) -->
+        <div id="mobileTopSummarySlot" class="sm:hidden flex flex-col gap-1.5 min-w-0"></div>
         
-        <!-- LEFT: WEEKLY MONITORING CONTAINER (Balanced 50/50 Col 6 on lg/xl; dropped to mid-height of TOTAL card on mobile for half-overlap) -->
-        <section class="lg:col-span-6 xl:col-span-6 mt-[58px] sm:mt-0 bg-gradient-to-b from-[#eff6ff] via-[#e6f0ff] to-[#dceafe] sm:bg-none sm:bg-white rounded-[24px] sm:rounded-[26px] p-4 sm:p-5 lg:p-3.5 shadow-[0_14px_34px_-12px_rgba(2,81,176,0.16)] sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-[#c7ddff] sm:border-slate-100 flex flex-col justify-between min-w-0 lg:min-h-0">
+        <!-- LEFT: WEEKLY MONITORING CONTAINER (Balanced 50/50 Col 6 on lg/xl) -->
+        <section class="lg:col-span-6 xl:col-span-6 bg-gradient-to-b from-[#eff6ff] via-[#e6f0ff] to-[#dceafe] sm:bg-none sm:bg-white rounded-[24px] sm:rounded-[26px] p-4 sm:p-5 lg:p-3.5 shadow-[0_14px_34px_-12px_rgba(2,81,176,0.16)] sm:shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-[#c7ddff] sm:border-slate-100 flex flex-col justify-between min-w-0 lg:min-h-0">
             
-            <!-- 3 KPI CARDS: On mobile TOTAL sits prominently on top with SVG radial ring, MTD + REMAINING 2-up below; on sm+ 3-up in original order -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5 lg:gap-2.5 mb-4 lg:mb-2.5 shrink-0">
+            <!-- 2 KPI CARDS: MTD & REMAINING (parked here safely while re-rendering, embedded inside Opsi 4 left column) -->
+            <div id="weeklyTopKpiRow" class="hidden grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:gap-2.5 mb-4 lg:mb-2.5 shrink-0">
                 <!-- CARD 1: MTD (Month To Date) -->
-                <div class="order-2 sm:order-1 bg-gradient-to-br from-[#0284ff] via-[#0066ff] to-[#0142b5] text-white rounded-[20px] p-3.5 sm:p-4 lg:p-3 shadow-[0_12px_24px_-8px_rgba(0,102,255,0.45)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between min-w-0">
+                <div id="kpiCardMtd" class="bg-gradient-to-br from-[#0284ff] via-[#0066ff] to-[#0142b5] text-white rounded-[20px] p-3.5 sm:p-4 lg:p-3 shadow-[0_12px_24px_-8px_rgba(0,102,255,0.45)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between min-w-0">
                     <div>
                         <div class="flex items-center justify-between gap-1">
                             <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wider text-blue-100 uppercase">MTD</span>
@@ -208,7 +243,7 @@
                             <span class="text-[11px] sm:text-xs font-semibold text-blue-100/90 unit-label-main">KG</span>
                         </div>
                     </div>
-                    <div class="my-2.5 lg:my-1.5">
+                    <div class="kpi-mid-bar my-2.5 lg:my-1.5">
                         <div class="flex items-center gap-2">
                             <div class="flex-1 bg-black/20 h-2 lg:h-1.5 rounded-full overflow-hidden">
                                 <div id="bar-kpi-mtd" class="bg-gradient-to-r from-white to-[#d1ff42] sm:bg-none sm:bg-white h-full rounded-full transition-all duration-700" style="width: 0%"></div>
@@ -216,14 +251,14 @@
                             <span id="badge-kpi-mtd" class="text-[11px] sm:text-xs font-extrabold text-white shrink-0 tabular-nums">0%</span>
                         </div>
                     </div>
-                    <div class="pt-1.5 border-t border-white/15 sm:border-0 sm:pt-0 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[9.5px] sm:text-[10px] font-semibold text-blue-100/95 tabular-nums">
+                    <div class="kpi-card-footer pt-1.5 border-t border-white/15 sm:border-0 sm:pt-0 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[9.5px] sm:text-[10px] font-semibold text-blue-100/95 tabular-nums">
                         <span>TARGET <span id="com-kpi-mtd" class="font-bold text-white">0</span> <span class="unit-label-short">KG</span></span>
                         <span>GAP <span id="gap-kpi-mtd" class="font-bold text-[#d1ff42] sm:text-white">0</span> <span class="unit-label-short">KG</span></span>
                     </div>
                 </div>
 
                 <!-- CARD 2: REMAINING (formerly ROY) -->
-                <div class="order-3 sm:order-2 bg-gradient-to-br from-[#0277f5] via-[#0251b0] to-[#012d6b] text-white rounded-[20px] p-3.5 sm:p-4 lg:p-3 shadow-[0_12px_24px_-8px_rgba(2,81,176,0.45)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between min-w-0">
+                <div id="kpiCardRoy" class="bg-gradient-to-br from-[#0277f5] via-[#0251b0] to-[#012d6b] text-white rounded-[20px] p-3.5 sm:p-4 lg:p-3 shadow-[0_12px_24px_-8px_rgba(2,81,176,0.45)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between min-w-0">
                     <div>
                         <div class="flex items-center justify-between gap-1">
                             <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wider text-blue-100 uppercase">REMAINING</span>
@@ -234,7 +269,7 @@
                             <span class="text-[11px] sm:text-xs font-semibold text-blue-100/90 unit-label-main">KG</span>
                         </div>
                     </div>
-                    <div class="my-2.5 lg:my-1.5">
+                    <div class="kpi-mid-bar my-2.5 lg:my-1.5">
                         <div class="flex items-center gap-2">
                             <div class="flex-1 bg-black/20 h-2 lg:h-1.5 rounded-full overflow-hidden">
                                 <div id="bar-kpi-roy" class="bg-gradient-to-r from-white to-[#7dd3fc] sm:bg-none sm:bg-white h-full rounded-full transition-all duration-700" style="width: 0%"></div>
@@ -242,53 +277,15 @@
                             <span id="badge-kpi-roy" class="text-[11px] sm:text-xs font-extrabold text-white shrink-0 tabular-nums">0%</span>
                         </div>
                     </div>
-                    <div class="pt-1.5 border-t border-white/15 sm:border-0 sm:pt-0 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[9.5px] sm:text-[10px] font-semibold text-blue-100/95 tabular-nums">
+                    <div class="kpi-card-footer pt-1.5 border-t border-white/15 sm:border-0 sm:pt-0 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[9.5px] sm:text-[10px] font-semibold text-blue-100/95 tabular-nums">
                         <span>TARGET <span id="com-kpi-roy" class="font-bold text-white">0</span> <span class="unit-label-short">KG</span></span>
                         <span>GAP <span id="gap-kpi-roy" class="font-bold text-white">0</span> <span class="unit-label-short">KG</span></span>
                     </div>
                 </div>
-
-                <!-- CARD 3: TOTAL (Hero anchor with Right-Side Card-Height Semicircle Gauge on mobile, half-overlapping above section; 3rd column on sm+) -->
-                <div class="order-1 sm:order-3 col-span-2 sm:col-span-1 -mt-[76px] sm:mt-0 z-10 sm:z-auto bg-gradient-to-br from-[#dcff5c] via-[#c7f932] to-[#98df1a] sm:bg-gradient-to-r sm:from-[#d1ff42] sm:to-[#a3e635] text-slate-900 rounded-[22px] sm:rounded-[20px] p-4 lg:p-3 shadow-[0_14px_28px_-10px_rgba(132,204,22,0.5)] ring-1 ring-inset ring-white/60 border border-lime-300/60 relative overflow-hidden flex flex-col justify-between min-w-0">
-                    <!-- Mobile Right-Side Full-Height Semicircle Gauge -->
-                    <div class="sm:hidden pointer-events-none absolute -inset-y-5 right-0 flex items-center justify-end" aria-hidden="true">
-                        <svg class="h-full w-auto block" viewBox="0 0 100 140">
-                            <path d="M 92 132 A 62 62 0 0 1 92 8 L 92 132 Z" fill="rgba(15,23,42,0.06)" />
-                            <path d="M 92 132 A 62 62 0 0 1 92 8" fill="none" stroke="rgba(15,23,42,0.14)" stroke-width="14" stroke-linecap="round" />
-                            <path id="ring-kpi-total" class="kpi-ring-progress" d="M 92 132 A 62 62 0 0 1 92 8" fill="none" stroke="#0f172a" stroke-width="14" stroke-linecap="round" stroke-dasharray="194.78" stroke-dashoffset="194.78" />
-                        </svg>
-                        <span id="ring-text-kpi-total" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[20px] font-black tracking-tight text-slate-950 tabular-nums">0%</span>
-                    </div>
-
-                    <div class="relative z-10 pr-[84px] sm:pr-0">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wider text-slate-800 uppercase">TOTAL SUMMARY</span>
-                            <span id="tag-kpi-total" class="text-[9px] font-extrabold text-slate-950 bg-black/10 px-2.5 py-0.5 rounded-full border border-black/10 whitespace-nowrap shrink-0">AUGUST</span>
-                        </div>
-                        <div class="mt-1.5 lg:mt-1 flex items-baseline gap-1.5">
-                            <span id="act-kpi-total" class="text-[24px] min-[375px]:text-[28px] sm:text-[26px] lg:text-[22px] leading-none lg:leading-tight font-extrabold tracking-tight text-slate-950 tabular-nums">0</span>
-                            <span class="text-xs font-bold text-slate-700 unit-label-main">KG</span>
-                        </div>
-                    </div>
-
-                    <div class="hidden sm:block my-2.5 lg:my-1.5">
-                        <div class="flex items-center gap-2">
-                            <div class="flex-1 bg-black/15 h-2 lg:h-1.5 rounded-full overflow-hidden">
-                                <div id="bar-kpi-total" class="bg-slate-900 h-full rounded-full transition-all duration-700" style="width: 0%"></div>
-                            </div>
-                            <span id="badge-kpi-total" class="text-xs font-black text-slate-950 shrink-0 tabular-nums">0%</span>
-                        </div>
-                    </div>
-
-                    <div class="relative z-10 pr-[84px] sm:pr-0 mt-3 sm:mt-0 pt-2 sm:pt-0 border-t border-slate-900/[0.12] sm:border-0 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[9.5px] min-[375px]:text-[10px] font-bold text-slate-800 tabular-nums">
-                        <span>TARGET <span id="com-kpi-total" class="font-extrabold text-slate-950">0</span> <span class="unit-label-short">KG</span></span>
-                        <span>GAP <span id="gap-kpi-total" class="font-extrabold text-slate-950 bg-white/45 sm:bg-transparent px-2 sm:px-0 py-0.5 sm:py-0 rounded-full">0</span> <span class="unit-label-short">KG</span></span>
-                    </div>
-                </div>
             </div>
 
-            <!-- TITLE & CONTROLS ROW -->
-            <div class="flex flex-wrap justify-between items-center gap-2 sm:gap-2.5 mb-2.5 sm:mb-2 lg:mb-1.5 pt-1 sm:pt-0 border-t border-[#cfe2ff] sm:border-0 shrink-0">
+            <!-- TITLE & LEGEND ROW -->
+            <div class="flex flex-wrap justify-between items-center gap-2 sm:gap-2.5 mb-2.5 sm:mb-2 lg:mb-1.5 shrink-0">
                 <div class="flex flex-wrap items-center gap-2">
                     <h2 class="text-xs sm:text-sm lg:text-[13px] font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-2">
                         <span class="w-6 h-6 sm:w-auto sm:h-auto rounded-lg bg-[#dbeafe] sm:bg-transparent flex items-center justify-center">
@@ -296,27 +293,18 @@
                         </span>
                         Weekly Monitoring
                     </h2>
-                    <!-- Chart Option Pages Switcher -->
-                    <nav id="weeklyPageNav" aria-label="Weekly chart page options" class="inline-flex items-center gap-0.5 bg-white/85 sm:bg-slate-100/90 p-0.5 rounded-full border border-[#b9d4fc]/85 sm:border-slate-200/80 text-[9.5px] sm:text-[10px] font-bold shadow-xs sm:shadow-none">
-                        <a href="/" onclick="navigateWeeklyPage('default', event)" data-chart-page="default" class="weekly-page-link px-2 py-0.5 rounded-full transition whitespace-nowrap">Asli</a>
-                        <a href="/opsi-1" onclick="navigateWeeklyPage('opsi1', event)" data-chart-page="opsi1" class="weekly-page-link px-2 py-0.5 rounded-full transition whitespace-nowrap">Opsi 1</a>
-                        <a href="/opsi-2" onclick="navigateWeeklyPage('opsi2', event)" data-chart-page="opsi2" class="weekly-page-link px-2 py-0.5 rounded-full transition whitespace-nowrap">Opsi 2</a>
-                        <a href="/opsi-3" onclick="navigateWeeklyPage('opsi3', event)" data-chart-page="opsi3" class="weekly-page-link px-2 py-0.5 rounded-full transition whitespace-nowrap">Opsi 3</a>
-                        <a href="/opsi-4" onclick="navigateWeeklyPage('opsi4', event)" data-chart-page="opsi4" class="weekly-page-link px-2 py-0.5 rounded-full transition whitespace-nowrap">Opsi 4</a>
-                    </nav>
                 </div>
 
                 <!-- Dynamic Legend -->
                 <div id="legendContainer" class="flex flex-wrap items-center gap-2.5 sm:gap-3 text-[11px] font-semibold text-slate-600">
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[3px] shadow-xs" style="background-color: #0251b0;"></span> Commitment</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[3px] border border-slate-300 shadow-xs" style="background-color: #d1ff42;"></span> Actual</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full shadow-xs" style="background: linear-gradient(180deg, #38bdf8 0%, #0251b0 100%);"></span> Commitment</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border border-lime-400/70 shadow-xs" style="background: linear-gradient(180deg, #ecff78 0%, #84cc16 100%);"></span> Actual</span>
                 </div>
             </div>
 
-            <!-- Full-width Weekly Bar Chart -->
-            <div id="weeklyChartWrapper" class="relative w-full h-[350px] sm:h-[280px] lg:h-auto sm:flex-1 lg:min-h-0 bg-gradient-to-b from-[#f6faff]/90 to-[#ebf3ff]/85 sm:bg-none sm:bg-transparent rounded-2xl sm:rounded-none p-2.5 sm:p-0 border border-[#cfe2ff]/90 sm:border-0">
-                <canvas id="weeklyChart"></canvas>
-                <div id="weeklySplitView" class="hidden w-full h-full flex flex-col gap-2.5 sm:gap-2 min-h-0"></div>
+            <!-- Weekly Monitoring Content -->
+            <div id="weeklyChartWrapper" class="relative w-full h-auto lg:h-auto sm:flex-1 lg:min-h-0 bg-gradient-to-b from-[#f6faff]/90 to-[#ebf3ff]/85 sm:bg-none sm:bg-transparent rounded-2xl sm:rounded-none p-2 sm:p-0 border border-[#cfe2ff]/90 sm:border-0">
+                <div id="weeklySplitView" class="w-full h-full flex flex-col gap-2.5 sm:gap-2 min-h-0"></div>
             </div>
         </section>
 
@@ -405,15 +393,13 @@
                         <div class="flex items-center justify-between gap-1.5 mb-2.5 sm:mb-2 lg:mb-1 shrink-0">
                             <span id="dimSubtitle1" class="text-[11px] font-extrabold uppercase tracking-wide text-slate-600 sm:text-slate-500 whitespace-nowrap truncate">By Hybrid</span>
                             <div class="flex items-center gap-2 text-[10px] font-semibold text-slate-600 shrink-0">
-                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-[2px]" style="background-color: #0251b0;"></span> <span class="legend-target-short">Com</span></span>
-                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-[2px] border border-slate-300" style="background-color: #d1ff42;"></span> Act</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full shadow-xs" style="background: linear-gradient(180deg, #38bdf8 0%, #0251b0 100%);"></span> <span class="legend-target-short">Com</span></span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-lime-400/70 shadow-xs" style="background: linear-gradient(180deg, #ecff78 0%, #84cc16 100%);"></span> Act</span>
                             </div>
                         </div>
 
-                        <!-- Chart Canvas -->
-                        <div class="relative w-full h-[320px] sm:h-[245px] lg:h-auto sm:flex-1 lg:min-h-0">
-                            <canvas id="productChart"></canvas>
-                        </div>
+                        <!-- Product / Distributor Breakdown List (Total per Week Layout) -->
+                        <div id="productChart" class="w-full h-auto sm:flex-1 lg:min-h-0 lg:overflow-y-auto grid grid-cols-1 gap-1.5 sm:gap-1 content-between pr-0.5"></div>
                     </div>
                 </div>
 
@@ -471,15 +457,13 @@
                         <div class="flex items-center justify-between gap-1.5 mb-2.5 sm:mb-2 lg:mb-1 shrink-0">
                             <span id="dimSubtitle2" class="text-[11px] font-extrabold uppercase tracking-wide text-slate-600 sm:text-slate-500 whitespace-nowrap truncate">By Hybrid</span>
                             <div class="flex items-center gap-2 text-[10px] font-semibold text-slate-600 shrink-0">
-                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-[2px]" style="background-color: #0251b0;"></span> <span class="legend-target-short">Com</span></span>
-                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-[2px] border border-slate-300" style="background-color: #d1ff42;"></span> Act</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full shadow-xs" style="background: linear-gradient(180deg, #38bdf8 0%, #0251b0 100%);"></span> <span class="legend-target-short">Com</span></span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-lime-400/70 shadow-xs" style="background: linear-gradient(180deg, #ecff78 0%, #84cc16 100%);"></span> Act</span>
                             </div>
                         </div>
 
-                        <!-- Chart Canvas -->
-                        <div class="relative w-full h-[500px] sm:h-[245px] lg:h-auto sm:flex-1 lg:min-h-0">
-                            <canvas id="productChart2"></canvas>
-                        </div>
+                        <!-- Product / Distributor Breakdown List (Total per Week Layout) -->
+                        <div id="productChart2" class="w-full h-auto sm:flex-1 lg:min-h-0 lg:overflow-y-auto grid grid-cols-1 gap-1.5 sm:gap-1 content-between pr-0.5"></div>
                     </div>
                 </div>
             </div>
@@ -489,11 +473,6 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
-        // Register plugins
-        Chart.register(ChartDataLabels);
-        if (Chart.defaults && Chart.defaults.font) {
-            Chart.defaults.font.family = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif";
-        }
 
         // Products for Fresh Corn & Vegetables
         const freshCornProducts = [
@@ -625,9 +604,6 @@
         let selectedWeeks = [true, true, true, true];
         let showTotal = false;
 
-        let weeklyChartInstance = null;
-        let productChartInstance = null;
-        let productChartInstance2 = null;
         let currentTab = 'pog';
 
         function switchTab(tab) {
@@ -892,80 +868,15 @@
             updateWeeklyLegend();
         }
 
-        const CHART_PAGE_ROUTES = {
-            default: '/',
-            opsi1: '/opsi-1',
-            opsi2: '/opsi-2',
-            opsi3: '/opsi-3',
-            opsi4: '/opsi-4'
-        };
-
-        function resolveChartPageFromLocation() {
-            const path = (window.location.pathname || '/').replace(/\/+$/, '').toLowerCase();
-            const params = new URLSearchParams(window.location.search);
-            const q = (params.get('chart') || '').toLowerCase();
-            const token = q || path;
-            if (token === '/opsi-1' || token === '/opsi1' || token === 'opsi-1' || token === 'opsi1') return 'opsi1';
-            if (token === '/opsi-2' || token === '/opsi2' || token === 'opsi-2' || token === 'opsi2') return 'opsi2';
-            if (token === '/opsi-3' || token === '/opsi3' || token === 'opsi-3' || token === 'opsi3') return 'opsi3';
-            if (token === '/opsi-4' || token === '/opsi4' || token === 'opsi-4' || token === 'opsi4') return 'opsi4';
-            return 'default';
-        }
-
-        let weeklyChartPage = resolveChartPageFromLocation();
-
-        function syncWeeklyPageNavUI() {
-            document.querySelectorAll('.weekly-page-link').forEach(link => {
-                const key = link.getAttribute('data-chart-page');
-                const active = key === weeklyChartPage;
-                link.className = active
-                    ? 'weekly-page-link px-2 py-0.5 rounded-full transition whitespace-nowrap bg-gradient-to-r from-[#06245c] via-[#0251b0] to-[#0284ff] text-white shadow-xs'
-                    : 'weekly-page-link px-2 py-0.5 rounded-full transition whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-white/70';
-                link.setAttribute('aria-current', active ? 'page' : 'false');
-            });
-        }
-
-        function navigateWeeklyPage(pageKey, event) {
-            if (event) event.preventDefault();
-            if (!CHART_PAGE_ROUTES[pageKey]) pageKey = 'default';
-            weeklyChartPage = pageKey;
-            const targetUrl = CHART_PAGE_ROUTES[pageKey] + (window.location.hash || '');
-            if (window.location.pathname !== CHART_PAGE_ROUTES[pageKey]) {
-                window.history.pushState({ chartPage: pageKey }, '', targetUrl);
-            }
-            syncWeeklyPageNavUI();
-            updateWeeklyChart(getAggregatedData());
-        }
-
-        window.addEventListener('popstate', function() {
-            weeklyChartPage = resolveChartPageFromLocation();
-            syncWeeklyPageNavUI();
-            updateWeeklyChart(getAggregatedData());
-        });
-
         function updateWeeklyLegend() {
             const cfg = getActiveTabConfig();
             const legendContainer = document.getElementById('legendContainer');
             if (!legendContainer) return;
             const actualLabel = cfg.actualLabel || 'Actual';
-            if (weeklyChartPage === 'opsi4') {
-                legendContainer.innerHTML = `
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full shadow-xs" style="background: linear-gradient(135deg, #1d4ed8 0%, #06245c 100%);"></span> West</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full shadow-xs" style="background: linear-gradient(135deg, #38bdf8 0%, #0251b0 100%);"></span> East</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border border-lime-400/70 shadow-xs" style="background-color: #d1ff42;"></span> Target / Peak</span>
-                `;
-            } else if (weeklyChartPage === 'opsi3') {
-                legendContainer.innerHTML = `
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] shadow-xs" style="background: linear-gradient(135deg, #38bdf8 0%, #0251b0 100%);"></span> ${cfg.targetLabel}</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] border border-lime-400/70 shadow-xs" style="background: linear-gradient(135deg, #ecff78 0%, #84cc16 100%);"></span> ${actualLabel}</span>
-                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-900 ring-2 ring-[#d1ff42]"></span> Ach %</span>
-                `;
-            } else {
-                legendContainer.innerHTML = `
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] shadow-xs" style="background: linear-gradient(135deg, #38bdf8 0%, #0251b0 100%);"></span> ${cfg.targetLabel}</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] border border-lime-400/70 shadow-xs" style="background: linear-gradient(135deg, #ecff78 0%, #84cc16 100%);"></span> ${actualLabel}</span>
-                `;
-            }
+            legendContainer.innerHTML = `
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full shadow-xs" style="background: linear-gradient(180deg, #38bdf8 0%, #0251b0 100%);"></span> ${cfg.targetLabel}</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border border-lime-400/70 shadow-xs" style="background: linear-gradient(180deg, #ecff78 0%, #84cc16 100%);"></span> ${actualLabel}</span>
+            `;
         }
 
         function roundClean(val) {
@@ -1266,15 +1177,9 @@
         function updateWeeklyKPICards(data) {
             if (!data || !data.comW || !data.actW) return;
 
-            // 1. TOTAL: Full monthly data (angka total dalam satu bulan W1..W4)
+            // 1. TOTAL: Full monthly data (digunakan untuk menghitung REMAINING)
             const totCom = data.comW.reduce((acc, val) => acc + val, 0);
             const totAct = data.actW.reduce((acc, val) => acc + val, 0);
-            updateGradientCard('kpi-total', totAct, totCom, false);
-
-            const tagTotal = document.getElementById('tag-kpi-total');
-            if (tagTotal) {
-                tagTotal.innerText = months[currentMonthIdx];
-            }
 
             // 2. MTD (Month to Date): Selected week(s) data
             const activeIndices = [];
@@ -1456,539 +1361,6 @@
             applySelectedTerritories();
         }
 
-        let weeklySplitCharts = [];
-
-        function destroyWeeklySplitCharts() {
-            if (weeklySplitCharts.length) {
-                weeklySplitCharts.forEach(inst => {
-                    try { inst.destroy(); } catch (_) {}
-                });
-                weeklySplitCharts = [];
-            }
-        }
-
-        function makeVerticalBarGrad(stops, fallback) {
-            return function(context) {
-                const c = context.chart;
-                const chartCtx = c.ctx;
-                const area = c.chartArea;
-                if (!chartCtx || typeof chartCtx.createLinearGradient !== 'function') return fallback;
-                const el = context.element;
-                let y0, y1;
-                if (el && typeof el.y === 'number' && typeof el.base === 'number' && Math.abs(el.base - el.y) > 2) {
-                    y0 = Math.min(el.y, el.base);
-                    y1 = Math.max(el.y, el.base);
-                } else if (area) {
-                    y0 = area.top;
-                    y1 = area.bottom;
-                } else {
-                    return fallback;
-                }
-                const g = chartCtx.createLinearGradient(0, y0, 0, y1);
-                stops.forEach(([pos, col]) => g.addColorStop(pos, col));
-                return g;
-            };
-        }
-
-        function createSplitPairedChart(canvasEl, labels, comArr, actArr, opts) {
-            if (!canvasEl) return null;
-            const cfg = getActiveTabConfig();
-            const isMobile = !!opts.isMobile;
-            const compact = !!opts.compact;
-            const pctArr = comArr.map((c, idx) => c > 0 ? Math.round(((actArr[idx] / c) * 100) * 10) / 10 : 0);
-            const maxRef = opts.forcedMax || Math.max(...comArr, ...actArr, 1);
-
-            const blueGrad = makeVerticalBarGrad(
-                opts.variant === 'west' ? [[0, '#2563eb'], [1, '#04194a']] : [[0, '#38bdf8'], [0.55, '#0284ff'], [1, '#0251b0']],
-                opts.variant === 'west' ? '#0a368a' : '#0251b0'
-            );
-            const limeGrad = makeVerticalBarGrad(
-                opts.variant === 'west' ? [[0, '#d9f99d'], [1, '#22c55e']] : [[0, '#f4ff8a'], [0.5, '#d1ff42'], [1, '#84cc16']],
-                opts.variant === 'west' ? '#4ade80' : '#a3e635'
-            );
-
-            const numWeeks = labels.length;
-            let catPct = compact ? 0.78 : 0.74;
-            if (numWeeks === 1) catPct = 0.34;
-            else if (numWeeks === 2) catPct = 0.54;
-            else if (numWeeks === 3) catPct = 0.68;
-
-            const rad = compact ? 7 : (isMobile ? 9 : 11);
-            const datasets = [];
-
-            if (opts.showAchLine) {
-                const validPcts = pctArr.filter(v => Number.isFinite(v));
-                const minPct = validPcts.length ? Math.min(...validPcts) : 0;
-                const maxPct = validPcts.length ? Math.max(...validPcts) : 100;
-                const pctSpan = Math.max(maxPct - minPct, 6);
-                opts._y1Range = {
-                    min: minPct - pctSpan * 3.2,
-                    max: maxPct + pctSpan * 0.7
-                };
-                datasets.push({
-                    type: 'line',
-                    label: 'Achievement %',
-                    data: pctArr,
-                    yAxisID: 'y1',
-                    order: 0,
-                    borderColor: '#0f172a',
-                    borderWidth: 2.2,
-                    tension: 0.35,
-                    fill: false,
-                    pointRadius: isMobile ? 4 : 5,
-                    pointHoverRadius: 6.5,
-                    pointBackgroundColor: '#d1ff42',
-                    pointBorderColor: '#0f172a',
-                    pointBorderWidth: 2,
-                    isLinePct: true
-                });
-            }
-
-            datasets.push(
-                {
-                    type: 'bar',
-                    label: cfg.targetLabel,
-                    data: comArr,
-                    yAxisID: 'y',
-                    order: 1,
-                    backgroundColor: blueGrad,
-                    borderRadius: { topLeft: rad, topRight: rad, bottomLeft: 4, bottomRight: 4 },
-                    borderSkipped: false,
-                    isComBar: true
-                },
-                {
-                    type: 'bar',
-                    label: cfg.actualLabel || 'Actual',
-                    data: actArr,
-                    pctArr: pctArr,
-                    yAxisID: 'y',
-                    order: 1,
-                    backgroundColor: limeGrad,
-                    borderRadius: { topLeft: rad, topRight: rad, bottomLeft: 4, bottomRight: 4 },
-                    borderSkipped: false,
-                    isActBar: true
-                }
-            );
-
-            const scalesConfig = {
-                x: {
-                    grid: { display: false },
-                    border: { display: false },
-                    ticks: { color: '#475569', font: { size: compact ? 9 : (isMobile ? 10 : 10.5), weight: '700' } }
-                },
-                y: {
-                    display: !compact || !!opts.showYAxis,
-                    min: 0,
-                    suggestedMax: maxRef * (opts.showAchLine ? 1.56 : 1.30),
-                    border: { display: false },
-                    grid: { color: 'rgba(148, 163, 184, 0.14)', drawTicks: false },
-                    ticks: {
-                        maxTicksLimit: compact ? 3 : 4,
-                        color: '#64748b',
-                        font: { size: compact ? 8 : 9.5, weight: '600' },
-                        callback: (v) => v >= 1000 ? `${Math.round((v / 1000) * 10) / 10}k` : v
-                    }
-                }
-            };
-            if (opts.showAchLine && opts._y1Range) {
-                scalesConfig.y1 = {
-                    display: false,
-                    min: opts._y1Range.min,
-                    max: opts._y1Range.max
-                };
-            }
-
-            const inst = new Chart(canvasEl.getContext('2d'), {
-                type: 'bar',
-                data: { labels: [...labels], datasets },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    categoryPercentage: catPct,
-                    barPercentage: 0.86,
-                    layout: { padding: { top: opts.showAchLine ? 22 : (compact ? 22 : 24), left: 2, right: 4 } },
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            backgroundColor: '#0f172a',
-                            titleColor: '#f8fafc',
-                            bodyColor: '#cbd5e1',
-                            padding: 10,
-                            cornerRadius: 10,
-                            usePointStyle: true,
-                            callbacks: {
-                                label: function(context) {
-                                    if (context.dataset.isLinePct) return ` Achievement: ${context.raw}%`;
-                                    const val = roundClean(context.raw).toLocaleString('id-ID');
-                                    if (context.dataset.isActBar) {
-                                        return ` ${context.dataset.label}: ${val} ${cfg.unitShort} (${pctArr[context.dataIndex]}%)`;
-                                    }
-                                    return ` ${context.dataset.label}: ${val} ${cfg.unitShort}`;
-                                },
-                                afterBody: function(contexts) {
-                                    if (!contexts || !contexts.length) return '';
-                                    const idx = contexts[0].dataIndex;
-                                    const c = comArr[idx] || 0;
-                                    const a = actArr[idx] || 0;
-                                    const gap = roundClean(a - c);
-                                    return ` Gap: ${gap >= 0 ? '+' : ''}${gap.toLocaleString('id-ID')} ${cfg.unitShort}`;
-                                }
-                            }
-                        },
-                        datalabels: {
-                            labels: {
-                                lineBadge: {
-                                    display: (c) => !!c.dataset.isLinePct,
-                                    anchor: 'end',
-                                    align: 'top',
-                                    offset: 4,
-                                    backgroundColor: '#0f172a',
-                                    color: '#d1ff42',
-                                    borderRadius: 999,
-                                    padding: { top: 2, bottom: 2, left: 6, right: 6 },
-                                    font: { size: isMobile ? 8.5 : 9.5, weight: '800' },
-                                    formatter: (val) => `${val}%`
-                                },
-                                barLabel: {
-                                    display: (c) => !c.dataset.isLinePct && c.raw > 0,
-                                    anchor: 'end',
-                                    align: 'top',
-                                    offset: 2,
-                                    color: '#0f172a',
-                                    font: { size: compact ? 7.5 : (isMobile ? 8.5 : 9.5), weight: '800', lineHeight: 1.1 },
-                                    textAlign: 'center',
-                                    formatter: function(val, c) {
-                                        const v = roundClean(val);
-                                        if (v <= 0) return '';
-                                        if (!opts.showAchLine && c.dataset.isActBar) {
-                                            return [v.toLocaleString('id-ID'), `${pctArr[c.dataIndex]}%`];
-                                        }
-                                        return v.toLocaleString('id-ID');
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    scales: scalesConfig
-                }
-            });
-            weeklySplitCharts.push(inst);
-            return inst;
-        }
-
-        function buildSplitSubheader(titleText, dotColorClass, comSum, actSum, unitShort) {
-            const c = roundClean(comSum);
-            const a = roundClean(actSum);
-            const pct = c > 0 ? Math.round(((a / c) * 100) * 10) / 10 : 0;
-            const isMet = pct >= 100;
-            return `
-                <div class="flex items-center justify-between gap-2 mb-1.5 shrink-0">
-                    <div class="flex items-center gap-1.5 min-w-0">
-                        <span class="w-2 h-2 rounded-full ${dotColorClass} shrink-0"></span>
-                        <span class="text-[10px] sm:text-[10.5px] font-extrabold uppercase tracking-wider text-slate-700 truncate">${titleText}</span>
-                    </div>
-                    <div class="flex items-center gap-1.5 text-[9.5px] font-bold tabular-nums shrink-0">
-                        <span class="text-slate-600">${a.toLocaleString('id-ID')} <span class="text-slate-400">/ ${c.toLocaleString('id-ID')} ${unitShort}</span></span>
-                        <span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold ${isMet ? 'bg-[#d1ff42] text-slate-950 border border-lime-400/70' : 'bg-blue-100 text-[#0251b0]'}">${pct}%</span>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderWeeklyOption1SplitTotalAndRegions(data, isMobile, activeIndices) {
-            const container = document.getElementById('weeklySplitView');
-            if (!container) return;
-            const cfg = getActiveTabConfig();
-            const shortLabels = activeIndices.map(i => `W${i + 1}`);
-            const totalCom = activeIndices.map(i => roundClean(data.comW[i] || 0));
-            const totalAct = activeIndices.map(i => roundClean(data.actW[i] || 0));
-            const timurCom = activeIndices.map(i => roundClean(data.timurComW[i] || 0));
-            const timurAct = activeIndices.map(i => roundClean(data.timurActW[i] || 0));
-            const baratCom = activeIndices.map(i => roundClean(data.baratComW[i] || 0));
-            const baratAct = activeIndices.map(i => roundClean(data.baratActW[i] || 0));
-
-            const sum = (arr) => arr.reduce((a, b) => a + b, 0);
-            const showEast = currentTerritory === 'all' || currentTerritory === 'timur';
-            const showWest = currentTerritory === 'all' || currentTerritory === 'barat';
-            const gridCols = (showEast && showWest) ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1';
-
-            container.innerHTML = `
-                <div class="rounded-2xl bg-white/90 sm:bg-slate-50/90 border border-[#cfe2ff] sm:border-slate-200/80 p-2.5 sm:p-2 shadow-xs flex flex-col sm:flex-[1.15] sm:min-h-0">
-                    ${buildSplitSubheader(`Total (${cfg.targetLabel} vs ${cfg.actualLabel || 'Actual'})`, 'bg-[#0251b0]', sum(totalCom), sum(totalAct), cfg.unitShort)}
-                    <div class="relative w-full h-[175px] sm:h-auto sm:flex-1 sm:min-h-0">
-                        <canvas id="splitOpt1Total"></canvas>
-                    </div>
-                </div>
-                <div class="grid ${gridCols} gap-2 sm:flex-1 sm:min-h-0">
-                    ${showEast ? `
-                        <div class="rounded-2xl bg-white/90 sm:bg-slate-50/90 border border-[#cfe2ff] sm:border-slate-200/80 p-2.5 sm:p-2 shadow-xs flex flex-col min-h-0">
-                            ${buildSplitSubheader('East Region', 'bg-[#0284ff]', sum(timurCom), sum(timurAct), cfg.unitShort)}
-                            <div class="relative w-full h-[150px] sm:h-auto sm:flex-1 sm:min-h-0">
-                                <canvas id="splitOpt1East"></canvas>
-                            </div>
-                        </div>
-                    ` : ''}
-                    ${showWest ? `
-                        <div class="rounded-2xl bg-white/90 sm:bg-slate-50/90 border border-[#cfe2ff] sm:border-slate-200/80 p-2.5 sm:p-2 shadow-xs flex flex-col min-h-0">
-                            ${buildSplitSubheader('West Region', 'bg-[#06245c]', sum(baratCom), sum(baratAct), cfg.unitShort)}
-                            <div class="relative w-full h-[150px] sm:h-auto sm:flex-1 sm:min-h-0">
-                                <canvas id="splitOpt1West"></canvas>
-                            </div>
-                        </div>
-                    ` : ''}
-                </div>
-            `;
-
-            createSplitPairedChart(document.getElementById('splitOpt1Total'), shortLabels, totalCom, totalAct, { isMobile, compact: false, variant: 'east' });
-            const regionMax = Math.max(...timurCom, ...timurAct, ...baratCom, ...baratAct, 1);
-            if (showEast) {
-                createSplitPairedChart(document.getElementById('splitOpt1East'), shortLabels, timurCom, timurAct, { isMobile, compact: true, showYAxis: true, forcedMax: regionMax, variant: 'east' });
-            }
-            if (showWest) {
-                createSplitPairedChart(document.getElementById('splitOpt1West'), shortLabels, baratCom, baratAct, { isMobile, compact: true, showYAxis: true, forcedMax: regionMax, variant: 'west' });
-            }
-        }
-
-        function renderWeeklyOption2ParallelRegions(data, isMobile, activeIndices) {
-            const container = document.getElementById('weeklySplitView');
-            if (!container) return;
-            const cfg = getActiveTabConfig();
-            const shortLabels = activeIndices.map(i => `W${i + 1}`);
-            const timurCom = activeIndices.map(i => roundClean(data.timurComW[i] || 0));
-            const timurAct = activeIndices.map(i => roundClean(data.timurActW[i] || 0));
-            const baratCom = activeIndices.map(i => roundClean(data.baratComW[i] || 0));
-            const baratAct = activeIndices.map(i => roundClean(data.baratActW[i] || 0));
-            const sum = (arr) => arr.reduce((a, b) => a + b, 0);
-
-            const showEast = currentTerritory === 'all' || currentTerritory === 'timur';
-            const showWest = currentTerritory === 'all' || currentTerritory === 'barat';
-            const gridCols = (showEast && showWest) ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1';
-
-            const totalStripHtml = activeIndices.map(i => {
-                const c = roundClean(data.comW[i] || 0);
-                const a = roundClean(data.actW[i] || 0);
-                const pct = c > 0 ? Math.round(((a / c) * 100) * 10) / 10 : 0;
-                const isMet = pct >= 100;
-                return `
-                    <div class="rounded-xl bg-white/95 sm:bg-slate-50 border border-[#cfe2ff] sm:border-slate-200/80 px-2.5 py-1.5 flex flex-col justify-between shadow-xs">
-                        <div class="flex items-center justify-between gap-1">
-                            <span class="text-[9.5px] font-extrabold text-[#0251b0]">Total W${i + 1}</span>
-                            <span class="px-1.5 py-0.2 rounded-full text-[8.5px] font-extrabold ${isMet ? 'bg-[#d1ff42] text-slate-950' : 'bg-blue-100 text-[#0251b0]'}">${pct}%</span>
-                        </div>
-                        <div class="text-[10.5px] font-extrabold text-slate-900 tabular-nums mt-0.5 truncate">
-                            ${a.toLocaleString('id-ID')} <span class="font-semibold text-slate-400 text-[9px]">/ ${c.toLocaleString('id-ID')}</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            container.innerHTML = `
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 shrink-0">
-                    ${totalStripHtml}
-                </div>
-                <div class="grid ${gridCols} gap-2 sm:flex-1 sm:min-h-0">
-                    ${showEast ? `
-                        <div class="rounded-2xl bg-white/90 sm:bg-slate-50/90 border border-[#cfe2ff] sm:border-slate-200/80 p-2.5 sm:p-2 shadow-xs flex flex-col min-h-0">
-                            ${buildSplitSubheader('East Region', 'bg-[#0284ff]', sum(timurCom), sum(timurAct), cfg.unitShort)}
-                            <div class="relative w-full h-[185px] sm:h-auto sm:flex-1 sm:min-h-0">
-                                <canvas id="splitOpt2East"></canvas>
-                            </div>
-                        </div>
-                    ` : ''}
-                    ${showWest ? `
-                        <div class="rounded-2xl bg-white/90 sm:bg-slate-50/90 border border-[#cfe2ff] sm:border-slate-200/80 p-2.5 sm:p-2 shadow-xs flex flex-col min-h-0">
-                            ${buildSplitSubheader('West Region', 'bg-[#06245c]', sum(baratCom), sum(baratAct), cfg.unitShort)}
-                            <div class="relative w-full h-[185px] sm:h-auto sm:flex-1 sm:min-h-0">
-                                <canvas id="splitOpt2West"></canvas>
-                            </div>
-                        </div>
-                    ` : ''}
-                </div>
-            `;
-
-            const sharedMax = Math.max(...timurCom, ...timurAct, ...baratCom, ...baratAct, 1);
-            if (showEast) {
-                createSplitPairedChart(document.getElementById('splitOpt2East'), shortLabels, timurCom, timurAct, { isMobile, compact: false, forcedMax: sharedMax, variant: 'east' });
-            }
-            if (showWest) {
-                createSplitPairedChart(document.getElementById('splitOpt2West'), shortLabels, baratCom, baratAct, { isMobile, compact: false, forcedMax: sharedMax, variant: 'west' });
-            }
-        }
-
-        function renderWeeklyOption3TotalAndRegionCompare(data, isMobile, activeIndices) {
-            const container = document.getElementById('weeklySplitView');
-            if (!container) return;
-            const cfg = getActiveTabConfig();
-            const shortLabels = activeIndices.map(i => `W${i + 1}`);
-            const totalCom = activeIndices.map(i => roundClean(data.comW[i] || 0));
-            const totalAct = activeIndices.map(i => roundClean(data.actW[i] || 0));
-            const timurCom = activeIndices.map(i => roundClean(data.timurComW[i] || 0));
-            const timurAct = activeIndices.map(i => roundClean(data.timurActW[i] || 0));
-            const baratCom = activeIndices.map(i => roundClean(data.baratComW[i] || 0));
-            const baratAct = activeIndices.map(i => roundClean(data.baratActW[i] || 0));
-            const sum = (arr) => arr.reduce((a, b) => a + b, 0);
-
-            container.innerHTML = `
-                <div class="rounded-2xl bg-white/90 sm:bg-slate-50/90 border border-[#cfe2ff] sm:border-slate-200/80 p-2.5 sm:p-2 shadow-xs flex flex-col sm:flex-1 sm:min-h-0">
-                    ${buildSplitSubheader('Total Volume & Achievement Trend', 'bg-[#0251b0]', sum(totalCom), sum(totalAct), cfg.unitShort)}
-                    <div class="relative w-full h-[180px] sm:h-auto sm:flex-1 sm:min-h-0">
-                        <canvas id="splitOpt3Total"></canvas>
-                    </div>
-                </div>
-                <div class="rounded-2xl bg-white/90 sm:bg-slate-50/90 border border-[#cfe2ff] sm:border-slate-200/80 p-2.5 sm:p-2 shadow-xs flex flex-col sm:flex-1 sm:min-h-0">
-                    ${buildSplitSubheader('Region Comparison (East vs West)', 'bg-[#06245c]', sum(totalCom), sum(totalAct), cfg.unitShort)}
-                    <div class="relative w-full h-[195px] sm:h-auto sm:flex-1 sm:min-h-0">
-                        <canvas id="splitOpt3Regions"></canvas>
-                    </div>
-                </div>
-            `;
-
-            createSplitPairedChart(document.getElementById('splitOpt3Total'), shortLabels, totalCom, totalAct, { isMobile, compact: false, showAchLine: true, variant: 'east' });
-
-            // Bottom chart: Region comparison (East vs West slots per week with overlaid bullet Commitment vs Actual)
-            const regCanvas = document.getElementById('splitOpt3Regions');
-            if (!regCanvas) return;
-
-            const showEast = currentTerritory === 'all' || currentTerritory === 'timur';
-            const showWest = currentTerritory === 'all' || currentTerritory === 'barat';
-            const slotLabels = [];
-            const slotCom = [];
-            const slotAct = [];
-            const slotPct = [];
-            const slotRegion = [];
-
-            activeIndices.forEach((i, idx) => {
-                if (showEast) {
-                    const c = timurCom[idx];
-                    const a = timurAct[idx];
-                    slotLabels.push([`W${i + 1}`, 'East']);
-                    slotCom.push(c);
-                    slotAct.push(a);
-                    slotPct.push(c > 0 ? Math.round(((a / c) * 100) * 10) / 10 : 0);
-                    slotRegion.push('east');
-                }
-                if (showWest) {
-                    const c = baratCom[idx];
-                    const a = baratAct[idx];
-                    slotLabels.push([`W${i + 1}`, 'West']);
-                    slotCom.push(c);
-                    slotAct.push(a);
-                    slotPct.push(c > 0 ? Math.round(((a / c) * 100) * 10) / 10 : 0);
-                    slotRegion.push('west');
-                }
-            });
-
-            const maxReg = Math.max(...slotCom, ...slotAct, 1);
-            const regInst = new Chart(regCanvas.getContext('2d'), {
-                type: 'bar',
-                data: {
-                    labels: slotLabels,
-                    datasets: [
-                        {
-                            label: cfg.targetLabel,
-                            data: slotCom,
-                            grouped: false,
-                            order: 1,
-                            barPercentage: 0.86,
-                            categoryPercentage: 0.82,
-                            backgroundColor: (c) => slotRegion[c.dataIndex] === 'west' ? 'rgba(6, 36, 92, 0.82)' : 'rgba(2, 132, 255, 0.82)',
-                            borderRadius: 8,
-                            borderSkipped: false,
-                            isBulletCom: true
-                        },
-                        {
-                            label: cfg.actualLabel || 'Actual',
-                            data: slotAct,
-                            grouped: false,
-                            order: 0,
-                            barPercentage: 0.52,
-                            categoryPercentage: 0.82,
-                            backgroundColor: (c) => slotRegion[c.dataIndex] === 'west' ? '#4ade80' : '#d1ff42',
-                            borderColor: '#ffffff',
-                            borderWidth: 1.5,
-                            borderRadius: 6,
-                            borderSkipped: false,
-                            isBulletAct: true
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    layout: { padding: { top: isMobile ? 30 : 26, left: 2, right: 4 } },
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            backgroundColor: '#0f172a',
-                            titleColor: '#f8fafc',
-                            bodyColor: '#cbd5e1',
-                            padding: 10,
-                            cornerRadius: 10,
-                            usePointStyle: true,
-                            callbacks: {
-                                title: (contexts) => {
-                                    if (!contexts || !contexts.length) return '';
-                                    const raw = contexts[0].label;
-                                    return Array.isArray(raw) ? raw.join(' · ') : String(raw);
-                                },
-                                label: (context) => {
-                                    const val = roundClean(context.raw).toLocaleString('id-ID');
-                                    if (context.dataset.isBulletAct) {
-                                        return ` ${context.dataset.label}: ${val} ${cfg.unitShort} (${slotPct[context.dataIndex]}%)`;
-                                    }
-                                    return ` ${context.dataset.label}: ${val} ${cfg.unitShort}`;
-                                },
-                                afterBody: (contexts) => {
-                                    if (!contexts || !contexts.length) return '';
-                                    const idx = contexts[0].dataIndex;
-                                    const gap = roundClean((slotAct[idx] || 0) - (slotCom[idx] || 0));
-                                    return ` Gap: ${gap >= 0 ? '+' : ''}${gap.toLocaleString('id-ID')} ${cfg.unitShort}`;
-                                }
-                            }
-                        },
-                        datalabels: {
-                            display: (c) => !!c.dataset.isBulletAct,
-                            anchor: 'end',
-                            align: 'top',
-                            offset: 2,
-                            color: '#0f172a',
-                            font: { size: isMobile ? 7.5 : 8.5, weight: '800', lineHeight: 1.1 },
-                            textAlign: 'center',
-                            formatter: function(val, c) {
-                                const idx = c.dataIndex;
-                                const a = roundClean(slotAct[idx] || 0);
-                                const cm = roundClean(slotCom[idx] || 0);
-                                const p = slotPct[idx] || 0;
-                                if (a <= 0 && cm <= 0) return '';
-                                return [a.toLocaleString('id-ID'), `/${cm.toLocaleString('id-ID')}`, `${p}%`];
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            grid: { display: false },
-                            border: { display: false },
-                            ticks: { color: '#475569', font: { size: isMobile ? 8.5 : 9.5, weight: '700', lineHeight: 1.05 } }
-                        },
-                        y: {
-                            display: true,
-                            min: 0,
-                            suggestedMax: maxReg * 1.44,
-                            border: { display: false },
-                            grid: { color: 'rgba(148, 163, 184, 0.14)', drawTicks: false },
-                            ticks: {
-                                maxTicksLimit: 3,
-                                color: '#64748b',
-                                font: { size: 8.5, weight: '600' },
-                                callback: (v) => v >= 1000 ? `${Math.round((v / 1000) * 10) / 10}k` : v
-                            }
-                        }
-                    }
-                }
-            });
-            weeklySplitCharts.push(regInst);
-        }
-
         let opsi4SelectedWeekIdx = null;
         let opsi4LastRenderArgs = null;
 
@@ -1997,40 +1369,62 @@
             if (opsi4LastRenderArgs) {
                 renderWeeklyOption4ModernWellness(
                     opsi4LastRenderArgs.data,
-                    opsi4LastRenderArgs.isMobile,
+                    window.innerWidth < 640,
                     opsi4LastRenderArgs.activeIndices
                 );
+            }
+        }
+
+        function syncWeeklyKpiPlacement(embedInOpsi4) {
+            const topRow = document.getElementById('weeklyTopKpiRow');
+            const mtdCard = document.getElementById('kpiCardMtd');
+            const royCard = document.getElementById('kpiCardRoy');
+            const slot = document.getElementById('opsi4LeftKpiSlot');
+
+            if (embedInOpsi4 && slot && mtdCard && royCard) {
+                slot.appendChild(mtdCard);
+                slot.appendChild(royCard);
+                if (topRow) topRow.classList.add('hidden');
+                return;
+            }
+
+            if (topRow && mtdCard && royCard) {
+                if (mtdCard.parentElement !== topRow) topRow.appendChild(mtdCard);
+                if (royCard.parentElement !== topRow) topRow.appendChild(royCard);
+                topRow.classList.add('hidden');
             }
         }
 
         function renderWeeklyOption4ModernWellness(data, isMobile, activeIndices) {
             const container = document.getElementById('weeklySplitView');
             if (!container) return;
+            syncWeeklyKpiPlacement(false);
             opsi4LastRenderArgs = { data, isMobile, activeIndices };
 
             const cfg = getActiveTabConfig();
             const actualLabel = cfg.actualLabel || 'Actual';
             const sum = (arr) => arr.reduce((a, b) => a + b, 0);
+            const fmtInt = (v) => Math.round(Number(v) || 0).toLocaleString('id-ID', { maximumFractionDigits: 0 });
 
-            const totalCom = activeIndices.map(i => roundClean(data.comW[i] || 0));
-            const totalAct = activeIndices.map(i => roundClean(data.actW[i] || 0));
-            const timurCom = activeIndices.map(i => roundClean(data.timurComW[i] || 0));
-            const timurAct = activeIndices.map(i => roundClean(data.timurActW[i] || 0));
-            const baratCom = activeIndices.map(i => roundClean(data.baratComW[i] || 0));
-            const baratAct = activeIndices.map(i => roundClean(data.baratActW[i] || 0));
+            const totalCom = activeIndices.map(i => data.comW[i] || 0);
+            const totalAct = activeIndices.map(i => data.actW[i] || 0);
+            const timurCom = activeIndices.map(i => data.timurComW[i] || 0);
+            const timurAct = activeIndices.map(i => data.timurActW[i] || 0);
+            const baratCom = activeIndices.map(i => data.baratComW[i] || 0);
+            const baratAct = activeIndices.map(i => data.baratActW[i] || 0);
 
-            const sumTotalCom = roundClean(sum(totalCom));
-            const sumTotalAct = roundClean(sum(totalAct));
-            const totalPct = sumTotalCom > 0 ? Math.round(((sumTotalAct / sumTotalCom) * 100) * 10) / 10 : 0;
-            const totalGap = roundClean(sumTotalAct - sumTotalCom);
+            const sumTotalCom = sum(totalCom);
+            const sumTotalAct = sum(totalAct);
+            const totalPct = sumTotalCom > 0 ? Math.round((sumTotalAct / sumTotalCom) * 100) : 0;
+            const totalGap = Math.round(sumTotalAct - sumTotalCom);
 
-            const sumTimurCom = roundClean(sum(timurCom));
-            const sumTimurAct = roundClean(sum(timurAct));
-            const timurPct = sumTimurCom > 0 ? Math.round(((sumTimurAct / sumTimurCom) * 100) * 10) / 10 : 0;
+            const sumTimurCom = sum(timurCom);
+            const sumTimurAct = sum(timurAct);
+            const timurPct = sumTimurCom > 0 ? Math.round((sumTimurAct / sumTimurCom) * 100) : 0;
 
-            const sumBaratCom = roundClean(sum(baratCom));
-            const sumBaratAct = roundClean(sum(baratAct));
-            const baratPct = sumBaratCom > 0 ? Math.round(((sumBaratAct / sumBaratCom) * 100) * 10) / 10 : 0;
+            const sumBaratCom = sum(baratCom);
+            const sumBaratAct = sum(baratAct);
+            const baratPct = sumBaratCom > 0 ? Math.round((sumBaratAct / sumBaratCom) * 100) : 0;
 
             // Open-bottom 270deg horseshoe arc gauge math (r=49, C=307.8761)
             const gaugeCircumference = 307.8761;
@@ -2044,7 +1438,7 @@
             const weeklySummaryRows = activeIndices.map((origIdx, pos) => {
                 const a = totalAct[pos];
                 const c = totalCom[pos];
-                const pct = c > 0 ? Math.round(((a / c) * 100) * 10) / 10 : 0;
+                const pct = c > 0 ? Math.round((a / c) * 100) : 0;
                 const isMet = pct >= 100;
                 return {
                     origIdx,
@@ -2061,29 +1455,39 @@
 
             const breakdownHtml = weeklySummaryRows.length ? weeklySummaryRows.map(row => {
                 const fillWidth = Math.min(Math.max(row.pct, 0), 100);
-                const isSelected = opsi4SelectedWeekIdx === row.origIdx;
+                const isMet = row.pct >= 100;
+                const gap = Math.round(row.act - row.com);
+                const gapStr = `${gap >= 0 ? '+' : ''}${fmtInt(gap)}`;
+                const gapBadgeClass = gap >= 0
+                    ? 'bg-[#d1ff42] text-slate-950 border border-lime-400/70'
+                    : 'bg-rose-100 text-rose-700 border border-rose-200';
+
                 return `
-                    <button type="button" onclick="selectOpsi4Week(${row.origIdx})" class="w-full text-left flex flex-col gap-1 rounded-xl border px-1.5 sm:px-2 py-1 sm:py-1.5 transition focus:outline-none ${isSelected ? 'bg-blue-50/90 border-[#60a5fa] ring-1 ring-blue-300/60' : 'bg-slate-50/85 border-blue-100/75 hover:bg-blue-50/60'}">
+                    <button type="button" onclick="selectOpsi4Week(${row.origIdx})" class="w-full text-left flex flex-col justify-center gap-1 rounded-xl bg-transparent border-0 px-0.5 sm:px-1 py-0.5 transition hover:opacity-85 focus:outline-none">
                         <div class="flex items-center justify-between gap-1 leading-none">
                             <span class="text-[9px] sm:text-[10px] font-bold text-slate-700 truncate">
                                 <span class="sm:hidden">${row.shortLabel}</span>
                                 <span class="hidden sm:inline">${row.fullLabel}</span>
                             </span>
-                            <span class="text-[9.5px] sm:text-[10.5px] font-extrabold ${row.pct >= 100 ? 'text-lime-700' : 'text-[#0251b0]'} tabular-nums shrink-0">${row.pct}%</span>
+                            <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-extrabold tabular-nums leading-none shrink-0 ${gapBadgeClass}">${gapStr}</span>
                         </div>
-                        <div class="w-full h-1.5 sm:h-2 rounded-full bg-slate-200/70 overflow-hidden">
-                            <div class="h-full rounded-full transition-all duration-500" style="width: ${fillWidth}%; background: ${row.barBg};"></div>
-                        </div>
-                        <div class="text-[8px] sm:text-[9.5px] font-bold text-slate-900 tabular-nums leading-none truncate">
-                            ${row.act.toLocaleString('id-ID')}<span class="font-medium text-slate-400">/${row.com.toLocaleString('id-ID')}</span>
+                        <div class="flex items-center gap-1 sm:gap-1.5 w-full">
+                            <div class="inline-flex items-center rounded-full border border-blue-200/90 bg-white divide-x divide-blue-200/80 overflow-hidden shrink-0 shadow-xs">
+                                <span title="${cfg.targetLabel}" class="inline-flex items-center px-1.5 sm:px-2 py-1 bg-blue-100/85 text-[8px] sm:text-[9.5px] font-extrabold text-[#0a368a] tabular-nums leading-none">${fmtInt(row.com)}</span>
+                                <span title="${actualLabel}" class="inline-flex items-center px-1.5 sm:px-2 py-1 bg-[#d1ff42]/80 text-[8px] sm:text-[9.5px] font-extrabold text-slate-950 tabular-nums leading-none">${fmtInt(row.act)}</span>
+                            </div>
+                            <div class="relative flex-1 min-w-[34px] h-[20px] sm:h-[23px] rounded-full bg-slate-200/85 overflow-hidden flex items-center justify-end px-0.5 sm:px-1">
+                                <div class="absolute inset-y-0 left-0 rounded-full transition-all duration-500" style="width: ${fillWidth}%; background: ${row.barBg};"></div>
+                                <span class="relative z-10 inline-flex items-center px-1 sm:px-1.5 py-0.5 rounded-full bg-white/95 shadow-xs border ${isMet ? 'border-lime-300/80 text-lime-700' : 'border-blue-200/90 text-[#0251b0]'} text-[8px] sm:text-[9px] font-extrabold tabular-nums leading-none">${row.pct}%</span>
+                            </div>
                         </div>
                     </button>
                 `;
-            }).join('') : `<div class="col-span-2 text-[10px] text-slate-400 font-semibold py-3 text-center">Pilih minimal 1 minggu</div>`;
+            }).join('') : `<div class="text-[10px] text-slate-400 font-semibold py-3 text-center">Pilih minimal 1 minggu</div>`;
 
             const sharedRegionMax = Math.max(
-                ...(showEast ? timurAct : [0]),
-                ...(showWest ? baratAct : [0]),
+                ...(showEast ? [...timurCom, ...timurAct] : [0]),
+                ...(showWest ? [...baratCom, ...baratAct] : [0]),
                 1
             );
 
@@ -2091,76 +1495,65 @@
                 const weekStats = activeIndices.map((origIdx, pos) => {
                     const c = opts.comArr[pos];
                     const a = opts.actArr[pos];
-                    const pct = c > 0 ? Math.round(((a / c) * 100) * 10) / 10 : 0;
+                    const pct = c > 0 ? Math.round((a / c) * 100) : 0;
                     return { origIdx, label: `W${origIdx + 1}`, com: c, act: a, pct };
                 });
 
-                const minAct = weekStats.length ? Math.min(...weekStats.map(w => w.act)) : 0;
-                let peakPos = 0;
-                weekStats.forEach((w, idx) => {
-                    if (w.act > (weekStats[peakPos]?.act ?? -1)) peakPos = idx;
-                });
-
-                const sumPct = opts.sumCom > 0 ? Math.round(((opts.sumAct / opts.sumCom) * 100) * 10) / 10 : 0;
+                const sumPct = opts.sumCom > 0 ? Math.round((opts.sumAct / opts.sumCom) * 100) : 0;
                 const isRegionMet = sumPct >= 100;
 
-                const checkRowHtml = weekStats.length ? weekStats.map((w, idx) => {
-                    const isMetOrPeak = w.pct >= 100 || (w.act > 0 && idx === peakPos);
+                const checkRowHtml = weekStats.length ? weekStats.map((w) => {
                     const isSelected = opsi4SelectedWeekIdx === w.origIdx;
+                    const gap = Math.round(w.act - w.com);
+                    const gapStr = `${gap >= 0 ? '+' : ''}${fmtInt(gap)}`;
                     return `
-                        <button type="button" onclick="selectOpsi4Week(${w.origIdx})" class="flex flex-col items-center gap-0.5 sm:gap-1 group focus:outline-none">
-                            <span class="text-[8.5px] sm:text-[9px] font-bold ${isSelected ? 'text-slate-950' : 'text-slate-500'}">${w.label}</span>
-                            <span class="w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full flex items-center justify-center transition-transform group-hover:scale-105 ${isMetOrPeak ? 'bg-[#d1ff42] text-slate-950 border border-lime-400/80 shadow-xs' : opts.checkIdleClass} ${isSelected ? 'ring-2 ring-blue-600/35 ring-offset-1' : ''}">
-                                ${isMetOrPeak ? '<i class="fa-solid fa-check text-[8.5px]"></i>' : `<span class="w-1.5 h-1.5 rounded-full ${opts.idleDotClass}"></span>`}
+                        <button type="button" onclick="selectOpsi4Week(${w.origIdx})" class="w-full flex flex-col items-center gap-0.5 sm:gap-1 py-0.5 rounded-lg transition group focus:outline-none ${isSelected ? 'bg-white/75 ring-1 ring-blue-300/80' : 'hover:bg-white/45'}">
+                            <span class="text-[8.5px] sm:text-[9.5px] font-bold ${isSelected ? 'text-slate-950' : 'text-slate-600'}">${w.label}</span>
+                            <span class="px-1 sm:px-1.5 py-0.5 rounded-full text-[8px] sm:text-[9.5px] font-extrabold tabular-nums leading-none ${gap >= 0 ? 'bg-[#d1ff42] text-slate-950 border border-lime-400/70' : 'bg-rose-100 text-rose-700 border border-rose-200'}">
+                                ${gapStr}
                             </span>
+                            <span class="text-[8.5px] sm:text-[10px] font-extrabold tabular-nums leading-none ${w.pct >= 100 ? 'text-lime-700' : opts.pctTextClass}">${w.pct}%</span>
                         </button>
                     `;
                 }).join('') : `<div class="text-[10px] text-slate-400 font-semibold py-2 text-center w-full">-</div>`;
 
-                const capsuleColsHtml = weekStats.length ? weekStats.map((w, idx) => {
-                    const isMetOrPeak = w.pct >= 100 || (w.act > 0 && idx === peakPos);
-                    const isLowest = weekStats.length >= 3 && !isMetOrPeak && w.act === minAct;
+                const capsuleColsHtml = weekStats.length ? weekStats.map((w) => {
                     const isSelected = opsi4SelectedWeekIdx === w.origIdx;
-                    const barH = w.act > 0 ? Math.max(20, Math.round((w.act / sharedRegionMax) * 100)) : 12;
-                    const pillStyle = isMetOrPeak
-                        ? 'background: linear-gradient(180deg, #ecff78 0%, #84cc16 100%);'
-                        : (isLowest
-                            ? `background: ${opts.lowBarBg};`
-                            : `background: ${opts.normalBarBg};`);
+                    const barComH = w.com > 0 ? Math.max(16, Math.round((w.com / sharedRegionMax) * 100)) : 8;
+                    const barActH = w.act > 0 ? Math.max(16, Math.round((w.act / sharedRegionMax) * 100)) : 8;
 
                     return `
                         <button type="button" onclick="selectOpsi4Week(${w.origIdx})" class="flex-1 h-full flex flex-col items-center justify-end gap-0.5 group focus:outline-none min-w-0">
-                            <div class="flex flex-col items-center leading-[1.08] mb-0.5 tabular-nums">
-                                <span class="text-[8.5px] sm:text-[9.5px] font-extrabold text-slate-900">${w.act.toLocaleString('id-ID')}</span>
-                                <span class="text-[7px] sm:text-[8px] font-semibold text-slate-400">/${w.com.toLocaleString('id-ID')}</span>
-                                <span class="text-[7.5px] sm:text-[8.5px] font-extrabold ${isMetOrPeak ? 'text-lime-700' : opts.pctTextClass}">${w.pct}%</span>
+                            <div class="w-full flex-1 flex items-end justify-center min-h-[56px] sm:min-h-[68px] py-0.5 rounded-xl transition ${isSelected ? 'bg-white/60 ring-1 ring-blue-300/80' : ''}">
+                                <div title="${cfg.targetLabel}: ${fmtInt(w.com)} ${cfg.unitShort}" class="relative z-0 w-6 sm:w-[36px] lg:w-[30px] xl:w-[36px] rounded-full transition-all duration-300 group-hover:brightness-95 shadow-xs" style="height: ${barComH}%; background: ${opts.normalBarBg};"></div>
+                                <div title="${actualLabel}: ${fmtInt(w.act)} ${cfg.unitShort}" class="relative z-10 -ml-3 sm:-ml-4 lg:-ml-3.5 xl:-ml-4 w-6 sm:w-[36px] lg:w-[30px] xl:w-[36px] rounded-full transition-all duration-300 group-hover:brightness-95 ring-[1.5px] sm:ring-2 ring-white/95 shadow-sm" style="height: ${barActH}%; background: linear-gradient(180deg, #ecff78 0%, #84cc16 100%);"></div>
                             </div>
-                            <div class="w-full flex-1 flex items-end justify-center min-h-[58px] sm:min-h-[64px]">
-                                <div class="w-4 sm:w-5.5 rounded-full transition-all duration-300 group-hover:brightness-95 ${isSelected ? 'ring-2 ring-slate-900/25 ring-offset-1' : ''}" style="height: ${barH}%; ${pillStyle}"></div>
+                            <div class="flex flex-col items-center gap-0.5 sm:gap-1 leading-none mt-1.5 tabular-nums w-full">
+                                <span title="${actualLabel}" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-[#d1ff42]/85 border border-lime-400/75 text-[9px] sm:text-[10.5px] font-black text-slate-950 leading-none shadow-xs">${fmtInt(w.act)}</span>
+                                <span title="${cfg.targetLabel}" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-blue-100/90 border border-blue-200/90 text-[9px] sm:text-[10px] font-extrabold text-[#0a368a] leading-none shadow-xs">${fmtInt(w.com)}</span>
                             </div>
-                            <span class="text-[9px] sm:text-[9.5px] font-bold ${isSelected ? 'text-slate-950' : 'text-slate-500'} mt-0.5">${w.label}</span>
                         </button>
                     `;
                 }).join('') : '';
 
                 return `
-                    <div class="rounded-[20px] ${opts.cardClass} p-2.5 sm:p-2.5 shadow-xs flex flex-col justify-between min-w-0 sm:min-h-0">
+                    <div class="rounded-[20px] ${opts.cardClass} p-2.5 shadow-xs flex flex-col justify-between min-w-0 sm:min-h-0">
                         <div class="shrink-0 mb-1.5">
                             <div class="flex items-center justify-between gap-1">
                                 <div class="flex items-center gap-1.5 min-w-0">
                                     <span class="w-2 h-2 rounded-full ${opts.dotClass} shrink-0"></span>
-                                    <span class="text-[10.5px] sm:text-[11px] font-extrabold text-slate-800 truncate">${opts.title}</span>
+                                    <span class="text-[11px] font-extrabold text-slate-800 truncate">${opts.title}</span>
                                 </div>
                                 <span class="px-1.5 py-0.5 rounded-full text-[8.5px] font-extrabold shrink-0 ${isRegionMet ? 'bg-[#d1ff42] text-slate-950 border border-lime-400/70' : 'bg-white/90 text-[#0251b0] border border-blue-200/80'}">${sumPct}%</span>
                             </div>
-                            <div class="text-[8.5px] sm:text-[9px] font-bold text-slate-600 tabular-nums mt-0.5 truncate">
-                                ${opts.sumAct.toLocaleString('id-ID')} <span class="font-medium text-slate-400">/ ${opts.sumCom.toLocaleString('id-ID')} ${cfg.unitShort}</span>
+                            <div class="text-[9.5px] font-extrabold text-slate-900 tabular-nums mt-0.5 truncate">
+                                ${fmtInt(opts.sumAct)} <span class="font-bold text-[#0a368a]">/ ${fmtInt(opts.sumCom)} ${cfg.unitShort}</span>
                             </div>
                         </div>
                         <div class="grid gap-0.5 justify-items-center shrink-0 pb-1.5 border-b border-blue-200/60" style="grid-template-columns: repeat(${Math.max(weekStats.length, 1)}, minmax(0, 1fr));">
                             ${checkRowHtml}
                         </div>
-                        <div class="flex items-end justify-between gap-1 flex-1 min-h-[132px] sm:min-h-[100px] pt-1.5">
+                        <div class="flex items-end justify-between gap-0.5 flex-1 min-h-[116px] sm:min-h-[104px] pt-1.5">
                             ${capsuleColsHtml}
                         </div>
                     </div>
@@ -2197,68 +1590,120 @@
                 pctTextClass: 'text-[#0251b0]'
             }) : '';
 
-            const regionGridCols = (showWest && showEast) ? 'grid-cols-2' : 'grid-cols-1';
+            const regionGridCols = (showWest && showEast) ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1';
             const regionEmptyHtml = (!showWest && !showEast)
                 ? `<div class="rounded-[20px] bg-slate-50 border border-slate-200 p-4 flex items-center justify-center text-[11px] font-semibold text-slate-400">Pilih minimal 1 region</div>`
                 : '';
 
-            container.innerHTML = `
-                <div class="flex flex-col gap-2 w-full sm:flex-1 sm:min-h-0">
-                    <!-- Top Row: Total Actual (Left) + Region Breakdown (Right) -->
-                    <div class="grid grid-cols-12 gap-2 shrink-0">
-                        <!-- Top-Left Soft Lime Total Gauge Card -->
-                        <div class="col-span-6 sm:col-span-5 rounded-[20px] bg-gradient-to-br from-[#e6faad] via-[#dcf595] to-[#cde97f] border border-[#b9e067] p-2 sm:p-2.5 shadow-xs flex items-center justify-between gap-1 min-w-0 overflow-hidden">
-                            <div class="flex flex-col justify-between self-stretch min-w-0 z-10">
-                                <div class="flex items-center gap-1 sm:gap-1.5 min-w-0">
-                                    <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/75 flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-bolt text-[#06245c] text-[9px] sm:text-[10px]"></i>
-                                    </span>
-                                    <span class="text-[9px] sm:text-[11px] font-bold text-slate-900 leading-tight">
-                                        Total ${actualLabel}
-                                    </span>
-                                </div>
-                                <div class="mt-1">
-                                    <div class="text-[22px] sm:text-[28px] font-black tracking-tight text-slate-950 leading-none tabular-nums">${totalPct}%</div>
-                                    <div class="text-[7.5px] sm:text-[9px] font-semibold text-slate-700/85 mt-0.5 sm:mt-1 tabular-nums truncate">
-                                        Gap: ${totalGap >= 0 ? '+' : ''}${totalGap.toLocaleString('id-ID')}
-                                    </div>
-                                </div>
+            const leftKpiBlockHtml = isMobile ? `
+                <div class="flex flex-col gap-2 min-w-0">
+                    <div class="mt-8 flex items-stretch gap-2.5 min-w-0">
+                        <!-- Round-Gauge Total Actual Card (text/KPI summary) -->
+                        <div class="flex-1 min-w-0 rounded-[20px] bg-gradient-to-br from-[#dcff5c] via-[#c7f932] to-[#98df1a] text-slate-900 border border-lime-300/70 ring-1 ring-inset ring-white/60 shadow-[0_14px_28px_-10px_rgba(132,204,22,0.45)] p-3 flex flex-col justify-between overflow-hidden">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="w-5 h-5 rounded-full bg-black/10 border border-black/10 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-bolt text-slate-950 text-[9px]"></i>
+                                </span>
+                                <span class="text-[11px] font-extrabold text-slate-900 leading-tight truncate">
+                                    Total ${actualLabel}
+                                </span>
                             </div>
-                            <div class="relative w-[86px] h-[86px] sm:w-[114px] sm:h-[114px] -my-1.5 -mr-1 shrink-0 flex items-center justify-center">
-                                <svg viewBox="0 0 120 120" class="w-full h-full">
-                                    <circle cx="60" cy="60" r="49" fill="none" stroke="rgba(255,255,255,0.94)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${gaugeArc} ${gaugeCircumference}" transform="rotate(135 60 60)"></circle>
-                                    <circle cx="60" cy="60" r="49" fill="none" stroke="#65a30d" stroke-width="10" stroke-linecap="round" stroke-dasharray="${gaugeFill} ${gaugeCircumference}" transform="rotate(135 60 60)"></circle>
-                                    <circle cx="60" cy="60" r="38" fill="#ffffff"></circle>
-                                </svg>
-                                <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-1.5 pointer-events-none">
-                                    <span class="text-[11px] sm:text-[13px] font-extrabold text-slate-950 leading-tight tabular-nums">${sumTotalAct.toLocaleString('id-ID')}</span>
-                                    <span class="w-7 sm:w-8 h-px bg-slate-200 my-0.5"></span>
-                                    <span class="text-[8.5px] sm:text-[9.5px] font-semibold text-slate-500 leading-tight tabular-nums">${sumTotalCom.toLocaleString('id-ID')}</span>
+                            <div class="mt-2">
+                                <div class="text-[30px] font-black tracking-tight text-slate-950 leading-none tabular-nums">${totalPct}%</div>
+                                <div class="text-[9.5px] font-bold text-slate-800 mt-1 tabular-nums truncate">
+                                    Gap: ${totalGap >= 0 ? '+' : ''}${fmtInt(totalGap)} ${cfg.unitShort}
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Top-Right White Theme-Synced Total per Week Card (2 Columns) -->
-                        <div class="col-span-6 sm:col-span-7 rounded-[20px] bg-white border border-blue-100/90 p-2 sm:p-2.5 shadow-xs flex flex-col justify-between gap-1.5 min-w-0">
-                            <div class="flex items-center justify-between gap-1 shrink-0">
-                                <div class="flex items-center gap-1.5 min-w-0">
-                                    <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-calendar-week text-[#0251b0] text-[9px] sm:text-[10px]"></i>
-                                    </span>
-                                    <span class="text-[9.5px] sm:text-[11px] font-bold text-slate-900 truncate">
-                                        <span class="sm:hidden">Total / Week</span>
-                                        <span class="hidden sm:inline">Total per Week</span>
-                                    </span>
-                                </div>
-                                <span class="text-[8px] sm:text-[9px] font-bold text-slate-400 uppercase tracking-wider shrink-0">${cfg.unitShort}</span>
-                            </div>
-                            <div class="grid grid-cols-2 gap-1 sm:gap-1.5 my-auto">
-                                ${breakdownHtml}
+                        <!-- Enlarged Standalone Circular Gauge (Outside Card, Card-Sized) -->
+                        <div class="relative w-[116px] h-[116px] shrink-0 flex items-center justify-center self-center">
+                            <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_8px_18px_rgba(2,81,176,0.14)]">
+                                <circle cx="60" cy="60" r="49" fill="none" stroke="rgba(2,81,176,0.16)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${gaugeArc} ${gaugeCircumference}" transform="rotate(135 60 60)"></circle>
+                                <circle cx="60" cy="60" r="49" fill="none" stroke="#0f172a" stroke-width="10" stroke-linecap="round" stroke-dasharray="${gaugeFill} ${gaugeCircumference}" transform="rotate(135 60 60)"></circle>
+                                <circle cx="60" cy="60" r="39" fill="#ffffff"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2 pointer-events-none">
+                                <span class="text-[14px] font-extrabold text-slate-950 leading-tight tabular-nums">${fmtInt(sumTotalAct)}</span>
+                                <span class="w-9 h-px bg-slate-200 my-1"></span>
+                                <span class="text-[10.5px] font-bold text-slate-500 leading-tight tabular-nums">${fmtInt(sumTotalCom)}</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Bottom Row: West (Left) & East (Right) in One Full-Width Row -->
+                    <!-- Embedded MTD & REMAINING Cards Slot -->
+                    <div id="opsi4LeftKpiSlot" class="grid grid-cols-2 gap-1.5 min-w-0"></div>
+                </div>
+            ` : `
+                <div class="sm:col-span-7 flex flex-col gap-1.5 sm:gap-2 min-w-0">
+                    <!-- Round-Gauge Total Actual Card (TOTAL SUMMARY color palette) -->
+                    <div class="rounded-[18px] sm:rounded-[20px] bg-gradient-to-br from-[#dcff5c] via-[#c7f932] to-[#98df1a] sm:bg-gradient-to-r sm:from-[#d1ff42] sm:to-[#a3e635] text-slate-900 border border-lime-300/60 ring-1 ring-inset ring-white/60 shadow-[0_14px_28px_-10px_rgba(132,204,22,0.45)] p-2.5 flex items-center justify-between gap-1 min-w-0 overflow-hidden">
+                        <div class="flex flex-col justify-between self-stretch min-w-0 z-10">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-black/10 border border-black/10 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-bolt text-slate-950 text-[9px] sm:text-[10px]"></i>
+                                </span>
+                                <span class="text-[10px] sm:text-[11px] font-extrabold text-slate-900 leading-tight truncate">
+                                    Total ${actualLabel}
+                                </span>
+                            </div>
+                            <div class="mt-1">
+                                <div class="text-[22px] sm:text-[26px] font-black tracking-tight text-slate-950 leading-none tabular-nums">${totalPct}%</div>
+                                <div class="text-[8px] sm:text-[9px] font-bold text-slate-800 mt-0.5 sm:mt-1 tabular-nums truncate">
+                                    Gap: ${totalGap >= 0 ? '+' : ''}${fmtInt(totalGap)}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative w-[82px] h-[82px] sm:w-[106px] sm:h-[106px] -my-1 -mr-0.5 shrink-0 flex items-center justify-center">
+                            <svg viewBox="0 0 120 120" class="w-full h-full">
+                                <circle cx="60" cy="60" r="49" fill="none" stroke="rgba(15,23,42,0.14)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${gaugeArc} ${gaugeCircumference}" transform="rotate(135 60 60)"></circle>
+                                <circle cx="60" cy="60" r="49" fill="none" stroke="#0f172a" stroke-width="10" stroke-linecap="round" stroke-dasharray="${gaugeFill} ${gaugeCircumference}" transform="rotate(135 60 60)"></circle>
+                                <circle cx="60" cy="60" r="38" fill="#ffffff"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-1 pointer-events-none">
+                                <span class="text-[11px] sm:text-[12.5px] font-extrabold text-slate-950 leading-tight tabular-nums">${fmtInt(sumTotalAct)}</span>
+                                <span class="w-6 sm:w-8 h-px bg-slate-200 my-0.5"></span>
+                                <span class="text-[8.5px] sm:text-[9.5px] font-bold text-slate-600 leading-tight tabular-nums">${fmtInt(sumTotalCom)}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Embedded MTD & REMAINING Cards Slot -->
+                    <div id="opsi4LeftKpiSlot" class="grid grid-cols-2 gap-1.5 sm:gap-2 min-w-0"></div>
+                </div>
+            `;
+
+            const mobileTopSlot = document.getElementById('mobileTopSummarySlot');
+            if (mobileTopSlot) {
+                mobileTopSlot.innerHTML = isMobile ? leftKpiBlockHtml : '';
+            }
+
+            container.innerHTML = `
+                <div class="flex flex-col gap-2 w-full sm:flex-1 sm:min-h-0">
+                    <!-- Mobile: Total per Week full-width row | Desktop: Left (Total Actual + MTD & REMAINING) | Right (Total per Week) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 shrink-0 items-stretch">
+                        ${isMobile ? '' : leftKpiBlockHtml}
+
+                        <!-- Right Column (Desktop) / Separate Full-Width Row (Mobile): Total per Week -->
+                        <div class="sm:col-span-5 flex flex-col min-w-0">
+                            <div class="h-full rounded-[18px] sm:rounded-[20px] bg-white border border-blue-100/90 p-2.5 shadow-xs flex flex-col justify-between gap-1.5 min-w-0">
+                                <div class="flex items-center justify-between gap-1 shrink-0">
+                                    <div class="flex items-center gap-1.5 min-w-0">
+                                        <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-calendar-week text-[#0251b0] text-[9px] sm:text-[10px]"></i>
+                                        </span>
+                                        <span class="text-[10px] sm:text-[11px] font-bold text-slate-900 truncate">Total per Week</span>
+                                    </div>
+                                    <span class="text-[8px] sm:text-[9px] font-bold text-slate-400 uppercase tracking-wider shrink-0">${cfg.unitShort}</span>
+                                </div>
+                                <div class="grid grid-cols-1 gap-1.5 flex-1">
+                                    ${breakdownHtml}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Row: Stacked on Mobile (West then East) | Side-by-Side on Desktop -->
                     <div class="grid ${regionGridCols} gap-2 sm:flex-1 sm:min-h-0">
                         ${westCardHtml}
                         ${eastCardHtml}
@@ -2266,744 +1711,96 @@
                     </div>
                 </div>
             `;
+
+            syncWeeklyKpiPlacement(true);
         }
 
         function updateWeeklyChart(data) {
-            const chartCanvas = document.getElementById('weeklyChart');
-            const splitView = document.getElementById('weeklySplitView');
-            const wrapper = document.getElementById('weeklyChartWrapper');
-            if (!chartCanvas) return;
-            const ctx = chartCanvas.getContext('2d');
-            
-            if (weeklyChartInstance) {
-                weeklyChartInstance.destroy();
-                weeklyChartInstance = null;
-            }
-            destroyWeeklySplitCharts();
-
             updateWeeklyLegend();
-
-            const isSplitMode = weeklyChartPage === 'opsi1' || weeklyChartPage === 'opsi2' || weeklyChartPage === 'opsi3' || weeklyChartPage === 'opsi4';
-            chartCanvas.classList.toggle('hidden', isSplitMode);
-            if (splitView) {
-                splitView.classList.toggle('hidden', !isSplitMode);
-                if (!isSplitMode) splitView.innerHTML = '';
-            }
-            if (wrapper) {
-                wrapper.className = isSplitMode
-                    ? 'relative w-full h-auto lg:h-auto sm:flex-1 lg:min-h-0 bg-gradient-to-b from-[#f6faff]/90 to-[#ebf3ff]/85 sm:bg-none sm:bg-transparent rounded-2xl sm:rounded-none p-2 sm:p-0 border border-[#cfe2ff]/90 sm:border-0'
-                    : 'relative w-full h-[350px] sm:h-[280px] lg:h-auto sm:flex-1 lg:min-h-0 bg-gradient-to-b from-[#f6faff]/90 to-[#ebf3ff]/85 sm:bg-none sm:bg-transparent rounded-2xl sm:rounded-none p-2.5 sm:p-0 border border-[#cfe2ff]/90 sm:border-0';
-            }
-
             const isMobile = window.innerWidth < 640;
-            const allWeekLabels = isMobile
-                ? ['W1', 'W2', 'W3', 'W4']
-                : ['Week 1 (W1)', 'Week 2 (W2)', 'Week 3 (W3)', 'Week 4 (W4)'];
-            const activeLabels = [];
             const activeIndices = [];
 
             selectedWeeks.forEach((isSelected, i) => {
                 if (isSelected) {
-                    activeLabels.push(allWeekLabels[i]);
                     activeIndices.push(i);
                 }
             });
 
-            if (weeklyChartPage === 'opsi1') {
-                renderWeeklyOption1SplitTotalAndRegions(data, isMobile, activeIndices);
-                return;
-            }
-            if (weeklyChartPage === 'opsi2') {
-                renderWeeklyOption2ParallelRegions(data, isMobile, activeIndices);
-                return;
-            }
-            if (weeklyChartPage === 'opsi3') {
-                renderWeeklyOption3TotalAndRegionCompare(data, isMobile, activeIndices);
-                return;
-            }
-            if (weeklyChartPage === 'opsi4') {
-                renderWeeklyOption4ModernWellness(data, isMobile, activeIndices);
-                return;
-            }
-
-            const chartLabels = [...activeLabels];
-
-            let datasets = [];
-            let isStacked = (currentTerritory === 'all');
-
-            if(isStacked) {
-                const comTimurNom = activeIndices.map(i => data.timurComW[i]);
-                const comBaratNom = activeIndices.map(i => data.baratComW[i]);
-                const actTimurNom = activeIndices.map(i => data.timurActW[i]);
-                const actBaratNom = activeIndices.map(i => data.baratActW[i]);
-
-                const comTimurPct = [];
-                const comBaratPct = [];
-                const actTimurPct = [];
-                const actBaratPct = [];
-                const totalActualPct = [];
-                const actTimurVsComPct = [];
-                const actBaratVsComPct = [];
-
-                for (let k = 0; k < comTimurNom.length; k++) {
-                    const cT = comTimurNom[k];
-                    const cB = comBaratNom[k];
-                    const aT = actTimurNom[k];
-                    const aB = actBaratNom[k];
-                    const totalCom = cT + cB;
-                    const safeCom = totalCom > 0 ? totalCom : 1;
-
-                    const pctCT = totalCom > 0 ? (cT / safeCom) * 100 : 0;
-                    const pctCB = totalCom > 0 ? (cB / safeCom) * 100 : 0;
-                    const pctAT = totalCom > 0 ? (aT / safeCom) * 100 : 0;
-                    const pctAB = totalCom > 0 ? (aB / safeCom) * 100 : 0;
-                    const totAct = totalCom > 0 ? ((aT + aB) / safeCom) * 100 : 0;
-
-                    comTimurPct.push(Math.round(pctCT * 10) / 10);
-                    comBaratPct.push(Math.round(pctCB * 10) / 10);
-                    actTimurPct.push(Math.round(pctAT * 10) / 10);
-                    actBaratPct.push(Math.round(pctAB * 10) / 10);
-                    totalActualPct.push(Math.round(totAct * 10) / 10);
-
-                    // Achievement percentages per region vs their respective commitments
-                    const pTimur = cT > 0 ? Math.round(((aT / cT) * 100) * 10) / 10 : 0;
-                    const pBarat = cB > 0 ? Math.round(((aB / cB) * 100) * 10) / 10 : 0;
-                    actTimurVsComPct.push(pTimur);
-                    actBaratVsComPct.push(pBarat);
-                }
-
-                const makeSegmentGrad = (stops, fallback) => function(context) {
-                    const c = context.chart;
-                    const chartCtx = c.ctx;
-                    const area = c.chartArea;
-                    if (!chartCtx || typeof chartCtx.createLinearGradient !== 'function') return fallback;
-                    const el = context.element;
-                    let x0, y0, x1, y1;
-                    if (el && typeof el.y === 'number' && typeof el.base === 'number' && Math.abs(el.base - el.y) > 2) {
-                        const halfW = (el.width || 24) / 2;
-                        const topY = Math.min(el.y, el.base);
-                        const botY = Math.max(el.y, el.base);
-                        x0 = el.x - halfW * 0.45;
-                        y0 = topY;
-                        x1 = el.x + halfW * 0.45;
-                        y1 = botY;
-                    } else if (area) {
-                        x0 = area.left;
-                        y0 = area.top;
-                        x1 = area.left;
-                        y1 = area.bottom;
-                    } else {
-                        return fallback;
-                    }
-                    const g = chartCtx.createLinearGradient(x0, y0, x1, y1);
-                    stops.forEach(([pos, col]) => g.addColorStop(pos, col));
-                    return g;
-                };
-
-                const gradTimurBlue = makeSegmentGrad([[0, '#38bdf8'], [0.45, '#0284ff'], [1, '#0251b0']], '#0284ff');
-                const gradBaratNavy = makeSegmentGrad([[0, '#2563eb'], [0.5, '#0a368a'], [1, '#04194a']], '#0a368a');
-                const gradTimurLime = makeSegmentGrad([[0, '#f4ff8a'], [0.45, '#d1ff42'], [1, '#84cc16']], '#d1ff42');
-                const gradBaratLime = makeSegmentGrad([[0, '#d9f99d'], [0.48, '#86efac'], [1, '#22c55e']], '#86efac');
-
-                const cfgStacked = getActiveTabConfig();
-                const targetPrefix = currentTab === 'pog' ? 'Commit' : cfgStacked.targetLabel;
-                const barRad = isMobile ? 14 : 16;
-                datasets = [
-                    {
-                        label: `${targetPrefix} East`,
-                        data: comTimurPct,
-                        rawNominals: comTimurNom,
-                        backgroundColor: gradTimurBlue,
-                        hoverBackgroundColor: '#0284ff',
-                        borderColor: 'rgba(255, 255, 255, 0.45)',
-                        borderWidth: 1.5,
-                        borderSkipped: false,
-                        borderRadius: { topLeft: barRad, topRight: barRad, bottomLeft: barRad, bottomRight: barRad },
-                        stack: 'commitment'
-                    },
-                    {
-                        label: `${targetPrefix} West`,
-                        data: comBaratPct,
-                        rawNominals: comBaratNom,
-                        totalNominals: comTimurNom.map((v, idx) => roundClean(v + comBaratNom[idx])),
-                        backgroundColor: gradBaratNavy,
-                        hoverBackgroundColor: '#1d4ed8',
-                        borderColor: 'rgba(255, 255, 255, 0.28)',
-                        borderWidth: 1.5,
-                        borderSkipped: false,
-                        borderRadius: { topLeft: barRad, topRight: barRad, bottomLeft: barRad, bottomRight: barRad },
-                        stack: 'commitment',
-                        isCommitTop: true
-                    },
-                    {
-                        label: 'Actual East',
-                        data: actTimurPct,
-                        rawNominals: actTimurNom,
-                        segmentPcts: actTimurVsComPct,
-                        backgroundColor: gradTimurLime,
-                        hoverBackgroundColor: '#d1ff42',
-                        borderColor: 'rgba(255, 255, 255, 0.55)',
-                        borderWidth: 1.5,
-                        borderSkipped: false,
-                        borderRadius: { topLeft: barRad, topRight: barRad, bottomLeft: barRad, bottomRight: barRad },
-                        stack: 'actual'
-                    },
-                    {
-                        label: 'Actual West',
-                        data: actBaratPct,
-                        rawNominals: actBaratNom,
-                        segmentPcts: actBaratVsComPct,
-                        totalNominals: actTimurNom.map((v, idx) => roundClean(v + actBaratNom[idx])),
-                        backgroundColor: gradBaratLime,
-                        hoverBackgroundColor: '#4ade80',
-                        borderColor: 'rgba(255, 255, 255, 0.45)',
-                        borderWidth: 1.5,
-                        borderSkipped: false,
-                        borderRadius: { topLeft: barRad, topRight: barRad, bottomLeft: barRad, bottomRight: barRad },
-                        stack: 'actual',
-                        isActualTop: true,
-                        totalActualPcts: totalActualPct
-                    }
-                ];
-            } else {
-                const comNom = activeIndices.map(i => data.comW[i]);
-                const actNom = activeIndices.map(i => data.actW[i]);
-
-                const comPct = [];
-                const actPct = [];
-
-                for (let k = 0; k < comNom.length; k++) {
-                    const c = comNom[k];
-                    const a = actNom[k];
-                    const safeC = c > 0 ? c : 1;
-
-                    comPct.push(c > 0 ? 100 : 0);
-                    actPct.push(c > 0 ? Math.round(((a / safeC) * 100) * 10) / 10 : 0);
-                }
-
-                const isBarat = currentTerritory === 'barat';
-                const makeSingleGrad = (stops, fallback) => function(context) {
-                    const c = context.chart;
-                    const chartCtx = c.ctx;
-                    const area = c.chartArea;
-                    if (!chartCtx || typeof chartCtx.createLinearGradient !== 'function') return fallback;
-                    const el = context.element;
-                    let x0, y0, x1, y1;
-                    if (el && typeof el.y === 'number' && typeof el.base === 'number' && Math.abs(el.base - el.y) > 2) {
-                        const halfW = (el.width || 24) / 2;
-                        x0 = el.x - halfW * 0.45;
-                        y0 = Math.min(el.y, el.base);
-                        x1 = el.x + halfW * 0.45;
-                        y1 = Math.max(el.y, el.base);
-                    } else if (area) {
-                        x0 = area.left;
-                        y0 = area.top;
-                        x1 = area.left;
-                        y1 = area.bottom;
-                    } else {
-                        return fallback;
-                    }
-                    const g = chartCtx.createLinearGradient(x0, y0, x1, y1);
-                    stops.forEach(([pos, col]) => g.addColorStop(pos, col));
-                    return g;
-                };
-
-                const comColor = makeSingleGrad(
-                    isBarat ? [[0, '#2563eb'], [0.5, '#0a368a'], [1, '#04194a']] : [[0, '#38bdf8'], [0.45, '#0284ff'], [1, '#0251b0']],
-                    isBarat ? '#0a368a' : '#0284ff'
-                );
-                const actColor = makeSingleGrad(
-                    isBarat ? [[0, '#d9f99d'], [0.48, '#86efac'], [1, '#22c55e']] : [[0, '#f4ff8a'], [0.45, '#d1ff42'], [1, '#84cc16']],
-                    isBarat ? '#86efac' : '#d1ff42'
-                );
-
-                const cfg = getActiveTabConfig();
-                const singleRad = isMobile ? 14 : 16;
-                datasets = [
-                    {
-                        label: cfg.targetLabel,
-                        data: comPct,
-                        rawNominals: comNom,
-                        totalNominals: comNom,
-                        backgroundColor: comColor,
-                        borderColor: isMobile ? 'rgba(255, 255, 255, 0.7)' : 'transparent',
-                        borderWidth: isMobile ? 1.5 : 0,
-                        borderSkipped: false,
-                        borderRadius: { topLeft: singleRad, topRight: singleRad, bottomLeft: singleRad, bottomRight: singleRad },
-                        isCommitTop: true
-                    },
-                    {
-                        label: 'Actual',
-                        data: actPct,
-                        rawNominals: actNom,
-                        totalNominals: actNom,
-                        backgroundColor: actColor,
-                        borderColor: isMobile ? 'rgba(255, 255, 255, 0.92)' : 'transparent',
-                        borderWidth: isMobile ? 2 : 0,
-                        borderSkipped: false,
-                        borderRadius: { topLeft: singleRad, topRight: singleRad, bottomLeft: singleRad, bottomRight: singleRad },
-                        isActualTop: true,
-                        totalActualPcts: actPct
-                    }
-                ];
-            }
-
-            // Dynamically scale categoryPercentage according to selected week count
-            // This prevents gap between commitment and actual even when only 1 week is selected!
-            const numActiveWeeks = activeLabels.length;
-            let dynamicCategoryPercentage = isMobile ? 0.90 : 0.84;
-            if (numActiveWeeks === 1) {
-                dynamicCategoryPercentage = isMobile ? 0.34 : 0.28;
-            } else if (numActiveWeeks === 2) {
-                dynamicCategoryPercentage = isMobile ? 0.58 : 0.52;
-            } else if (numActiveWeeks === 3) {
-                dynamicCategoryPercentage = isMobile ? 0.76 : 0.70;
-            }
-
-            const weeklyBarDepthPlugin = {
-                id: 'weeklyBarDepth',
-                beforeDatasetsDraw(chart) {
-                    const yScale = chart.scales && chart.scales.y;
-                    const area = chart.chartArea;
-                    if (!yScale || !area) return;
-                    const c = chart.ctx;
-                    c.save();
-                    [50, 100].forEach(pctLine => {
-                        const yPos = yScale.getPixelForValue(pctLine);
-                        if (yPos < area.top || yPos > area.bottom) return;
-                        c.beginPath();
-                        c.setLineDash(pctLine === 100 ? [5, 4] : [3, 4]);
-                        c.lineWidth = pctLine === 100 ? 1.2 : 1;
-                        c.strokeStyle = pctLine === 100 ? 'rgba(2, 81, 176, 0.20)' : 'rgba(148, 163, 184, 0.18)';
-                        c.moveTo(area.left, yPos);
-                        c.lineTo(area.right, yPos);
-                        c.stroke();
-                    });
-                    c.restore();
-                },
-                beforeDatasetDraw(chart, args) {
-                    const ds = chart.data.datasets[args.index];
-                    if (!ds) return;
-                    const c = chart.ctx;
-                    c.save();
-                    const isAct = ds.stack === 'actual' || ds.label === 'Actual';
-                    c.shadowColor = isAct ? 'rgba(101, 163, 13, 0.22)' : 'rgba(2, 81, 176, 0.22)';
-                    c.shadowBlur = isMobile ? 10 : 14;
-                    c.shadowOffsetX = 0;
-                    c.shadowOffsetY = isMobile ? 4 : 6;
-                },
-                afterDatasetDraw(chart) {
-                    chart.ctx.restore();
-                }
-            };
-
-            const tabCfg = getActiveTabConfig();
-            weeklyChartInstance = new Chart(ctx, {
-                type: 'bar',
-                plugins: [weeklyBarDepthPlugin],
-                data: {
-                    labels: chartLabels,
-                    datasets: datasets
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    categoryPercentage: dynamicCategoryPercentage,
-                    barPercentage: isMobile ? 1.12 : 1.0,
-                    layout: {
-                        padding: {
-                            top: isMobile ? 20 : 8
-                        }
-                    },
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            backgroundColor: '#0f172a',
-                            titleColor: '#f8fafc',
-                            bodyColor: '#cbd5e1',
-                            padding: 12,
-                            cornerRadius: 12,
-                            boxPadding: 4,
-                            usePointStyle: true,
-                            callbacks: {
-                                label: function(context) {
-                                    const rawNom = context.dataset.rawNominals ? context.dataset.rawNominals[context.dataIndex] : null;
-                                    const pct = context.raw;
-                                    if (rawNom !== null && rawNom !== undefined) {
-                                        return ` ${context.dataset.label}: ${pct}% (${rawNom.toLocaleString('id-ID')} ${tabCfg.unitShort})`;
-                                    }
-                                    return ` ${context.dataset.label}: ${pct}%`;
-                                },
-                                afterBody: function(contexts) {
-                                    if (!contexts || contexts.length === 0) return '';
-                                    const idx = contexts[0].dataIndex;
-                                    let actNom = 0;
-                                    let comNom = 0;
-                                    contexts.forEach(c => {
-                                        const ds = c.dataset;
-                                        if (ds.stack === 'actual' || ds.label === 'Actual') {
-                                            actNom += (ds.rawNominals ? ds.rawNominals[idx] : 0);
-                                        }
-                                        if (ds.stack === 'commitment' || ds.isCommitTop) {
-                                            comNom += (ds.rawNominals ? ds.rawNominals[idx] : 0);
-                                        }
-                                    });
-                                    if (comNom > 0) {
-                                        const cleanAct = roundClean(actNom);
-                                        const cleanCom = roundClean(comNom);
-                                        const totalPct = Math.round((cleanAct / cleanCom) * 1000) / 10;
-                                        const gap = roundClean(cleanAct - cleanCom);
-                                        return ` Total Actual: ${totalPct}%\n Total Value: ${cleanAct.toLocaleString('id-ID')} / ${cleanCom.toLocaleString('id-ID')} ${tabCfg.unitShort}\n Gap: ${gap >= 0 ? '+' : ''}${gap.toLocaleString('id-ID')} ${tabCfg.unitShort}`;
-                                    }
-                                    return '';
-                                }
-                            }
-                        },
-                        datalabels: {
-                            labels: {
-                                // Value label inside top for every bar segment ("inside top, dan tampilkan semua")
-                                // With percentage underneath value for Actual Timur and Actual Barat
-                                segment: {
-                                    anchor: 'end',
-                                    align: 'bottom',
-                                    offset: isMobile ? 2 : 4,
-                                    color: function(context) {
-                                        const ds = context.dataset;
-                                        if (ds.stack === 'actual' || ds.label === 'Actual') {
-                                            return '#0f172a'; // High contrast dark text on lime
-                                        }
-                                        return '#ffffff'; // White text on blue
-                                    },
-                                    textStrokeColor: function(context) {
-                                        const ds = context.dataset;
-                                        if (ds.stack === 'actual' || ds.label === 'Actual') {
-                                            return 'rgba(255, 255, 255, 0.4)';
-                                        }
-                                        return 'rgba(15, 23, 42, 0.65)';
-                                    },
-                                    textStrokeWidth: function(context) {
-                                        const ds = context.dataset;
-                                        if (ds.stack === 'actual' || ds.label === 'Actual') {
-                                            return 1;
-                                        }
-                                        return isMobile ? 1.8 : 2.5;
-                                    },
-                                    font: { size: isMobile ? 8 : 10, weight: '700', lineHeight: 1.1 },
-                                    textAlign: 'center',
-                                    display: function(context) {
-                                        if (currentTerritory !== 'all') return false;
-                                        const raw = context.dataset.rawNominals ? context.dataset.rawNominals[context.dataIndex] : context.dataset.data[context.dataIndex];
-                                        return raw > 0;
-                                    },
-                                    formatter: function(value, context) {
-                                        const raw = context.dataset.rawNominals ? context.dataset.rawNominals[context.dataIndex] : value;
-                                        if (!raw || raw <= 0) return '';
-                                        if (currentTerritory === 'all' && context.dataset.segmentPcts) {
-                                            const segPct = context.dataset.segmentPcts[context.dataIndex];
-                                            if (segPct !== undefined && segPct !== null) {
-                                                return [raw.toLocaleString('id-ID'), `${segPct}%`];
-                                            }
-                                        }
-                                        return raw.toLocaleString('id-ID');
-                                    }
-                                },
-                                // Overall total outside top ("outside top untuk total keseluruhan") with total percentage underneath actual
-                                total: {
-                                    anchor: 'end',
-                                    align: 'top',
-                                    offset: isMobile ? 2 : 4,
-                                    display: function(context) {
-                                        return !!(context.dataset.isCommitTop || context.dataset.isActualTop);
-                                    },
-                                    color: '#0f172a',
-                                    font: { size: isMobile ? 8.5 : 10, weight: '800', lineHeight: 1.1 },
-                                    textAlign: 'center',
-                                    formatter: function(value, context) {
-                                        const tot = context.dataset.totalNominals ? context.dataset.totalNominals[context.dataIndex] : (context.dataset.rawNominals ? context.dataset.rawNominals[context.dataIndex] : 0);
-                                        if (context.dataset.isActualTop && context.dataset.totalActualPcts) {
-                                            const totalPct = context.dataset.totalActualPcts[context.dataIndex];
-                                            const pctStr = `${Math.round(totalPct * 10) / 10}%`;
-                                            return tot > 0 ? [tot.toLocaleString('id-ID'), pctStr] : '';
-                                        }
-                                        if (context.dataset.isCommitTop) {
-                                            return tot > 0 ? tot.toLocaleString('id-ID') : '';
-                                        }
-                                        return '';
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            grid: { display: false },
-                            border: { display: false },
-                            ticks: { color: '#475569', font: { size: isMobile ? 10 : 11, weight: '600' } }
-                        },
-                        y: {
-                            display: false,
-                            min: 0,
-                            suggestedMax: isMobile ? 128 : 140
-                        }
-                    }
-                }
-            });
+            renderWeeklyOption4ModernWellness(data, isMobile, activeIndices);
         }
 
-        function formatChartYLabel(rawLabel, isMobile) {
-            const text = Array.isArray(rawLabel) ? rawLabel.join(' ') : String(rawLabel);
-            if (isMobile) {
-                return text;
-            }
-            return Array.isArray(rawLabel) ? rawLabel : [text];
-        }
+        function renderProductChart(containerId, territory, labels, dataGetter) {
+            const containerEl = document.getElementById(containerId);
+            if (!containerEl) return;
 
-        function renderProductChart(canvasId, currentInst, territory, labels, dataGetter, setInst, isRevenue) {
-            const chartCanvas = document.getElementById(canvasId);
-            if (!chartCanvas) return;
-            const ctx = chartCanvas.getContext('2d');
-            const isMobile = window.innerWidth < 640;
-            
             const result = dataGetter(territory);
             const rawLabels = result.labels || labels || [];
-            const chartLabels = rawLabels.map(lbl => formatChartYLabel(lbl, isMobile));
             const flatLabels = rawLabels.map(lbl => Array.isArray(lbl) ? lbl.join(' ') : String(lbl));
-            const prodCom = result.prodCom;
-            const prodAct = result.prodAct;
+            const prodCom = result.prodCom || [];
+            const prodAct = result.prodAct || [];
             const itemMeta = result.meta || null;
 
-            const wrapperEl = chartCanvas.parentElement;
-            if (wrapperEl) {
-                if (isMobile) {
-                    const rowCount = Math.max(1, flatLabels.length);
-                    wrapperEl.style.height = `${rowCount * 78 + 14}px`;
-                } else {
-                    wrapperEl.style.height = '';
-                }
-            }
-
-            if(currentInst) {
-                currentInst.destroy();
-            }
-
-            const mobileTopLabelsPlugin = {
-                id: 'mobileTopLabels',
-                afterDatasetsDraw(chart) {
-                    if (!isMobile) return;
-                    const meta0 = chart.getDatasetMeta(0);
-                    if (!meta0 || !meta0.data || meta0.data.length === 0) return;
-                    const chartCtx = chart.ctx;
-                    const chartArea = chart.chartArea;
-                    chartCtx.save();
-                    chartCtx.font = "800 10px 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif";
-                    chartCtx.fillStyle = '#0f172a';
-                    chartCtx.textAlign = 'left';
-                    chartCtx.textBaseline = 'bottom';
-
-                    for (let i = 0; i < meta0.data.length; i++) {
-                        const bar0 = meta0.data[i];
-                        const labelStr = flatLabels[i];
-                        if (!bar0 || !labelStr) continue;
-                        const textY = bar0.y - (bar0.height / 2) - 4;
-                        const textX = chartArea.left;
-                        if (itemMeta && itemMeta[i]) {
-                            chartCtx.fillText(labelStr, textX, textY);
-                            const nameW = chartCtx.measureText(labelStr).width;
-                            chartCtx.save();
-                            chartCtx.font = "600 9px 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif";
-                            chartCtx.fillStyle = '#64748b';
-                            chartCtx.fillText(` · ${itemMeta[i].territory}`, textX + nameW, textY);
-                            chartCtx.restore();
-                        } else {
-                            chartCtx.fillText(labelStr, textX, textY);
-                        }
-                    }
-                    chartCtx.restore();
-                }
-            };
-
-            const makeHGrad = (stops, fallback) => function(context) {
-                const c = context.chart;
-                const chartCtx = c.ctx;
-                const area = c.chartArea;
-                if (!chartCtx || typeof chartCtx.createLinearGradient !== 'function') return fallback;
-                const el = context.element;
-                let x0, x1;
-                if (el && typeof el.x === 'number' && typeof el.base === 'number' && Math.abs(el.x - el.base) > 2) {
-                    x0 = Math.min(el.base, el.x);
-                    x1 = Math.max(el.base, el.x);
-                } else if (area) {
-                    x0 = area.left;
-                    x1 = area.right;
-                } else {
-                    return fallback;
-                }
-                const g = chartCtx.createLinearGradient(x0, 0, x1, 0);
-                stops.forEach(([pos, col]) => g.addColorStop(pos, col));
-                return g;
-            };
-
-            const hGradBlue = makeHGrad([[0, '#023c82'], [0.55, '#0275e6'], [1, '#38bdf8']], '#0251b0');
-            const hGradLime = makeHGrad([[0, '#84cc16'], [0.5, '#d1ff42'], [1, '#f4ff8a']], '#d1ff42');
-
             const tabCfg = getActiveTabConfig();
-            const newInst = new Chart(ctx, {
-                type: 'bar',
-                plugins: [mobileTopLabelsPlugin],
-                data: {
-                    labels: chartLabels,
-                    datasets: [
-                        {
-                            label: tabCfg.targetLabel,
-                            data: prodCom,
-                            backgroundColor: hGradBlue,
-                            hoverBackgroundColor: '#023f8a',
-                            borderColor: isMobile ? 'rgba(255, 255, 255, 0.7)' : 'transparent',
-                            borderWidth: isMobile ? 1.5 : 0,
-                            borderSkipped: false,
-                            borderRadius: isMobile ? 12 : 7
-                        },
-                        {
-                            label: 'Actual',
-                            data: prodAct,
-                            backgroundColor: hGradLime,
-                            hoverBackgroundColor: '#bde835',
-                            borderColor: isMobile ? 'rgba(255, 255, 255, 0.92)' : 'transparent',
-                            borderWidth: isMobile ? 2 : 0,
-                            borderSkipped: false,
-                            borderRadius: isMobile ? 12 : 7
-                        }
-                    ]
-                },
-                options: {
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    categoryPercentage: isMobile ? 0.65 : 0.8,
-                    barPercentage: isMobile ? 1.24 : 0.9,
-                    layout: {
-                        padding: {
-                            top: isMobile ? 16 : 0,
-                            left: 0,
-                            right: isMobile ? 46 : 38
-                        }
-                    },
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            backgroundColor: '#0f172a',
-                            titleColor: '#f8fafc',
-                            bodyColor: '#cbd5e1',
-                            padding: 10,
-                            cornerRadius: 8,
-                            callbacks: {
-                                title: function(contexts) {
-                                    if (!contexts || contexts.length === 0) return '';
-                                    const idx = contexts[0].dataIndex;
-                                    const baseTitle = flatLabels[idx] || '';
-                                    if (itemMeta && itemMeta[idx]) {
-                                        return `${baseTitle} (${itemMeta[idx].territory})`;
-                                    }
-                                    return baseTitle;
-                                },
-                                label: function(context) {
-                                    return ` ${context.dataset.label}: ${context.raw.toLocaleString('id-ID')} ${tabCfg.unitMain}`;
-                                },
-                                afterBody: function(contexts) {
-                                    if (!contexts || contexts.length === 0) return '';
-                                    const idx = contexts[0].dataIndex;
-                                    const com = prodCom[idx] || 0;
-                                    const act = prodAct[idx] || 0;
-                                    if (com > 0) {
-                                        const pct = Math.round((act / com) * 100);
-                                        const gap = roundClean(act - com);
-                                        return ` Achievement: ${pct}% · Gap: ${gap >= 0 ? '+' : ''}${gap.toLocaleString('id-ID')} ${tabCfg.unitShort}`;
-                                    }
-                                    return '';
-                                }
-                            }
-                        },
-                        datalabels: {
-                            labels: {
-                                outsideValue: {
-                                    anchor: 'end',
-                                    align: 'right',
-                                    offset: isMobile ? 3 : 4,
-                                    color: function(context) {
-                                        return context.dataset.label === 'Actual' ? '#0f172a' : '#475569';
-                                    },
-                                    font: function(context) {
-                                        return {
-                                            size: isMobile ? 8.5 : 9,
-                                            weight: context.dataset.label === 'Actual' ? '800' : '700'
-                                        };
-                                    },
-                                    formatter: function(value) {
-                                        if (!value || value <= 0) return '';
-                                        return value.toLocaleString('id-ID');
-                                    }
-                                },
-                                insidePct: {
-                                    anchor: 'end',
-                                    align: 'left',
-                                    offset: isMobile ? 7 : 6,
-                                    display: function(context) {
-                                        if (context.dataset.label !== 'Actual') return false;
-                                        const val = context.dataset.data?.[context.dataIndex] || 0;
-                                        const comVal = context.chart.data.datasets[0]?.data?.[context.dataIndex] || 0;
-                                        return val > 0 && comVal > 0;
-                                    },
-                                    color: '#0f172a',
-                                    font: {
-                                        size: isMobile ? 10 : 9,
-                                        weight: '800'
-                                    },
-                                    formatter: function(value, context) {
-                                        if (!value || value <= 0) return '';
-                                        const comVal = context.chart.data.datasets[0]?.data?.[context.dataIndex] || 0;
-                                        if (comVal > 0) {
-                                            const pct = Math.round((value / comVal) * 100);
-                                            return `${pct}%`;
-                                        }
-                                        return '';
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            display: false
-                        },
-                        y: {
-                            display: !isMobile,
-                            grid: { display: false },
-                            ticks: { 
-                                color: '#334155', 
-                                font: { size: 9, weight: '700' },
-                                lineHeight: 1.15
-                            }
-                        }
-                    }
-                }
-            });
+            const actualLabel = tabCfg.actualLabel || 'Actual';
+            const fmtVal = (v) => roundClean(Number(v) || 0).toLocaleString('id-ID', { maximumFractionDigits: 1 });
 
-            setInst(newInst);
+            if (!flatLabels.length) {
+                containerEl.innerHTML = `<div class="text-[10px] text-slate-400 font-semibold py-4 text-center">Pilih minimal 1 region</div>`;
+                return;
+            }
+
+            containerEl.innerHTML = flatLabels.map((labelStr, idx) => {
+                const com = prodCom[idx] || 0;
+                const act = prodAct[idx] || 0;
+                const pct = com > 0 ? Math.round((act / com) * 100) : 0;
+                const fillWidth = Math.min(Math.max(pct, 0), 100);
+                const isMet = pct >= 100;
+                const gap = roundClean(act - com);
+                const gapStr = `${gap >= 0 ? '+' : ''}${fmtVal(gap)}`;
+                const gapBadgeClass = gap >= 0
+                    ? 'bg-[#d1ff42] text-slate-950 border border-lime-400/70'
+                    : 'bg-rose-100 text-rose-700 border border-rose-200';
+                const barBg = isMet
+                    ? 'linear-gradient(90deg, #bef264 0%, #84cc16 100%)'
+                    : 'linear-gradient(90deg, #38bdf8 0%, #0251b0 100%)';
+                const metaHtml = (itemMeta && itemMeta[idx])
+                    ? ` <span class="font-semibold text-slate-400">· ${itemMeta[idx].territory}</span>`
+                    : '';
+
+                return `
+                    <div class="w-full text-left flex flex-col justify-center gap-1 rounded-xl bg-transparent border-0 px-0.5 sm:px-1 py-0.5">
+                        <div class="flex items-center gap-1.5 leading-none min-w-0">
+                            <span class="text-[9px] sm:text-[10px] font-bold text-slate-700 truncate">${labelStr}${metaHtml}</span>
+                            <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-extrabold tabular-nums leading-none shrink-0 ${gapBadgeClass}">${gapStr}</span>
+                        </div>
+                        <div class="flex items-center gap-1 sm:gap-1.5 w-full">
+                            <div class="inline-grid grid-cols-2 min-w-[74px] sm:min-w-[86px] items-center rounded-full border border-blue-200/90 bg-white divide-x divide-blue-200/80 overflow-hidden shrink-0 shadow-xs">
+                                <span title="${tabCfg.targetLabel}" class="inline-flex items-center justify-center px-1.5 sm:px-2 py-1 bg-blue-100/85 text-[8px] sm:text-[9.5px] font-extrabold text-[#0a368a] tabular-nums leading-none">${fmtVal(com)}</span>
+                                <span title="${actualLabel}" class="inline-flex items-center justify-center px-1.5 sm:px-2 py-1 bg-[#d1ff42]/80 text-[8px] sm:text-[9.5px] font-extrabold text-slate-950 tabular-nums leading-none">${fmtVal(act)}</span>
+                            </div>
+                            <div class="relative flex-1 min-w-[34px] h-[20px] sm:h-[22px] rounded-full bg-slate-200/85 overflow-hidden flex items-center justify-end px-0.5 sm:px-1">
+                                <div class="absolute inset-y-0 left-0 rounded-full transition-all duration-500" style="width: ${fillWidth}%; background: ${barBg};"></div>
+                                <span class="relative z-10 inline-flex items-center px-1 sm:px-1.5 py-0.5 rounded-full bg-white/95 shadow-xs border ${isMet ? 'border-lime-300/80 text-lime-700' : 'border-blue-200/90 text-[#0251b0]'} text-[8px] sm:text-[9px] font-extrabold tabular-nums leading-none">${pct}%</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function updateProductChart1() {
             if (rightDimension === 'distributor') {
-                renderProductChart('productChart', productChartInstance, prod1Territory, null, (t) => getDistributorChartData('freshCorn', t), (inst) => { productChartInstance = inst; }, false);
+                renderProductChart('productChart', prod1Territory, null, (t) => getDistributorChartData('freshCorn', t));
             } else {
-                renderProductChart('productChart', productChartInstance, prod1Territory, freshCornProducts, getFreshCornData, (inst) => { productChartInstance = inst; }, false);
+                renderProductChart('productChart', prod1Territory, freshCornProducts, getFreshCornData);
             }
         }
 
         function updateProductChart2() {
             if (rightDimension === 'distributor') {
-                renderProductChart('productChart2', productChartInstance2, prod2Territory, null, (t) => getDistributorChartData('vegetables', t), (inst) => { productChartInstance2 = inst; }, false);
+                renderProductChart('productChart2', prod2Territory, null, (t) => getDistributorChartData('vegetables', t));
             } else {
-                renderProductChart('productChart2', productChartInstance2, prod2Territory, vegetableProducts, getVegetablesData, (inst) => { productChartInstance2 = inst; }, false);
+                renderProductChart('productChart2', prod2Territory, vegetableProducts, getVegetablesData);
             }
         }
 
@@ -3106,10 +1903,8 @@
         });
 
         function initDashboard() {
-            weeklyChartPage = resolveChartPageFromLocation();
             syncThemeColor();
             syncMobileFilterUI();
-            syncWeeklyPageNavUI();
             updateWeekButtonsUI();
             updateProductButtonsUI();
             updateDimensionControlsUI();
