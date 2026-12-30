@@ -1472,9 +1472,9 @@
                             <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-extrabold tabular-nums leading-none shrink-0 ${gapBadgeClass}">${gapStr}</span>
                         </div>
                         <div class="flex items-center gap-1 sm:gap-1.5 w-full">
-                            <div class="inline-flex items-center rounded-full border border-blue-200/90 bg-white divide-x divide-blue-200/80 overflow-hidden shrink-0 shadow-xs">
-                                <span title="${cfg.targetLabel}" class="inline-flex items-center px-1.5 sm:px-2 py-1 bg-blue-100/85 text-[8px] sm:text-[9.5px] font-extrabold text-[#0a368a] tabular-nums leading-none">${fmtInt(row.com)}</span>
-                                <span title="${actualLabel}" class="inline-flex items-center px-1.5 sm:px-2 py-1 bg-[#d1ff42]/80 text-[8px] sm:text-[9.5px] font-extrabold text-slate-950 tabular-nums leading-none">${fmtInt(row.act)}</span>
+                            <div class="inline-flex items-center rounded-full border border-blue-300/60 bg-white divide-x divide-white/60 overflow-hidden shrink-0 shadow-xs">
+                                <span title="${cfg.targetLabel}" class="inline-flex items-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#0284ff] via-[#0066ff] to-[#0142b5] text-[8px] sm:text-[9.5px] font-extrabold text-white tabular-nums leading-none">${fmtInt(row.com)}</span>
+                                <span title="${actualLabel}" class="inline-flex items-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#dcff5c] via-[#c7f932] to-[#98df1a] text-[8px] sm:text-[9.5px] font-extrabold text-slate-950 tabular-nums leading-none">${fmtInt(row.act)}</span>
                             </div>
                             <div class="relative flex-1 min-w-[34px] h-[20px] sm:h-[23px] rounded-full bg-slate-200/85 overflow-hidden flex items-center justify-end px-0.5 sm:px-1">
                                 <div class="absolute inset-y-0 left-0 rounded-full transition-all duration-500" style="width: ${fillWidth}%; background: ${row.barBg};"></div>
@@ -1529,8 +1529,8 @@
                                 <div title="${actualLabel}: ${fmtInt(w.act)} ${cfg.unitShort}" class="relative z-10 -ml-3 sm:-ml-4 lg:-ml-3.5 xl:-ml-4 w-6 sm:w-[36px] lg:w-[30px] xl:w-[36px] rounded-full transition-all duration-300 group-hover:brightness-95 ring-[1.5px] sm:ring-2 ring-white/95 shadow-sm" style="height: ${barActH}%; background: linear-gradient(180deg, #ecff78 0%, #84cc16 100%);"></div>
                             </div>
                             <div class="flex flex-col items-center gap-0.5 sm:gap-1 leading-none mt-1.5 tabular-nums w-full">
-                                <span title="${actualLabel}" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-[#d1ff42]/85 border border-lime-400/75 text-[9px] sm:text-[10.5px] font-black text-slate-950 leading-none shadow-xs">${fmtInt(w.act)}</span>
-                                <span title="${cfg.targetLabel}" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-blue-100/90 border border-blue-200/90 text-[9px] sm:text-[10px] font-extrabold text-[#0a368a] leading-none shadow-xs">${fmtInt(w.com)}</span>
+                                <span title="${actualLabel}" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-gradient-to-br from-[#dcff5c] via-[#c7f932] to-[#98df1a] border border-lime-400/75 text-[9px] sm:text-[10.5px] font-black text-slate-950 leading-none shadow-xs">${fmtInt(w.act)}</span>
+                                <span title="${cfg.targetLabel}" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-gradient-to-br from-[#0284ff] via-[#0066ff] to-[#0142b5] border border-blue-500/40 text-[9px] sm:text-[10px] font-extrabold text-white leading-none shadow-xs">${fmtInt(w.com)}</span>
                             </div>
                         </button>
                     `;
@@ -1779,9 +1779,9 @@
                             <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-extrabold tabular-nums leading-none shrink-0 ${gapBadgeClass}">${gapStr}</span>
                         </div>
                         <div class="flex items-center gap-1 sm:gap-1.5 w-full">
-                            <div class="inline-grid grid-cols-2 min-w-[74px] sm:min-w-[86px] items-center rounded-full border border-blue-200/90 bg-white divide-x divide-blue-200/80 overflow-hidden shrink-0 shadow-xs">
-                                <span title="${tabCfg.targetLabel}" class="inline-flex items-center justify-center px-1.5 sm:px-2 py-1 bg-blue-100/85 text-[8px] sm:text-[9.5px] font-extrabold text-[#0a368a] tabular-nums leading-none">${fmtVal(com)}</span>
-                                <span title="${actualLabel}" class="inline-flex items-center justify-center px-1.5 sm:px-2 py-1 bg-[#d1ff42]/80 text-[8px] sm:text-[9.5px] font-extrabold text-slate-950 tabular-nums leading-none">${fmtVal(act)}</span>
+                            <div class="inline-grid grid-cols-2 min-w-[74px] sm:min-w-[86px] items-center rounded-full border border-blue-300/60 bg-white divide-x divide-white/60 overflow-hidden shrink-0 shadow-xs">
+                                <span title="${tabCfg.targetLabel}" class="inline-flex items-center justify-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#0284ff] via-[#0066ff] to-[#0142b5] text-[8px] sm:text-[9.5px] font-extrabold text-white tabular-nums leading-none">${fmtVal(com)}</span>
+                                <span title="${actualLabel}" class="inline-flex items-center justify-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#dcff5c] via-[#c7f932] to-[#98df1a] text-[8px] sm:text-[9.5px] font-extrabold text-slate-950 tabular-nums leading-none">${fmtVal(act)}</span>
                             </div>
                             <div class="relative flex-1 min-w-[34px] h-[20px] sm:h-[22px] rounded-full bg-slate-200/85 overflow-hidden flex items-center justify-end px-0.5 sm:px-1">
                                 <div class="absolute inset-y-0 left-0 rounded-full transition-all duration-500" style="width: ${fillWidth}%; background: ${barBg};"></div>
