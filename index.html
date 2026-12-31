@@ -148,10 +148,58 @@
             padding-top: 0.15rem;
             gap: 0.1rem 0.35rem;
         }
-        @media (min-width: 1024px) and (min-height: 700px) {
+        @media (min-width: 1024px) {
+            body.dashboard-body {
+                padding: clamp(0.65rem, 1.35vh, 1.5rem) clamp(0.875rem, 1.25vw, 1.5rem);
+                gap: clamp(0.5rem, 1.1vh, 1rem);
+            }
+            body.dashboard-body .desktop-vgap {
+                row-gap: clamp(0.5rem, 1.1vh, 0.95rem);
+            }
+            body.dashboard-body .desktop-hgap {
+                column-gap: clamp(0.625rem, 0.9vw, 0.95rem);
+            }
+            body.dashboard-body .desktop-prod-kpi {
+                padding: clamp(0.625rem, 1.3vh, 1.1rem) clamp(0.85rem, 1vw, 1.1rem);
+            }
+            body.dashboard-body .desktop-prod-midbar {
+                margin-top: clamp(0.32rem, 0.85vh, 0.65rem);
+                margin-bottom: clamp(0.32rem, 0.85vh, 0.65rem);
+            }
+            body.dashboard-body .desktop-prod-body {
+                padding: clamp(0.5rem, 1.05vh, 0.85rem) clamp(0.75rem, 0.95vw, 0.95rem) clamp(0.55rem, 1.15vh, 0.95rem);
+            }
+            body.dashboard-body .desktop-row-bar {
+                height: clamp(18px, 2.35vh, 25px);
+            }
+            body.dashboard-body .desktop-prod-row {
+                padding-top: clamp(1px, 0.25vh, 4px);
+                padding-bottom: clamp(1px, 0.25vh, 4px);
+            }
+            body.dashboard-body .desktop-gauge-ring {
+                width: clamp(94px, 11.8vh, 132px);
+                height: clamp(94px, 11.8vh, 132px);
+            }
+            body.dashboard-body .desktop-left-shell {
+                row-gap: clamp(0.5rem, 1.1vh, 0.95rem);
+            }
+            body.dashboard-body .desktop-left-bottom-row {
+                padding: clamp(0.55rem, 1.1vh, 0.9rem);
+                gap: clamp(0.5rem, 0.9vw, 0.85rem);
+            }
+        }
+        @media (min-width: 1024px) and (min-height: 680px) {
             body.dashboard-body {
                 height: 100vh;
                 overflow: hidden;
+            }
+            body.dashboard-body .desktop-left-top-row {
+                flex: 0 0 auto;
+                min-height: clamp(202px, 27.5vh, 300px);
+            }
+            body.dashboard-body .desktop-left-bottom-row {
+                flex: 1 1 0%;
+                min-height: 0;
             }
         }
     </style>
@@ -269,12 +317,12 @@
     </button>
 
     <!-- MAIN DASHBOARD CONTENT GRID (POG VIEW) -->
-    <main id="view-pog" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-3 lg:gap-2.5 xl:gap-3 flex-1 lg:min-h-0 items-stretch">
+    <main id="view-pog" class="desktop-vgap desktop-hgap grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-3 lg:gap-2.5 xl:gap-3 flex-1 lg:min-h-0 items-stretch">
         <!-- MOBILE TOP SUMMARY SLOT (Visible <640px above Weekly Monitoring) -->
         <div id="mobileTopSummarySlot" class="sm:hidden flex flex-col gap-1.5 min-w-0"></div>
         
         <!-- LEFT: WEEKLY MONITORING CONTAINER (Balanced 50/50 Col 6 on lg/xl) -->
-        <section class="lg:col-span-6 xl:col-span-6 flex flex-col gap-3 sm:gap-2.5 lg:gap-2.5 xl:gap-3 items-stretch min-w-0 lg:min-h-0">
+        <section class="desktop-vgap lg:col-span-6 xl:col-span-6 flex flex-col gap-3 sm:gap-2.5 lg:gap-2.5 xl:gap-3 items-stretch min-w-0 lg:min-h-0">
             
             <!-- 2 KPI CARDS: MTD & REMAINING (parked here safely while re-rendering, embedded inside Opsi 4 left column) -->
             <div id="weeklyTopKpiRow" class="hidden grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:gap-2 mb-4 lg:mb-2 shrink-0">
@@ -287,7 +335,7 @@
                         </div>
                         <div class="mt-1.5 lg:mt-1 flex items-baseline gap-1">
                             <span id="act-kpi-mtd" class="text-[22px] sm:text-[26px] lg:text-[22px] leading-tight font-extrabold tracking-tight text-white tabular-nums">0</span>
-                            <span class="text-[11px] sm:text-xs font-semibold text-sky-100/90 unit-label-main">KG</span>
+                            <span class="text-[11px] sm:text-xs font-semibold text-sky-100/90 unit-label-main whitespace-nowrap">KG</span>
                         </div>
                     </div>
                     <div class="kpi-mid-bar my-2.5 lg:my-1.5">
@@ -313,7 +361,7 @@
                         </div>
                         <div class="mt-1.5 lg:mt-1 flex items-baseline gap-1">
                             <span id="act-kpi-roy" class="text-[22px] sm:text-[26px] lg:text-[22px] leading-tight font-extrabold tracking-tight text-white tabular-nums">0</span>
-                            <span class="text-[11px] sm:text-xs font-semibold text-sky-100/90 unit-label-main">KG</span>
+                            <span class="text-[11px] sm:text-xs font-semibold text-sky-100/90 unit-label-main whitespace-nowrap">KG</span>
                         </div>
                     </div>
                     <div class="kpi-mid-bar my-2.5 lg:my-1.5">
@@ -356,7 +404,7 @@
         </section>
 
         <!-- RIGHT: DUAL PRODUCT / DISTRIBUTOR CONTAINERS (Balanced 50/50 Col 6 on lg/xl) -->
-        <section class="lg:col-span-6 xl:col-span-6 flex flex-col gap-3.5 sm:gap-2.5 lg:gap-2.5 xl:gap-3 items-stretch min-w-0 lg:min-h-0">
+        <section class="desktop-vgap lg:col-span-6 xl:col-span-6 flex flex-col gap-3.5 sm:gap-2.5 lg:gap-2.5 xl:gap-3 items-stretch min-w-0 lg:min-h-0">
             <!-- DIMENSION SWITCHER BAR -->
             <div class="bg-white/95 sm:bg-white rounded-full p-1.5 sm:px-3.5 sm:py-1.5 shadow-[0_12px_28px_-10px_rgba(22,135,236,0.16)] border border-slate-200/80 ring-1 ring-inset ring-white flex flex-row flex-nowrap items-center justify-between gap-1.5 sm:gap-2 shrink-0">
                 <div class="flex items-center gap-0.5 sm:gap-1 bg-slate-100/90 p-0.5 sm:p-1 rounded-full border border-slate-200/80 shadow-[inset_0_1px_3px_rgba(15,23,42,0.05)] text-[10px] sm:text-[11px] font-medium shrink-0">
@@ -385,11 +433,11 @@
             </div>
 
             <!-- DUAL CARDS GRID -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-2.5 xl:gap-3 items-stretch flex-1 lg:min-h-0">
+            <div class="desktop-hgap grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-2.5 xl:gap-3 items-stretch flex-1 lg:min-h-0">
                 <!-- BOX 1: TOTAL QTY (FRESH CORN) KPI CARD + CHART 1 -->
                 <div class="bg-white rounded-[28px] sm:rounded-[30px] shadow-[0_14px_34px_-10px_rgba(22,135,236,0.16)] border border-slate-200/80 flex flex-col justify-between overflow-hidden min-w-0 lg:min-h-0">
                     <!-- KPI CARD: FRESH CORN -->
-                    <div class="bg-gradient-to-br from-[#274656] via-[#1f3b49] to-[#172e3a] text-white p-4 sm:p-4 lg:p-3.5 xl:p-4 rounded-b-[24px] xl:rounded-b-[26px] shadow-[0_12px_26px_-8px_rgba(23,46,58,0.44)] ring-1 ring-inset ring-white/15 relative overflow-hidden flex flex-col justify-between shrink-0">
+                    <div class="desktop-prod-kpi bg-gradient-to-br from-[#274656] via-[#1f3b49] to-[#172e3a] text-white p-4 sm:p-4 lg:p-3.5 xl:p-4 rounded-b-[24px] xl:rounded-b-[26px] shadow-[0_12px_26px_-8px_rgba(23,46,58,0.44)] ring-1 ring-inset ring-white/15 relative overflow-hidden flex flex-col justify-between shrink-0">
                         <!-- Mobile Right-Side Full-Height Semicircle Gauge -->
                         <div class="sm:hidden pointer-events-none absolute -inset-y-5 right-0 flex items-center justify-end" aria-hidden="true">
                             <svg class="h-full w-auto block" viewBox="0 0 100 140">
@@ -418,7 +466,7 @@
                         </div>
 
                         <!-- Progress Bar Row (Desktop) -->
-                        <div class="hidden sm:block my-2 lg:my-2">
+                        <div class="desktop-prod-midbar hidden sm:block my-2 lg:my-2">
                             <div class="flex items-center gap-2.5">
                                 <div class="flex-1 bg-white/30 h-2 rounded-full overflow-hidden">
                                     <div id="bar-tot-1" class="bg-white h-full rounded-full transition-all duration-700" style="width: 0%"></div>
@@ -435,7 +483,7 @@
                     </div>
 
                     <!-- Product / Distributor Chart Content Body -->
-                    <div class="p-3.5 sm:p-4 lg:p-3 xl:p-3.5 pt-3 sm:pt-3 lg:pt-2.5 xl:pt-3 flex flex-col flex-1 lg:min-h-0 justify-between">
+                    <div class="desktop-prod-body p-3.5 sm:p-4 lg:p-3 xl:p-3.5 pt-3 sm:pt-3 lg:pt-2.5 xl:pt-3 flex flex-col flex-1 lg:min-h-0 justify-between">
                         <!-- Dimension Subheader & Legend Row -->
                         <div class="flex items-center justify-between gap-1.5 mb-2 sm:mb-2 lg:mb-1.5 shrink-0">
                             <span id="dimSubtitle1" class="text-[11px] font-extrabold uppercase tracking-wide text-slate-600 sm:text-slate-500 whitespace-nowrap truncate">By Hybrid</span>
@@ -453,7 +501,7 @@
                 <!-- BOX 2: TOTAL QTY (VEGETABLES) KPI CARD + CHART 2 -->
                 <div class="bg-white rounded-[28px] sm:rounded-[30px] shadow-[0_14px_34px_-10px_rgba(22,135,236,0.16)] border border-slate-200/80 flex flex-col justify-between overflow-hidden min-w-0 lg:min-h-0">
                     <!-- KPI CARD: VEGETABLES -->
-                    <div class="bg-gradient-to-br from-[#289ff7] via-[#1888ec] to-[#0e70d3] text-white p-4 sm:p-4 lg:p-3.5 xl:p-4 rounded-b-[24px] xl:rounded-b-[26px] shadow-[0_12px_26px_-8px_rgba(24,136,236,0.44)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between shrink-0">
+                    <div class="desktop-prod-kpi bg-gradient-to-br from-[#289ff7] via-[#1888ec] to-[#0e70d3] text-white p-4 sm:p-4 lg:p-3.5 xl:p-4 rounded-b-[24px] xl:rounded-b-[26px] shadow-[0_12px_26px_-8px_rgba(24,136,236,0.44)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between shrink-0">
                         <!-- Mobile Right-Side Full-Height Semicircle Gauge -->
                         <div class="sm:hidden pointer-events-none absolute -inset-y-5 right-0 flex items-center justify-end" aria-hidden="true">
                             <svg class="h-full w-auto block" viewBox="0 0 100 140">
@@ -482,7 +530,7 @@
                         </div>
 
                         <!-- Progress Bar Row (Desktop) -->
-                        <div class="hidden sm:block my-2 lg:my-2">
+                        <div class="desktop-prod-midbar hidden sm:block my-2 lg:my-2">
                             <div class="flex items-center gap-2.5">
                                 <div class="flex-1 bg-white/30 h-2 rounded-full overflow-hidden">
                                     <div id="bar-tot-2" class="bg-white h-full rounded-full transition-all duration-700" style="width: 0%"></div>
@@ -499,7 +547,7 @@
                     </div>
 
                     <!-- Product / Distributor Chart Content Body -->
-                    <div class="p-3.5 sm:p-4 lg:p-3 xl:p-3.5 pt-3 sm:pt-3 lg:pt-2.5 xl:pt-3 flex flex-col flex-1 lg:min-h-0 justify-between">
+                    <div class="desktop-prod-body p-3.5 sm:p-4 lg:p-3 xl:p-3.5 pt-3 sm:pt-3 lg:pt-2.5 xl:pt-3 flex flex-col flex-1 lg:min-h-0 justify-between">
                         <!-- Dimension Subheader & Legend Row -->
                         <div class="flex items-center justify-between gap-1.5 mb-2 sm:mb-2 lg:mb-1.5 shrink-0">
                             <span id="dimSubtitle2" class="text-[11px] font-extrabold uppercase tracking-wide text-slate-600 sm:text-slate-500 whitespace-nowrap truncate">By Hybrid</span>
@@ -677,11 +725,11 @@
             if (selectEl) {
                 selectEl.value = isFiltered ? selectedHybrid : 'all';
                 selectEl.className = isFiltered
-                    ? "w-full sm:w-auto appearance-none cursor-pointer min-h-[28px] sm:min-h-0 pl-2.5 pr-6 py-1 rounded-full font-bold text-[10px] sm:text-[11px] transition bg-gradient-to-r from-[#259bf4] to-[#0f74d6] text-white border border-transparent shadow-[0_4px_10px_-2px_rgba(22,135,236,0.40)] focus:outline-none focus:ring-2 focus:ring-[#1888ec]/40"
-                    : "w-full sm:w-auto appearance-none cursor-pointer min-h-[28px] sm:min-h-0 pl-2.5 pr-6 py-1 rounded-full font-bold text-[10px] sm:text-[11px] transition bg-white text-slate-700 border border-slate-200/90 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#1888ec]/40";
+                    ? "w-full sm:w-auto appearance-none cursor-pointer min-h-[28px] sm:min-h-0 pl-2.5 pr-6 lg:pl-2 lg:pr-5 xl:pl-2.5 xl:pr-5 py-1 rounded-full font-bold text-[10px] sm:text-[11px] transition bg-gradient-to-r from-[#259bf4] to-[#0f74d6] text-white border border-transparent shadow-[0_4px_10px_-2px_rgba(22,135,236,0.40)] focus:outline-none focus:ring-2 focus:ring-[#1888ec]/40"
+                    : "w-full sm:w-auto appearance-none cursor-pointer min-h-[28px] sm:min-h-0 pl-2.5 pr-6 lg:pl-2 lg:pr-5 xl:pl-2.5 xl:pr-5 py-1 rounded-full font-bold text-[10px] sm:text-[11px] transition bg-white text-slate-700 border border-slate-200/90 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#1888ec]/40";
             }
             if (chevronEl) {
-                chevronEl.className = `fa-solid fa-chevron-down text-[9px] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 ${isFiltered ? 'text-white/90' : 'text-slate-400'}`;
+                chevronEl.className = `fa-solid fa-chevron-down text-[9px] pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 ${isFiltered ? 'text-white/90' : 'text-slate-400'}`;
             }
         }
 
@@ -705,9 +753,9 @@
                 const btn = document.getElementById(`tab-${t}`);
                 if (btn) {
                     if (t === tab) {
-                        btn.className = "tab-btn tap-press flex-auto sm:flex-initial text-center min-h-[28px] sm:min-h-0 px-1.5 sm:px-3 py-1 rounded-full font-extrabold transition bg-gradient-to-r from-[#213a48] via-[#1c323f] to-[#152731] text-white shadow-[0_4px_10px_-2px_rgba(21,39,49,0.40)] whitespace-nowrap shrink-0";
+                        btn.className = "tab-btn tap-press flex-auto sm:flex-initial text-center min-h-[28px] sm:min-h-0 px-1.5 sm:px-3 lg:px-2.5 xl:px-3 py-1 rounded-full font-extrabold transition bg-gradient-to-r from-[#213a48] via-[#1c323f] to-[#152731] text-white shadow-[0_4px_10px_-2px_rgba(21,39,49,0.40)] whitespace-nowrap shrink-0";
                     } else {
-                        btn.className = "tab-btn tap-press flex-auto sm:flex-initial text-center min-h-[28px] sm:min-h-0 px-1.5 sm:px-3 py-1 rounded-full font-semibold transition text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0";
+                        btn.className = "tab-btn tap-press flex-auto sm:flex-initial text-center min-h-[28px] sm:min-h-0 px-1.5 sm:px-3 lg:px-2.5 xl:px-3 py-1 rounded-full font-semibold transition text-slate-600 hover:text-slate-900 hover:bg-white/70 whitespace-nowrap shrink-0";
                     }
                 }
             });
@@ -1675,7 +1723,7 @@
                     : 'bg-[#fde2e4] text-[#9f1239] border border-rose-200/90';
 
                 return `
-                    <button type="button" onclick="selectOpsi4Week(${row.origIdx})" class="w-full text-left flex flex-col justify-center gap-0.5 rounded-xl bg-transparent border-0 px-0.5 sm:px-1 py-0.5 transition hover:opacity-85 focus:outline-none">
+                    <button type="button" onclick="selectOpsi4Week(${row.origIdx})" class="desktop-prod-row w-full text-left flex flex-col justify-center gap-0.5 rounded-xl bg-transparent border-0 px-0.5 sm:px-1 py-0.5 transition hover:opacity-85 focus:outline-none">
                         <div class="flex items-center justify-between gap-1 leading-none">
                             <span class="text-[9px] sm:text-[10px] font-bold text-slate-700 truncate">
                                 <span class="sm:hidden">${row.shortLabel}</span>
@@ -1688,7 +1736,7 @@
                                 <span title="${actualLabel}" class="inline-flex items-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#2c4755] via-[#213844] to-[#172933] text-[8px] sm:text-[9.5px] font-extrabold text-white tabular-nums leading-none">${fmtInt(row.act)}</span>
                                 <span title="${cfg.targetLabel}" class="inline-flex items-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#259bf4] to-[#1279dc] text-[8px] sm:text-[9.5px] font-extrabold text-white tabular-nums leading-none">${fmtInt(row.com)}</span>
                             </div>
-                            <div class="relative flex-1 min-w-[34px] h-[19px] sm:h-[21px] xl:h-[22px] rounded-full bg-slate-200/80 overflow-hidden flex items-center justify-end px-0.5 sm:px-1">
+                            <div class="desktop-row-bar relative flex-1 min-w-[34px] h-[19px] sm:h-[21px] xl:h-[22px] rounded-full bg-slate-200/80 overflow-hidden flex items-center justify-end px-0.5 sm:px-1">
                                 <div class="absolute inset-y-0 left-0 rounded-full transition-all duration-500" style="width: ${fillWidth}%; background: ${row.barBg};"></div>
                                 <span class="relative z-10 inline-flex items-center px-1 sm:px-1.5 py-0.5 rounded-full bg-white/95 shadow-xs border ${isMet ? 'border-teal-300/80 text-[#0f766e]' : 'border-sky-200/90 text-[#0e70d3]'} text-[8px] sm:text-[9px] font-extrabold tabular-nums leading-none">${row.pct}%</span>
                             </div>
@@ -1741,7 +1789,7 @@
 
                     return `
                         <button type="button" onclick="selectOpsi4Week(${w.origIdx})" class="flex-1 self-stretch flex flex-col items-center justify-end gap-1 group focus:outline-none min-w-0">
-                            <div class="w-full flex-1 flex items-end justify-center min-h-[54px] sm:min-h-[64px] lg:min-h-[76px] pt-1.5 pb-0.5 rounded-xl transition ${isSelected ? 'bg-white/75 ring-1 ring-sky-300/80' : ''}">
+                            <div class="w-full flex-1 flex items-end justify-center min-h-[54px] sm:min-h-[60px] lg:min-h-[58px] pt-1.5 pb-0.5 rounded-xl transition ${isSelected ? 'bg-white/75 ring-1 ring-sky-300/80' : ''}">
                                 <div title="${actualLabel}: ${fmtInt(w.act)} ${cfg.unitShort}" class="relative z-10 w-6 sm:w-[30px] lg:w-[28px] xl:w-[34px] rounded-full transition-all duration-300 group-hover:brightness-95 ring-[1.5px] sm:ring-2 ring-white/95 shadow-sm" style="height: ${barActH}%; background: linear-gradient(180deg, #2c4755 0%, #213844 50%, #172933 100%);"></div>
                                 <div title="${cfg.targetLabel}: ${fmtInt(w.com)} ${cfg.unitShort}" class="relative z-0 -ml-1.5 sm:-ml-2 w-6 sm:w-[30px] lg:w-[28px] xl:w-[34px] rounded-full transition-all duration-300 group-hover:brightness-95 shadow-xs" style="height: ${barComH}%; background: ${opts.normalBarBg};"></div>
                             </div>
@@ -1886,7 +1934,7 @@
                         </div>
 
                         <!-- Standalone Circular Gauge (Prominent, matching card height) -->
-                        <div class="relative w-[100px] h-[100px] lg:w-[98px] lg:h-[98px] xl:w-[112px] xl:h-[112px] shrink-0 flex items-center justify-center self-center">
+                        <div class="desktop-gauge-ring relative w-[100px] h-[100px] lg:w-[98px] lg:h-[98px] xl:w-[112px] xl:h-[112px] shrink-0 flex items-center justify-center self-center">
                             <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_8px_18px_rgba(28,50,63,0.14)]">
                                 <circle cx="60" cy="60" r="49" fill="none" stroke="rgba(28,50,63,0.15)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${gaugeArc} ${gaugeCircumference}" transform="rotate(135 60 60)"></circle>
                                 <circle cx="60" cy="60" r="49" fill="none" stroke="#1c323f" stroke-width="10" stroke-linecap="round" stroke-dasharray="${gaugeFill} ${gaugeCircumference}" transform="rotate(135 60 60)"></circle>
@@ -1910,10 +1958,12 @@
                 mobileTopSlot.innerHTML = isMobile ? leftKpiBlockHtml : '';
             }
 
+            const weeklyRowsContentClass = weeklySummaryRows.length <= 2 ? 'content-start gap-2.5' : 'content-between gap-1';
+
             container.innerHTML = `
-                <div class="flex flex-col gap-2.5 xl:gap-3 w-full sm:flex-1 sm:min-h-0">
+                <div class="desktop-left-shell flex flex-col gap-2.5 xl:gap-3 w-full sm:flex-1 sm:min-h-0">
                     <!-- Mobile: Total per Week full-width row | Desktop: Top Row (KPI Cards & Total per Week aligned flush) -->
-                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 xl:gap-3 sm:shrink-0 items-stretch">
+                    <div class="desktop-left-top-row desktop-hgap grid grid-cols-1 sm:grid-cols-12 gap-2.5 xl:gap-3 sm:shrink-0 items-stretch">
                         ${isMobile ? '' : leftKpiBlockHtml}
 
                         <!-- Right Column (Desktop) / Separate Full-Width Row (Mobile): Total per Week -->
@@ -1928,7 +1978,7 @@
                                     </div>
                                     <span class="text-[8px] sm:text-[9px] font-bold text-slate-400 uppercase tracking-wider shrink-0">${cfg.unitShort}</span>
                                 </div>
-                                <div class="grid grid-cols-1 gap-1 flex-1 content-between">
+                                <div class="grid grid-cols-1 flex-1 ${weeklyRowsContentClass}">
                                     ${breakdownHtml}
                                 </div>
                             </div>
@@ -1936,7 +1986,7 @@
                     </div>
 
                     <!-- Bottom Row: Stacked on Mobile (West then East) | Desktop: Bottom Card (West & East aligned flush with right column) -->
-                    <div class="grid ${regionGridCols} gap-2.5 sm:gap-2.5 xl:gap-3 sm:flex-1 sm:min-h-0 sm:rounded-[28px] xl:rounded-[30px] sm:bg-white sm:p-2.5 xl:p-3 sm:shadow-[0_14px_34px_-10px_rgba(22,135,236,0.16)] sm:border sm:border-slate-200/80">
+                    <div class="desktop-left-bottom-row grid ${regionGridCols} gap-2.5 sm:gap-2.5 xl:gap-3 sm:flex-1 sm:min-h-0 sm:rounded-[28px] xl:rounded-[30px] sm:bg-white sm:p-2.5 xl:p-3 sm:shadow-[0_14px_34px_-10px_rgba(22,135,236,0.16)] sm:border sm:border-slate-200/80">
                         ${westCardHtml}
                         ${eastCardHtml}
                         ${regionEmptyHtml}
@@ -1977,6 +2027,8 @@
             const fmtVal = (v) => roundClean(Number(v) || 0).toLocaleString('id-ID', { maximumFractionDigits: 1 });
 
             if (!flatLabels.length) {
+                containerEl.classList.remove('content-between', 'content-start');
+                containerEl.classList.add('content-center');
                 const hybridInfo = getSelectedHybridInfo();
                 const emptyMsg = territory === 'none'
                     ? 'Pilih minimal 1 region'
@@ -1986,6 +2038,9 @@
                 containerEl.innerHTML = `<div class="text-[10px] text-slate-400 font-semibold py-4 text-center">${emptyMsg}</div>`;
                 return;
             }
+
+            containerEl.classList.remove('content-center', 'content-between', 'content-start');
+            containerEl.classList.add(flatLabels.length === 1 ? 'content-start' : 'content-between');
 
             containerEl.innerHTML = flatLabels.map((labelStr, idx) => {
                 const com = prodCom[idx] || 0;
@@ -2006,7 +2061,7 @@
                     : '';
 
                 return `
-                    <div class="w-full text-left flex flex-col justify-center gap-0.5 rounded-xl bg-transparent border-0 px-0.5 sm:px-1 py-0.5">
+                    <div class="desktop-prod-row w-full text-left flex flex-col justify-center gap-0.5 rounded-xl bg-transparent border-0 px-0.5 sm:px-1 py-0.5">
                         <div class="flex items-center gap-1.5 leading-none min-w-0">
                             <span class="text-[9px] sm:text-[10px] font-bold text-slate-700 truncate">${labelStr}${metaHtml}</span>
                             <span class="inline-flex items-center px-1.5 py-[1.5px] rounded-full text-[8px] sm:text-[8.5px] font-extrabold tabular-nums leading-none shrink-0 ${gapBadgeClass}">${gapStr}</span>
@@ -2016,7 +2071,7 @@
                                 <span title="${actualLabel}" class="inline-flex items-center justify-center px-1.5 sm:px-2 py-[3.5px] bg-gradient-to-br from-[#2c4755] via-[#213844] to-[#172933] text-[8px] sm:text-[9px] xl:text-[9.5px] font-extrabold text-white tabular-nums leading-none">${fmtVal(act)}</span>
                                 <span title="${tabCfg.targetLabel}" class="inline-flex items-center justify-center px-1.5 sm:px-2 py-[3.5px] bg-gradient-to-br from-[#259bf4] to-[#1279dc] text-[8px] sm:text-[9px] xl:text-[9.5px] font-extrabold text-white tabular-nums leading-none">${fmtVal(com)}</span>
                             </div>
-                            <div class="relative flex-1 min-w-[34px] h-[18px] sm:h-[20px] xl:h-[21px] rounded-full bg-slate-200/80 overflow-hidden flex items-center justify-end px-0.5 sm:px-1">
+                            <div class="desktop-row-bar relative flex-1 min-w-[34px] h-[18px] sm:h-[20px] xl:h-[21px] rounded-full bg-slate-200/80 overflow-hidden flex items-center justify-end px-0.5 sm:px-1">
                                 <div class="absolute inset-y-0 left-0 rounded-full transition-all duration-500" style="width: ${fillWidth}%; background: ${barBg};"></div>
                                 <span class="relative z-10 inline-flex items-center px-1 sm:px-1.5 py-0.5 rounded-full bg-white/95 shadow-xs border ${isMet ? 'border-teal-300/80 text-[#0f766e]' : 'border-sky-200/90 text-[#0e70d3]'} text-[8px] sm:text-[9px] font-extrabold tabular-nums leading-none">${pct}%</span>
                             </div>
