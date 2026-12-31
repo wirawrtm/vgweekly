@@ -177,8 +177,8 @@
                 padding-bottom: clamp(1px, 0.2vh, 2.5px);
             }
             body.dashboard-body .desktop-gauge-ring {
-                width: clamp(86px, 10.2vh, 102px);
-                height: clamp(86px, 10.2vh, 102px);
+                width: clamp(124px, 15.8vh, 148px);
+                height: clamp(124px, 15.8vh, 148px);
             }
             body.dashboard-body .desktop-left-shell {
                 row-gap: clamp(0.75rem, 1.35vh, 1.15rem);
@@ -200,7 +200,7 @@
             }
             body.dashboard-body .desktop-left-top-row {
                 flex: 0 0 auto;
-                min-height: clamp(190px, 24.5vh, 224px);
+                min-height: clamp(222px, 28vh, 258px);
             }
             body.dashboard-body .desktop-left-bottom-row {
                 flex: 1 1 0%;
@@ -1917,7 +1917,7 @@
                     <div id="opsi4LeftKpiSlot" class="grid grid-cols-2 gap-1.5 min-w-0"></div>
                 </div>
             ` : `
-                <div class="sm:col-span-7 grid grid-cols-1 grid-rows-2 gap-2 xl:gap-2.5 min-w-0 h-full">
+                <div class="sm:col-span-7 grid grid-cols-1 grid-rows-[auto_1fr] gap-2 xl:gap-2.5 min-w-0 h-full">
                     <!-- Round-Gauge Total Actual Card + Standalone Gauge (matching reference proportions) -->
                     <div class="flex items-stretch gap-2.5 xl:gap-3 min-w-0 h-full">
                         <div class="flex-1 min-w-0 h-full rounded-[24px] sm:rounded-[26px] bg-gradient-to-br from-[#2c4755] via-[#213844] to-[#172933] text-white border border-slate-700/60 ring-1 ring-inset ring-white/15 shadow-[0_18px_36px_-8px_rgba(15,23,42,0.48),0_8px_16px_-6px_rgba(28,50,63,0.30)] p-2.5 xl:p-3 flex flex-col justify-between overflow-hidden">
@@ -1938,17 +1938,17 @@
                             </div>
                         </div>
 
-                        <!-- Standalone Circular Gauge (Prominent, matching card height) -->
-                        <div class="desktop-gauge-ring relative w-[100px] h-[100px] lg:w-[98px] lg:h-[98px] xl:w-[112px] xl:h-[112px] shrink-0 flex items-center justify-center self-center">
+                        <!-- Standalone Circular Gauge (Prominent, enlarged) -->
+                        <div class="desktop-gauge-ring relative w-[126px] h-[126px] lg:w-[130px] lg:h-[130px] xl:w-[146px] xl:h-[146px] shrink-0 flex items-center justify-center self-center">
                             <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_12px_24px_rgba(15,23,42,0.22)]">
                                 <circle cx="60" cy="60" r="49" fill="none" stroke="rgba(28,50,63,0.15)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${gaugeArc} ${gaugeCircumference}" transform="rotate(135 60 60)"></circle>
                                 <circle cx="60" cy="60" r="49" fill="none" stroke="#1c323f" stroke-width="10" stroke-linecap="round" stroke-dasharray="${gaugeFill} ${gaugeCircumference}" transform="rotate(135 60 60)"></circle>
                                 <circle cx="60" cy="60" r="39" fill="#ffffff"></circle>
                             </svg>
                             <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2 pointer-events-none">
-                                <span class="text-[12.5px] xl:text-[14px] font-extrabold text-slate-950 leading-tight tabular-nums">${fmtInt(sumTotalAct)}</span>
-                                <span class="w-8 h-px bg-slate-200 my-0.5 xl:my-1"></span>
-                                <span class="text-[9.5px] xl:text-[10.5px] font-bold text-slate-500 leading-tight tabular-nums">${fmtInt(sumTotalCom)}</span>
+                                <span class="text-[15.5px] xl:text-[17.5px] font-extrabold text-slate-950 leading-tight tabular-nums">${fmtInt(sumTotalAct)}</span>
+                                <span class="w-11 h-px bg-slate-200 my-1"></span>
+                                <span class="text-[11.5px] xl:text-[12.5px] font-bold text-slate-500 leading-tight tabular-nums">${fmtInt(sumTotalCom)}</span>
                             </div>
                         </div>
                     </div>
