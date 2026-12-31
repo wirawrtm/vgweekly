@@ -109,13 +109,11 @@
             background-color: #ffffff;
         }
         #opsi4LeftKpiSlot > div {
-            border-radius: 16px;
-            padding: 0.55rem 0.65rem;
+            padding: 0.55rem 0.7rem;
         }
         @media (min-width: 640px) {
             #opsi4LeftKpiSlot > div {
-                border-radius: 18px;
-                padding: 0.625rem 0.75rem;
+                padding: 0.65rem 0.8rem;
             }
         }
         #opsi4LeftKpiSlot #act-kpi-mtd,
@@ -270,7 +268,7 @@
             <!-- 2 KPI CARDS: MTD & REMAINING (parked here safely while re-rendering, embedded inside Opsi 4 left column) -->
             <div id="weeklyTopKpiRow" class="hidden grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:gap-2.5 mb-4 lg:mb-2.5 shrink-0">
                 <!-- CARD 1: MTD (Month To Date) -->
-                <div id="kpiCardMtd" class="h-full bg-gradient-to-br from-[#279ef6] via-[#1888ec] to-[#0e70d3] text-white rounded-[28px] sm:rounded-[30px] p-3.5 sm:p-4 lg:p-3 shadow-[0_14px_28px_-8px_rgba(24,136,236,0.45)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between min-w-0">
+                <div id="kpiCardMtd" class="h-full bg-gradient-to-br from-[#279ef6] via-[#1888ec] to-[#0e70d3] text-white rounded-[30px] sm:rounded-[34px] p-3.5 sm:p-4 lg:p-3 shadow-[0_14px_28px_-8px_rgba(24,136,236,0.45)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between min-w-0">
                     <div>
                         <div class="flex items-center justify-between gap-1">
                             <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wider text-sky-100 uppercase">MTD</span>
@@ -296,7 +294,7 @@
                 </div>
 
                 <!-- CARD 2: REMAINING (formerly ROY) -->
-                <div id="kpiCardRoy" class="h-full bg-gradient-to-br from-[#279ef6] via-[#1888ec] to-[#0e70d3] text-white rounded-[28px] sm:rounded-[30px] p-3.5 sm:p-4 lg:p-3 shadow-[0_14px_28px_-8px_rgba(24,136,236,0.45)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between min-w-0">
+                <div id="kpiCardRoy" class="h-full bg-gradient-to-br from-[#279ef6] via-[#1888ec] to-[#0e70d3] text-white rounded-[30px] sm:rounded-[34px] p-3.5 sm:p-4 lg:p-3 shadow-[0_14px_28px_-8px_rgba(24,136,236,0.45)] ring-1 ring-inset ring-white/20 relative overflow-hidden flex flex-col justify-between min-w-0">
                     <div>
                         <div class="flex items-center justify-between gap-1">
                             <span class="text-[10px] sm:text-[11px] font-extrabold tracking-wider text-sky-100 uppercase">REMAINING</span>
@@ -1226,9 +1224,13 @@
                         } else if (currentTerritory === 'timur') {
                             comW[i] += cTimur;
                             actW[i] += aTimur;
+                            timurComW[i] += cTimur;
+                            timurActW[i] += aTimur;
                         } else if (currentTerritory === 'barat') {
                             comW[i] += cBarat;
                             actW[i] += aBarat;
+                            baratComW[i] += cBarat;
+                            baratActW[i] += aBarat;
                         }
                     }
                 }
@@ -1254,9 +1256,13 @@
                         } else if (currentTerritory === 'timur') {
                             comW[i] += cTimur;
                             actW[i] += aTimur;
+                            timurComW[i] += cTimur;
+                            timurActW[i] += aTimur;
                         } else if (currentTerritory === 'barat') {
                             comW[i] += cBarat;
                             actW[i] += aBarat;
+                            baratComW[i] += cBarat;
+                            baratActW[i] += aBarat;
                         }
                     }
                 }
@@ -1737,7 +1743,7 @@
                 }).join('') : '';
 
                 return `
-                    <div class="rounded-[24px] sm:rounded-[26px] ${opts.cardClass} p-2.5 sm:p-3 shadow-[0_6px_18px_-6px_rgba(28,50,63,0.08)] flex flex-col justify-between min-w-0 sm:min-h-0">
+                    <div class="rounded-[26px] sm:rounded-[28px] ${opts.cardClass} p-2.5 sm:p-3 shadow-[0_6px_18px_-6px_rgba(28,50,63,0.08)] flex flex-col justify-between min-w-0 sm:min-h-0">
                         <div class="shrink-0 mb-1.5 pb-1.5 border-b border-slate-200/70">
                             <div class="flex items-center justify-between gap-1.5">
                                 <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
@@ -1901,7 +1907,7 @@
 
                         <!-- Right Column (Desktop) / Separate Full-Width Row (Mobile): Total per Week -->
                         <div class="sm:col-span-5 flex flex-col min-w-0">
-                            <div class="h-full rounded-[28px] sm:rounded-[30px] bg-white border border-slate-200/80 p-2.5 shadow-[0_14px_30px_-10px_rgba(22,135,236,0.16)] flex flex-col justify-between gap-1.5 min-w-0">
+                            <div class="h-full rounded-[30px] sm:rounded-[34px] bg-white border border-slate-200/80 p-3 shadow-[0_14px_30px_-10px_rgba(22,135,236,0.16)] flex flex-col justify-between gap-1.5 min-w-0">
                                 <div class="flex items-center justify-between gap-1 shrink-0">
                                     <div class="flex items-center gap-1.5 min-w-0">
                                         <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-slate-100 flex items-center justify-center shrink-0">
@@ -1919,7 +1925,7 @@
                     </div>
 
                     <!-- Bottom Row: Stacked on Mobile (West then East) | Desktop: Separate Bottom Card (West & East) -->
-                    <div class="grid ${regionGridCols} gap-2 sm:flex-1 sm:min-h-0 sm:rounded-[30px] sm:bg-white sm:p-4 lg:p-3 sm:shadow-[0_14px_34px_-10px_rgba(22,135,236,0.16)] sm:border sm:border-slate-200/80">
+                    <div class="grid ${regionGridCols} gap-2 sm:flex-1 sm:min-h-0 sm:rounded-[34px] sm:bg-white sm:p-4 lg:p-3 sm:shadow-[0_14px_34px_-10px_rgba(22,135,236,0.16)] sm:border sm:border-slate-200/80">
                         ${westCardHtml}
                         ${eastCardHtml}
                         ${regionEmptyHtml}
