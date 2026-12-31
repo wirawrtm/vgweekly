@@ -103,6 +103,11 @@
                 pointer-events: none;
             }
         }
+        #hybridFilterSelect option,
+        #hybridFilterSelect optgroup {
+            color: #0f172a;
+            background-color: #ffffff;
+        }
         #opsi4LeftKpiSlot > div {
             border-radius: 16px;
             padding: 0.55rem 0.65rem;
@@ -147,16 +152,16 @@
     <!-- TOP HEADER: MOBILE CARDLESS EDITORIAL BAR / DESKTOP CLEAN WHITE BAR -->
     <header class="relative sm:overflow-hidden bg-transparent sm:bg-white rounded-none sm:rounded-[30px] p-0 pt-2 mb-0 sm:px-5 sm:py-3.5 lg:px-4 lg:py-2 shadow-none sm:shadow-[0_12px_30px_-10px_rgba(22,135,236,0.16)] border-0 sm:border sm:border-slate-200/75 shrink-0">
         <!-- Mobile: Enlarged Logo on left, Title + Menu stacked to the right, Region + Week fixed bottom dock; Desktop: single proportional row -->
-        <div class="relative z-10 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between lg:flex-nowrap lg:gap-4">
+        <div class="relative z-10 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between xl:flex-nowrap lg:gap-2.5 xl:gap-3.5">
             <!-- Logo & Title (dissolved into grid on mobile so logo spans Title + Menu rows) -->
             <div class="contents sm:flex sm:items-center sm:gap-2.5 lg:shrink-0">
                 <img src="/assets/aistudio/1D75F32A-2885-4F36-B170-4F036E6DA858_bda141cb.png" alt="Logo" width="174" height="192" loading="eager" fetchpriority="high" decoding="async" class="row-span-2 self-center w-[72px] h-[72px] sm:w-11 sm:h-11 lg:w-9 lg:h-9 object-contain shrink-0 select-none drop-shadow-[0_4px_10px_rgba(28,50,63,0.14)] sm:drop-shadow-[0_2px_6px_rgba(28,50,63,0.10)]" />
-                <h1 id="periodTitle" class="col-start-2 row-start-1 self-end sm:self-auto text-[19px] sm:text-[19px] font-extrabold text-slate-900 tracking-tight leading-tight select-none whitespace-nowrap pl-0.5 sm:pl-0">
+                <h1 id="periodTitle" class="col-start-2 row-start-1 self-end sm:self-auto text-[19px] sm:text-[18px] xl:text-[19px] font-extrabold text-slate-900 tracking-tight leading-tight select-none whitespace-nowrap pl-0.5 sm:pl-0">
                     Indonesia - <span class="text-slate-900">Vegetables</span>
                 </h1>
             </div>
 
-            <div class="h-6 w-[1px] bg-slate-200 hidden lg:block shrink-0 lg:mx-1"></div>
+            <div class="h-6 w-[1px] bg-slate-200 hidden xl:block shrink-0"></div>
 
             <!-- Navigation Menu Tabs: POG, ACTIVITY, PO PLAN (to the right of logo below title on mobile) -->
             <div class="col-start-2 row-start-2 self-start sm:self-auto w-full sm:w-auto flex items-center gap-1 bg-white/90 sm:bg-slate-100/90 backdrop-blur-md p-1 rounded-full border border-slate-200/80 shadow-[0_6px_18px_-6px_rgba(22,135,236,0.14)] sm:shadow-none text-[10px] sm:text-[11px] font-medium min-w-0">
@@ -171,10 +176,10 @@
                 </button>
             </div>
 
-            <div class="h-6 w-[1px] bg-slate-200 hidden lg:block shrink-0"></div>
+            <div class="h-6 w-[1px] bg-slate-200 hidden xl:block shrink-0"></div>
 
-            <!-- Region & Week Filters Row (fixed show/hide dock on mobile, dissolved on desktop) -->
-            <div id="mobileFilterBar" class="is-mobile-hidden col-span-2 mt-1 sm:mt-0 flex flex-nowrap items-center justify-between gap-1.5 sm:gap-3 w-full lg:contents">
+            <!-- Region, Week & Hybrid Filters Row (fixed show/hide dock on mobile, dissolved on desktop) -->
+            <div id="mobileFilterBar" class="is-mobile-hidden col-span-2 mt-1 sm:mt-0 flex flex-nowrap sm:flex-wrap items-center justify-between gap-1.5 sm:gap-2 w-full lg:contents">
                 <!-- Global Territory Filter -->
                 <div class="flex items-center justify-between sm:justify-start gap-1.5 sm:gap-1 bg-white/90 sm:bg-slate-100/90 backdrop-blur-md p-1 rounded-full border border-slate-200/80 shadow-xs sm:shadow-none text-[10px] sm:text-[11px] font-medium shrink-0">
                     <span class="text-[10px] sm:text-[11px] text-slate-500 font-semibold pl-2 pr-1 sm:px-2 flex items-center gap-1.5 whitespace-nowrap shrink-0 min-[360px]:min-w-[64px] sm:min-w-0">
@@ -187,7 +192,7 @@
                     </div>
                 </div>
 
-                <div class="h-6 w-[1px] bg-slate-200 hidden lg:block shrink-0"></div>
+                <div class="h-6 w-[1px] bg-slate-200 hidden xl:block shrink-0"></div>
 
                 <!-- Week Toggle Filter Buttons -->
                 <div class="flex-1 sm:flex-initial flex items-center justify-between sm:justify-start gap-1.5 sm:gap-1 bg-white/90 sm:bg-slate-100/90 backdrop-blur-md p-1 rounded-full border border-slate-200/80 shadow-xs sm:shadow-none text-[10px] sm:text-[11px] font-medium min-w-0 sm:w-auto shrink-0">
@@ -195,10 +200,43 @@
                         <i class="fa-solid fa-calendar-week text-slate-500 sm:text-slate-400"></i> <span class="hidden min-[360px]:inline">Week</span>
                     </span>
                     <div class="grid grid-cols-4 sm:flex items-center gap-1 flex-1 sm:flex-initial">
-                        <button onclick="toggleWeek(0)" id="btn-week-0" title="Toggle Week 1" class="week-btn tap-press min-h-[28px] sm:min-h-0 text-[10px] sm:text-[11px] px-1.5 sm:px-2.5 py-1 rounded-full font-bold transition bg-gradient-to-r from-[#213a48] to-[#152731] text-white shadow-[0_4px_10px_-2px_rgba(21,39,49,0.38)] text-center whitespace-nowrap">W1</button>
+                        <button onclick="toggleWeek(0)" id="btn-week-0" title="Toggle Week 1" class="week-btn tap-press min-h-[28px] sm:min-h-0 text-[10px] sm:text-[11px] px-1.5 sm:px-2.5 py-1 rounded-full font-bold transition bg-gradient-to-r from-[#259bf4] to-[#0f74d6] text-white shadow-[0_4px_10px_-2px_rgba(22,135,236,0.40)] text-center whitespace-nowrap">W1</button>
                         <button onclick="toggleWeek(1)" id="btn-week-1" title="Toggle Week 2" class="week-btn tap-press min-h-[28px] sm:min-h-0 text-[10px] sm:text-[11px] px-1.5 sm:px-2.5 py-1 rounded-full font-bold transition bg-gradient-to-r from-[#259bf4] to-[#0f74d6] text-white shadow-[0_4px_10px_-2px_rgba(22,135,236,0.40)] text-center whitespace-nowrap">W2</button>
                         <button onclick="toggleWeek(2)" id="btn-week-2" title="Toggle Week 3" class="week-btn tap-press min-h-[28px] sm:min-h-0 text-[10px] sm:text-[11px] px-1.5 sm:px-2.5 py-1 rounded-full font-bold transition bg-gradient-to-r from-[#259bf4] to-[#0f74d6] text-white shadow-[0_4px_10px_-2px_rgba(22,135,236,0.40)] text-center whitespace-nowrap">W3</button>
-                        <button onclick="toggleWeek(3)" id="btn-week-3" title="Toggle Week 4" class="week-btn tap-press min-h-[28px] sm:min-h-0 text-[10px] sm:text-[11px] px-1.5 sm:px-2.5 py-1 rounded-full font-bold transition bg-gradient-to-r from-[#213a48] to-[#152731] text-white shadow-[0_4px_10px_-2px_rgba(21,39,49,0.38)] text-center whitespace-nowrap">W4</button>
+                        <button onclick="toggleWeek(3)" id="btn-week-3" title="Toggle Week 4" class="week-btn tap-press min-h-[28px] sm:min-h-0 text-[10px] sm:text-[11px] px-1.5 sm:px-2.5 py-1 rounded-full font-bold transition bg-gradient-to-r from-[#259bf4] to-[#0f74d6] text-white shadow-[0_4px_10px_-2px_rgba(22,135,236,0.40)] text-center whitespace-nowrap">W4</button>
+                    </div>
+                </div>
+
+                <div class="h-6 w-[1px] bg-slate-200 hidden xl:block shrink-0"></div>
+
+                <!-- Hybrid Dropdown Filter -->
+                <div class="flex items-center justify-between sm:justify-start gap-1.5 sm:gap-1 bg-white/90 sm:bg-slate-100/90 backdrop-blur-md p-1 rounded-full border border-slate-200/80 shadow-xs sm:shadow-none text-[10px] sm:text-[11px] font-medium shrink-0">
+                    <label for="hybridFilterSelect" class="text-[10px] sm:text-[11px] text-slate-500 font-semibold pl-2 pr-1 sm:px-2 flex items-center gap-1.5 whitespace-nowrap shrink-0 min-[360px]:min-w-[64px] sm:min-w-0">
+                        <i class="fa-solid fa-seedling text-slate-500 sm:text-slate-400"></i>
+                        <span class="hidden min-[360px]:inline">Hybrid</span>
+                    </label>
+                    <div class="relative flex-1 sm:flex-initial">
+                        <select id="hybridFilterSelect" onchange="setHybridFilter(this.value)" aria-label="Filter Hybrid" class="w-full sm:w-auto appearance-none cursor-pointer min-h-[28px] sm:min-h-0 pl-2.5 pr-6 py-1 rounded-full font-bold text-[10px] sm:text-[11px] transition bg-white text-slate-700 border border-slate-200/90 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#1888ec]/40">
+                            <option value="all">All Hybrids</option>
+                            <optgroup label="Fresh Corn">
+                                <option value="fc:0">MADU 59</option>
+                                <option value="fc:1">HIBRIX 72</option>
+                                <option value="fc:2">ANARA</option>
+                                <option value="fc:3">REVA</option>
+                                <option value="fc:4">LILAC</option>
+                            </optgroup>
+                            <optgroup label="Vegetables">
+                                <option value="veg:0">DEBY</option>
+                                <option value="veg:1">NONA</option>
+                                <option value="veg:2">TO 3919</option>
+                                <option value="veg:3">SHIMA</option>
+                                <option value="veg:4">AGNI</option>
+                                <option value="veg:5">LAVANTA</option>
+                                <option value="veg:6">GOGOR</option>
+                                <option value="veg:7">HERRA</option>
+                            </optgroup>
+                        </select>
+                        <i id="hybridFilterChevron" class="fa-solid fa-chevron-down text-[9px] text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"></i>
                     </div>
                 </div>
             </div>
@@ -297,7 +335,7 @@
 
                 <!-- Dynamic Legend -->
                 <div id="legendContainer" class="flex flex-wrap items-center gap-2.5 sm:gap-3 text-[11px] font-semibold text-slate-600">
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border border-lime-400/70 shadow-xs" style="background: linear-gradient(180deg, #b8f930 0%, #86de12 100%);"></span> Actual</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border border-slate-700/60 shadow-xs" style="background: linear-gradient(180deg, #2c4755 0%, #172933 100%);"></span> Actual</span>
                     <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full shadow-xs" style="background: linear-gradient(180deg, #52bcff 0%, #1685ea 100%);"></span> Commitment</span>
                 </div>
             </div>
@@ -393,7 +431,7 @@
                         <div class="flex items-center justify-between gap-1.5 mb-2.5 sm:mb-2 lg:mb-1 shrink-0">
                             <span id="dimSubtitle1" class="text-[11px] font-extrabold uppercase tracking-wide text-slate-600 sm:text-slate-500 whitespace-nowrap truncate">By Hybrid</span>
                             <div class="flex items-center gap-2 text-[10px] font-semibold text-slate-600 shrink-0">
-                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full shadow-xs" style="background: linear-gradient(180deg, #7cd4fc 0%, #43b6f0 100%);"></span> Act</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-slate-700/60 shadow-xs" style="background: linear-gradient(180deg, #2c4755 0%, #172933 100%);"></span> Act</span>
                                 <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full shadow-xs" style="background: linear-gradient(180deg, #259bf4 0%, #1279dc 100%);"></span> <span class="legend-target-short">Com</span></span>
                             </div>
                         </div>
@@ -457,7 +495,7 @@
                         <div class="flex items-center justify-between gap-1.5 mb-2.5 sm:mb-2 lg:mb-1 shrink-0">
                             <span id="dimSubtitle2" class="text-[11px] font-extrabold uppercase tracking-wide text-slate-600 sm:text-slate-500 whitespace-nowrap truncate">By Hybrid</span>
                             <div class="flex items-center gap-2 text-[10px] font-semibold text-slate-600 shrink-0">
-                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full shadow-xs" style="background: linear-gradient(180deg, #7cd4fc 0%, #43b6f0 100%);"></span> Act</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-slate-700/60 shadow-xs" style="background: linear-gradient(180deg, #2c4755 0%, #172933 100%);"></span> Act</span>
                                 <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full shadow-xs" style="background: linear-gradient(180deg, #259bf4 0%, #1279dc 100%);"></span> <span class="legend-target-short">Com</span></span>
                             </div>
                         </div>
@@ -603,8 +641,54 @@
 
         let selectedWeeks = [true, true, true, true];
         let showTotal = false;
+        let selectedHybrid = 'all';
 
         let currentTab = 'pog';
+
+        function getSelectedHybridInfo() {
+            if (!selectedHybrid || selectedHybrid === 'all') {
+                return { type: 'all', index: -1, name: 'All Hybrids' };
+            }
+            const parts = String(selectedHybrid).split(':');
+            const type = parts[0];
+            const index = parseInt(parts[1], 10);
+            if (type === 'fc' && Number.isInteger(index) && freshCornProducts[index]) {
+                return { type: 'fc', index, name: freshCornProducts[index][0] };
+            }
+            if (type === 'veg' && Number.isInteger(index) && vegetableProducts[index]) {
+                return { type: 'veg', index, name: vegetableProducts[index][0] };
+            }
+            return { type: 'all', index: -1, name: 'All Hybrids' };
+        }
+
+        function syncHybridFilterUI() {
+            const selectEl = document.getElementById('hybridFilterSelect');
+            const chevronEl = document.getElementById('hybridFilterChevron');
+            const isFiltered = getSelectedHybridInfo().type !== 'all';
+            if (selectEl) {
+                selectEl.value = isFiltered ? selectedHybrid : 'all';
+                selectEl.className = isFiltered
+                    ? "w-full sm:w-auto appearance-none cursor-pointer min-h-[28px] sm:min-h-0 pl-2.5 pr-6 py-1 rounded-full font-bold text-[10px] sm:text-[11px] transition bg-gradient-to-r from-[#259bf4] to-[#0f74d6] text-white border border-transparent shadow-[0_4px_10px_-2px_rgba(22,135,236,0.40)] focus:outline-none focus:ring-2 focus:ring-[#1888ec]/40"
+                    : "w-full sm:w-auto appearance-none cursor-pointer min-h-[28px] sm:min-h-0 pl-2.5 pr-6 py-1 rounded-full font-bold text-[10px] sm:text-[11px] transition bg-white text-slate-700 border border-slate-200/90 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#1888ec]/40";
+            }
+            if (chevronEl) {
+                chevronEl.className = `fa-solid fa-chevron-down text-[9px] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 ${isFiltered ? 'text-white/90' : 'text-slate-400'}`;
+            }
+        }
+
+        function getActiveWeekIndices() {
+            const indices = [];
+            selectedWeeks.forEach((isSelected, i) => {
+                if (isSelected) indices.push(i);
+            });
+            return indices;
+        }
+
+        function setHybridFilter(val) {
+            selectedHybrid = val || 'all';
+            syncHybridFilterUI();
+            updateDashboard();
+        }
 
         function switchTab(tab) {
             currentTab = tab;
@@ -863,7 +947,8 @@
             });
             const prodMeta = document.getElementById('dimProductMeta');
             if (prodMeta) {
-                prodMeta.innerText = cfg.metaText;
+                const hybridInfo = getSelectedHybridInfo();
+                prodMeta.innerText = hybridInfo.type === 'all' ? cfg.metaText : `${hybridInfo.name} · ${cfg.unitMain}`;
             }
             updateWeeklyLegend();
         }
@@ -874,7 +959,7 @@
             if (!legendContainer) return;
             const actualLabel = cfg.actualLabel || 'Actual';
             legendContainer.innerHTML = `
-                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border border-lime-400/70 shadow-xs" style="background: linear-gradient(180deg, #b8f930 0%, #86de12 100%);"></span> ${actualLabel}</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border border-slate-700/60 shadow-xs" style="background: linear-gradient(180deg, #2c4755 0%, #172933 100%);"></span> ${actualLabel}</span>
                 <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full shadow-xs" style="background: linear-gradient(180deg, #52bcff 0%, #1685ea 100%);"></span> ${cfg.targetLabel}</span>
             `;
         }
@@ -885,84 +970,149 @@
 
         // Essential Core Aggregators for Fresh Corn & Vegetables
         function getFreshCornData(territory) {
+            const hybridInfo = getSelectedHybridInfo();
+            const weekIndices = getActiveWeekIndices();
+            if (hybridInfo.type === 'veg' || weekIndices.length === 0) {
+                return { labels: [], prodCom: [], prodAct: [] };
+            }
+
             const numProds = freshCornProducts.length;
             const fcData = getActiveTabConfig().freshCorn;
-            let prodCom = new Array(numProds).fill(0);
-            let prodAct = new Array(numProds).fill(0);
+            const indices = hybridInfo.type === 'fc' ? [hybridInfo.index] : Array.from({ length: numProds }, (_, i) => i);
+            const labels = [];
+            const prodCom = [];
+            const prodAct = [];
 
-            for (let p = 0; p < numProds; p++) {
-                for (let i = 0; i < 4; i++) {
-                    let cTimur = fcData.timur.commitment[p][i];
-                    let aTimur = fcData.timur.actual[p][i];
-                    let cBarat = fcData.barat.commitment[p][i];
-                    let aBarat = fcData.barat.actual[p][i];
+            indices.forEach((p) => {
+                let sumCom = 0;
+                let sumAct = 0;
+                weekIndices.forEach((i) => {
+                    const cTimur = fcData.timur.commitment[p][i];
+                    const aTimur = fcData.timur.actual[p][i];
+                    const cBarat = fcData.barat.commitment[p][i];
+                    const aBarat = fcData.barat.actual[p][i];
 
                     if (territory === 'all') {
-                        prodCom[p] += (cTimur + cBarat);
-                        prodAct[p] += (aTimur + aBarat);
+                        sumCom += (cTimur + cBarat);
+                        sumAct += (aTimur + aBarat);
                     } else if (territory === 'timur') {
-                        prodCom[p] += cTimur;
-                        prodAct[p] += aTimur;
+                        sumCom += cTimur;
+                        sumAct += aTimur;
                     } else if (territory === 'barat') {
-                        prodCom[p] += cBarat;
-                        prodAct[p] += aBarat;
+                        sumCom += cBarat;
+                        sumAct += aBarat;
                     }
-                }
-                prodCom[p] = roundClean(prodCom[p]);
-                prodAct[p] = roundClean(prodAct[p]);
-            }
-            return { prodCom, prodAct };
+                });
+                labels.push(freshCornProducts[p]);
+                prodCom.push(roundClean(sumCom));
+                prodAct.push(roundClean(sumAct));
+            });
+
+            return { labels, prodCom, prodAct };
         }
 
         function getVegetablesData(territory) {
+            const hybridInfo = getSelectedHybridInfo();
+            const weekIndices = getActiveWeekIndices();
+            if (hybridInfo.type === 'fc' || weekIndices.length === 0) {
+                return { labels: [], prodCom: [], prodAct: [] };
+            }
+
             const numProds = vegetableProducts.length;
             const vegData = getActiveTabConfig().vegetables;
-            let prodCom = new Array(numProds).fill(0);
-            let prodAct = new Array(numProds).fill(0);
+            const indices = hybridInfo.type === 'veg' ? [hybridInfo.index] : Array.from({ length: numProds }, (_, i) => i);
+            const labels = [];
+            const prodCom = [];
+            const prodAct = [];
 
-            for (let p = 0; p < numProds; p++) {
-                for (let i = 0; i < 4; i++) {
-                    let cTimur = vegData.timur.commitment[p][i];
-                    let aTimur = vegData.timur.actual[p][i];
-                    let cBarat = vegData.barat.commitment[p][i];
-                    let aBarat = vegData.barat.actual[p][i];
+            indices.forEach((p) => {
+                let sumCom = 0;
+                let sumAct = 0;
+                weekIndices.forEach((i) => {
+                    const cTimur = vegData.timur.commitment[p][i];
+                    const aTimur = vegData.timur.actual[p][i];
+                    const cBarat = vegData.barat.commitment[p][i];
+                    const aBarat = vegData.barat.actual[p][i];
 
                     if (territory === 'all') {
-                        prodCom[p] += (cTimur + cBarat);
-                        prodAct[p] += (aTimur + aBarat);
+                        sumCom += (cTimur + cBarat);
+                        sumAct += (aTimur + aBarat);
                     } else if (territory === 'timur') {
-                        prodCom[p] += cTimur;
-                        prodAct[p] += aTimur;
+                        sumCom += cTimur;
+                        sumAct += aTimur;
                     } else if (territory === 'barat') {
-                        prodCom[p] += cBarat;
-                        prodAct[p] += aBarat;
+                        sumCom += cBarat;
+                        sumAct += aBarat;
                     }
-                }
-                prodCom[p] = roundClean(prodCom[p]);
-                prodAct[p] = roundClean(prodAct[p]);
-            }
-            return { prodCom, prodAct };
+                });
+                labels.push(vegetableProducts[p]);
+                prodCom.push(roundClean(sumCom));
+                prodAct.push(roundClean(sumAct));
+            });
+
+            return { labels, prodCom, prodAct };
         }
 
         function getDistributorChartData(category, territory) {
-            if (territory === 'none') {
+            const weekIndices = getActiveWeekIndices();
+            if (territory === 'none' || weekIndices.length === 0) {
                 return { labels: [], prodCom: [], prodAct: [], meta: [] };
             }
 
-            const distList = getActiveTabConfig().distributors;
+            const hybridInfo = getSelectedHybridInfo();
+            if ((hybridInfo.type === 'fc' && category === 'vegetables') || (hybridInfo.type === 'veg' && category === 'freshCorn')) {
+                return { labels: [], prodCom: [], prodAct: [], meta: [] };
+            }
+
+            const cfg = getActiveTabConfig();
+            const catData = cfg[category];
+            const distList = cfg.distributors;
+
+            const getFilteredShare = (regionKey) => {
+                if (hybridInfo.type === 'all' && weekIndices.length === 4) {
+                    return { comRatio: 1, actRatio: 1 };
+                }
+                const reg = catData[regionKey];
+                const totCom = reg.commitment.reduce((acc, row) => acc + row.reduce((a, b) => a + b, 0), 0);
+                const totAct = reg.actual.reduce((acc, row) => acc + row.reduce((a, b) => a + b, 0), 0);
+                const prodIndices = hybridInfo.type !== 'all'
+                    ? [hybridInfo.index]
+                    : Array.from({ length: reg.commitment.length }, (_, idx) => idx);
+                let filteredCom = 0;
+                let filteredAct = 0;
+                prodIndices.forEach((pIdx) => {
+                    weekIndices.forEach((wIdx) => {
+                        filteredCom += (reg.commitment[pIdx] && reg.commitment[pIdx][wIdx]) || 0;
+                        filteredAct += (reg.actual[pIdx] && reg.actual[pIdx][wIdx]) || 0;
+                    });
+                });
+                return {
+                    comRatio: totCom > 0 ? filteredCom / totCom : 0,
+                    actRatio: totAct > 0 ? filteredAct / totAct : 0
+                };
+            };
+
+            const shareByRegion = {
+                timur: getFilteredShare('timur'),
+                barat: getFilteredShare('barat')
+            };
+
             const filtered = distList
                 .filter(d => territory === 'all' || d.territory === territory)
                 .map(d => {
                     const stats = d[category];
-                    const pct = stats.com > 0 ? Math.round((stats.act / stats.com) * 100) : 0;
-                    const gap = stats.act - stats.com;
+                    const share = shareByRegion[d.territory] || { comRatio: 1, actRatio: 1 };
+                    const com = roundClean(stats.com * share.comRatio);
+                    const act = roundClean(stats.act * share.actRatio);
+                    const pct = com > 0 ? Math.round((act / com) * 100) : 0;
+                    const gap = roundClean(act - com);
                     return {
                         name: d.name,
                         territory: d.territory === 'timur' ? 'East' : 'West',
-                        com: stats.com,
-                        act: stats.act,
-                        pct: pct,
-                        gap: gap
+                        com,
+                        act,
+                        pct,
+                        gap
                     };
                 });
 
@@ -1054,52 +1204,60 @@
             let timurActW = [0, 0, 0, 0];
             let baratActW = [0, 0, 0, 0];
 
-            // 1. Fresh Corn
-            for (let p = 0; p < freshCornProducts.length; p++) {
-                for (let i = 0; i < 4; i++) {
-                    let cTimur = fcData.timur.commitment[p][i];
-                    let aTimur = fcData.timur.actual[p][i];
-                    let cBarat = fcData.barat.commitment[p][i];
-                    let aBarat = fcData.barat.actual[p][i];
+            const hybridInfo = getSelectedHybridInfo();
 
-                    if (currentTerritory === 'all') {
-                        comW[i] += (cTimur + cBarat);
-                        actW[i] += (aTimur + aBarat);
-                        timurComW[i] += cTimur;
-                        baratComW[i] += cBarat;
-                        timurActW[i] += aTimur;
-                        baratActW[i] += aBarat;
-                    } else if (currentTerritory === 'timur') {
-                        comW[i] += cTimur;
-                        actW[i] += aTimur;
-                    } else if (currentTerritory === 'barat') {
-                        comW[i] += cBarat;
-                        actW[i] += aBarat;
+            // 1. Fresh Corn
+            if (hybridInfo.type !== 'veg') {
+                for (let p = 0; p < freshCornProducts.length; p++) {
+                    if (hybridInfo.type === 'fc' && hybridInfo.index !== p) continue;
+                    for (let i = 0; i < 4; i++) {
+                        let cTimur = fcData.timur.commitment[p][i];
+                        let aTimur = fcData.timur.actual[p][i];
+                        let cBarat = fcData.barat.commitment[p][i];
+                        let aBarat = fcData.barat.actual[p][i];
+
+                        if (currentTerritory === 'all') {
+                            comW[i] += (cTimur + cBarat);
+                            actW[i] += (aTimur + aBarat);
+                            timurComW[i] += cTimur;
+                            baratComW[i] += cBarat;
+                            timurActW[i] += aTimur;
+                            baratActW[i] += aBarat;
+                        } else if (currentTerritory === 'timur') {
+                            comW[i] += cTimur;
+                            actW[i] += aTimur;
+                        } else if (currentTerritory === 'barat') {
+                            comW[i] += cBarat;
+                            actW[i] += aBarat;
+                        }
                     }
                 }
             }
 
             // 2. Vegetables
-            for (let p = 0; p < vegetableProducts.length; p++) {
-                for (let i = 0; i < 4; i++) {
-                    let cTimur = vegData.timur.commitment[p][i];
-                    let aTimur = vegData.timur.actual[p][i];
-                    let cBarat = vegData.barat.commitment[p][i];
-                    let aBarat = vegData.barat.actual[p][i];
+            if (hybridInfo.type !== 'fc') {
+                for (let p = 0; p < vegetableProducts.length; p++) {
+                    if (hybridInfo.type === 'veg' && hybridInfo.index !== p) continue;
+                    for (let i = 0; i < 4; i++) {
+                        let cTimur = vegData.timur.commitment[p][i];
+                        let aTimur = vegData.timur.actual[p][i];
+                        let cBarat = vegData.barat.commitment[p][i];
+                        let aBarat = vegData.barat.actual[p][i];
 
-                    if (currentTerritory === 'all') {
-                        comW[i] += (cTimur + cBarat);
-                        actW[i] += (aTimur + aBarat);
-                        timurComW[i] += cTimur;
-                        baratComW[i] += cBarat;
-                        timurActW[i] += aTimur;
-                        baratActW[i] += aBarat;
-                    } else if (currentTerritory === 'timur') {
-                        comW[i] += cTimur;
-                        actW[i] += aTimur;
-                    } else if (currentTerritory === 'barat') {
-                        comW[i] += cBarat;
-                        actW[i] += aBarat;
+                        if (currentTerritory === 'all') {
+                            comW[i] += (cTimur + cBarat);
+                            actW[i] += (aTimur + aBarat);
+                            timurComW[i] += cTimur;
+                            baratComW[i] += cBarat;
+                            timurActW[i] += aTimur;
+                            baratActW[i] += aBarat;
+                        } else if (currentTerritory === 'timur') {
+                            comW[i] += cTimur;
+                            actW[i] += aTimur;
+                        } else if (currentTerritory === 'barat') {
+                            comW[i] += cBarat;
+                            actW[i] += aBarat;
+                        }
                     }
                 }
             }
@@ -1267,16 +1425,24 @@
             selectedWeeks[index] = !selectedWeeks[index];
             updateWeekButtonsUI();
             const data = getAggregatedData();
+            updateKPICard1();
+            updateKPICard2();
             updateWeeklyChart(data);
             updateWeeklyKPICards(data);
+            updateProductChart1();
+            updateProductChart2();
         }
 
         function toggleTotal() {
             showTotal = !showTotal;
             updateWeekButtonsUI();
             const data = getAggregatedData();
+            updateKPICard1();
+            updateKPICard2();
             updateWeeklyChart(data);
             updateWeeklyKPICards(data);
+            updateProductChart1();
+            updateProductChart2();
         }
 
         function updateWeekButtonsUI() {
@@ -1284,10 +1450,7 @@
                 const btn = document.getElementById(`btn-week-${idx}`);
                 if (!btn) return;
                 if (isSelected) {
-                    const isPetrol = idx === 0 || idx === 3;
-                    btn.className = isPetrol
-                        ? "week-btn tap-press min-h-[28px] sm:min-h-0 text-[10px] sm:text-[11px] px-1.5 sm:px-2.5 py-1 rounded-full font-bold transition bg-gradient-to-r from-[#213a48] to-[#152731] text-white shadow-[0_4px_10px_-2px_rgba(21,39,49,0.38)] text-center whitespace-nowrap"
-                        : "week-btn tap-press min-h-[28px] sm:min-h-0 text-[10px] sm:text-[11px] px-1.5 sm:px-2.5 py-1 rounded-full font-bold transition bg-gradient-to-r from-[#259bf4] to-[#0f74d6] text-white shadow-[0_4px_10px_-2px_rgba(22,135,236,0.40)] text-center whitespace-nowrap";
+                    btn.className = "week-btn tap-press min-h-[28px] sm:min-h-0 text-[10px] sm:text-[11px] px-1.5 sm:px-2.5 py-1 rounded-full font-bold transition bg-gradient-to-r from-[#259bf4] to-[#0f74d6] text-white shadow-[0_4px_10px_-2px_rgba(22,135,236,0.40)] text-center whitespace-nowrap";
                 } else {
                     btn.className = "week-btn tap-press min-h-[28px] sm:min-h-0 text-[10px] sm:text-[11px] px-1.5 sm:px-2.5 py-1 rounded-full font-semibold transition text-slate-600 hover:text-slate-900 hover:bg-white/70 text-center whitespace-nowrap";
                 }
@@ -1475,8 +1638,8 @@
                             <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-extrabold tabular-nums leading-none shrink-0 ${gapBadgeClass}">${gapStr}</span>
                         </div>
                         <div class="flex items-center gap-1 sm:gap-1.5 w-full">
-                            <div class="inline-flex items-center rounded-full border border-sky-200/80 bg-white divide-x divide-white/70 overflow-hidden shrink-0 shadow-xs">
-                                <span title="${actualLabel}" class="inline-flex items-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#d9eeff] to-[#c4e3ff] text-[8px] sm:text-[9.5px] font-extrabold text-[#152d3d] tabular-nums leading-none">${fmtInt(row.act)}</span>
+                            <div class="inline-flex items-center rounded-full border border-slate-300/70 bg-white divide-x divide-white/50 overflow-hidden shrink-0 shadow-xs">
+                                <span title="${actualLabel}" class="inline-flex items-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#2c4755] via-[#213844] to-[#172933] text-[8px] sm:text-[9.5px] font-extrabold text-white tabular-nums leading-none">${fmtInt(row.act)}</span>
                                 <span title="${cfg.targetLabel}" class="inline-flex items-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#259bf4] to-[#1279dc] text-[8px] sm:text-[9.5px] font-extrabold text-white tabular-nums leading-none">${fmtInt(row.com)}</span>
                             </div>
                             <div class="relative flex-1 min-w-[34px] h-[20px] sm:h-[23px] rounded-full bg-slate-200/80 overflow-hidden flex items-center justify-end px-0.5 sm:px-1">
@@ -1504,6 +1667,11 @@
 
                 const sumPct = opts.sumCom > 0 ? Math.round((opts.sumAct / opts.sumCom) * 100) : 0;
                 const isRegionMet = sumPct >= 100;
+                const sumGap = Math.round(opts.sumAct - opts.sumCom);
+                const sumGapStr = `${sumGap >= 0 ? '+' : ''}${fmtInt(sumGap)}`;
+                const sumGapBadgeClass = sumGap >= 0
+                    ? 'bg-[#c5f63b] text-slate-900 border border-lime-400/60'
+                    : 'bg-[#fde2e4] text-[#9f1239] border border-rose-200/90';
 
                 const checkRowHtml = weekStats.length ? weekStats.map((w) => {
                     const isSelected = opsi4SelectedWeekIdx === w.origIdx;
@@ -1528,11 +1696,11 @@
                     return `
                         <button type="button" onclick="selectOpsi4Week(${w.origIdx})" class="flex-1 h-full flex flex-col items-center justify-end gap-0.5 group focus:outline-none min-w-0">
                             <div class="w-full flex-1 flex items-end justify-center min-h-[56px] sm:min-h-[68px] py-0.5 rounded-xl transition ${isSelected ? 'bg-white/75 ring-1 ring-sky-300/80' : ''}">
-                                <div title="${actualLabel}: ${fmtInt(w.act)} ${cfg.unitShort}" class="relative z-10 w-6 sm:w-[36px] lg:w-[30px] xl:w-[36px] rounded-full transition-all duration-300 group-hover:brightness-95 ring-[1.5px] sm:ring-2 ring-white/95 shadow-sm" style="height: ${barActH}%; background: linear-gradient(180deg, #c6fb3c 0%, #84da11 100%);"></div>
+                                <div title="${actualLabel}: ${fmtInt(w.act)} ${cfg.unitShort}" class="relative z-10 w-6 sm:w-[36px] lg:w-[30px] xl:w-[36px] rounded-full transition-all duration-300 group-hover:brightness-95 ring-[1.5px] sm:ring-2 ring-white/95 shadow-sm" style="height: ${barActH}%; background: linear-gradient(180deg, #2c4755 0%, #213844 50%, #172933 100%);"></div>
                                 <div title="${cfg.targetLabel}: ${fmtInt(w.com)} ${cfg.unitShort}" class="relative z-0 -ml-1.5 sm:-ml-2 lg:-ml-2 xl:-ml-2 w-6 sm:w-[36px] lg:w-[30px] xl:w-[36px] rounded-full transition-all duration-300 group-hover:brightness-95 shadow-xs" style="height: ${barComH}%; background: ${opts.normalBarBg};"></div>
                             </div>
                             <div class="flex flex-col items-center gap-0.5 sm:gap-1 leading-none mt-1.5 tabular-nums w-full">
-                                <span title="${actualLabel}" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-gradient-to-br from-[#c6fb3c] to-[#98e416] border border-lime-400/70 text-[9px] sm:text-[10.5px] font-black text-slate-950 leading-none shadow-xs">${fmtInt(w.act)}</span>
+                                <span title="${actualLabel}" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-gradient-to-br from-[#2c4755] via-[#213844] to-[#172933] border border-slate-700/60 text-[9px] sm:text-[10.5px] font-extrabold text-white leading-none shadow-xs">${fmtInt(w.act)}</span>
                                 <span title="${cfg.targetLabel}" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-gradient-to-br from-[#259bf4] to-[#1279dc] border border-sky-500/40 text-[9px] sm:text-[10px] font-extrabold text-white leading-none shadow-xs">${fmtInt(w.com)}</span>
                             </div>
                         </button>
@@ -1540,23 +1708,30 @@
                 }).join('') : '';
 
                 return `
-                    <div class="rounded-[24px] sm:rounded-[26px] ${opts.cardClass} p-2.5 shadow-[0_6px_18px_-6px_rgba(28,50,63,0.08)] flex flex-col justify-between min-w-0 sm:min-h-0">
-                        <div class="shrink-0 mb-1.5">
-                            <div class="flex items-center justify-between gap-1">
-                                <div class="flex items-center gap-1.5 min-w-0">
-                                    <span class="w-2 h-2 rounded-full ${opts.dotClass} shrink-0"></span>
-                                    <span class="text-[11px] font-extrabold text-slate-800 truncate">${opts.title}</span>
+                    <div class="rounded-[24px] sm:rounded-[26px] ${opts.cardClass} p-2.5 sm:p-3 shadow-[0_6px_18px_-6px_rgba(28,50,63,0.08)] flex flex-col justify-between min-w-0 sm:min-h-0">
+                        <div class="shrink-0 mb-1.5 pb-1.5 border-b border-slate-200/70">
+                            <div class="flex items-center justify-between gap-1.5">
+                                <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                                    <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full ${opts.dotClass} ring-2 ring-white shadow-xs shrink-0"></span>
+                                    <span class="text-[13px] sm:text-[15px] font-black tracking-tight text-slate-900 truncate">${opts.title}</span>
                                 </div>
-                                <span class="px-1.5 py-0.5 rounded-full text-[8.5px] font-extrabold shrink-0 ${isRegionMet ? 'bg-[#c5f63b] text-slate-900 border border-lime-400/60' : 'bg-white text-slate-700 border border-slate-200/90'}">${sumPct}%</span>
+                                <span class="px-2 sm:px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-black shrink-0 tabular-nums shadow-xs ${isRegionMet ? 'bg-[#c5f63b] text-slate-950 border border-lime-400/70' : 'bg-gradient-to-r from-[#259bf4] to-[#1279dc] text-white'}">${sumPct}%</span>
                             </div>
-                            <div class="text-[9.5px] font-extrabold text-slate-900 tabular-nums mt-0.5 truncate">
-                                ${fmtInt(opts.sumAct)} <span class="font-bold text-slate-500">/ ${fmtInt(opts.sumCom)} ${cfg.unitShort}</span>
+                            <div class="mt-1.5 flex items-center justify-between gap-1.5 min-w-0">
+                                <div class="inline-flex items-center gap-1.5 min-w-0">
+                                    <div class="inline-flex items-center rounded-full border border-slate-300/70 bg-white divide-x divide-white/50 overflow-hidden shrink-0 shadow-xs">
+                                        <span title="${actualLabel}" class="inline-flex items-center px-2 sm:px-2.5 py-1 bg-gradient-to-br from-[#2c4755] via-[#213844] to-[#172933] text-[10.5px] sm:text-[12px] font-extrabold text-white tabular-nums leading-none">${fmtInt(opts.sumAct)}</span>
+                                        <span title="${cfg.targetLabel}" class="inline-flex items-center px-2 sm:px-2.5 py-1 bg-gradient-to-br from-[#259bf4] to-[#1279dc] text-[10.5px] sm:text-[12px] font-extrabold text-white tabular-nums leading-none">${fmtInt(opts.sumCom)}</span>
+                                    </div>
+                                    <span class="text-[10px] sm:text-[11px] font-bold text-slate-500 shrink-0">${cfg.unitShort}</span>
+                                </div>
+                                <span class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9.5px] sm:text-[10.5px] font-extrabold tabular-nums leading-none shrink-0 ${sumGapBadgeClass}">${sumGapStr}</span>
                             </div>
                         </div>
                         <div class="grid gap-0.5 justify-items-center shrink-0 pb-1.5 border-b border-slate-200/70" style="grid-template-columns: repeat(${Math.max(weekStats.length, 1)}, minmax(0, 1fr));">
                             ${checkRowHtml}
                         </div>
-                        <div class="flex items-end justify-between gap-0.5 flex-1 min-h-[116px] sm:min-h-[104px] pt-1.5">
+                        <div class="flex items-end justify-between gap-0.5 flex-1 min-h-[112px] sm:min-h-[96px] pt-1.5">
                             ${capsuleColsHtml}
                         </div>
                     </div>
@@ -1756,7 +1931,13 @@
             const fmtVal = (v) => roundClean(Number(v) || 0).toLocaleString('id-ID', { maximumFractionDigits: 1 });
 
             if (!flatLabels.length) {
-                containerEl.innerHTML = `<div class="text-[10px] text-slate-400 font-semibold py-4 text-center">Pilih minimal 1 region</div>`;
+                const hybridInfo = getSelectedHybridInfo();
+                const emptyMsg = territory === 'none'
+                    ? 'Pilih minimal 1 region'
+                    : (getActiveWeekIndices().length === 0
+                        ? 'Pilih minimal 1 minggu'
+                        : `Filter aktif: ${hybridInfo.name}`);
+                containerEl.innerHTML = `<div class="text-[10px] text-slate-400 font-semibold py-4 text-center">${emptyMsg}</div>`;
                 return;
             }
 
@@ -1785,8 +1966,8 @@
                             <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-extrabold tabular-nums leading-none shrink-0 ${gapBadgeClass}">${gapStr}</span>
                         </div>
                         <div class="flex items-center gap-1 sm:gap-1.5 w-full">
-                            <div class="inline-grid grid-cols-2 min-w-[74px] sm:min-w-[86px] items-center rounded-full border border-sky-200/80 bg-white divide-x divide-white/70 overflow-hidden shrink-0 shadow-xs">
-                                <span title="${actualLabel}" class="inline-flex items-center justify-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#d9eeff] to-[#c4e3ff] text-[8px] sm:text-[9.5px] font-extrabold text-[#152d3d] tabular-nums leading-none">${fmtVal(act)}</span>
+                            <div class="inline-grid grid-cols-2 min-w-[74px] sm:min-w-[86px] items-center rounded-full border border-slate-300/70 bg-white divide-x divide-white/50 overflow-hidden shrink-0 shadow-xs">
+                                <span title="${actualLabel}" class="inline-flex items-center justify-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#2c4755] via-[#213844] to-[#172933] text-[8px] sm:text-[9.5px] font-extrabold text-white tabular-nums leading-none">${fmtVal(act)}</span>
                                 <span title="${tabCfg.targetLabel}" class="inline-flex items-center justify-center px-1.5 sm:px-2 py-1 bg-gradient-to-br from-[#259bf4] to-[#1279dc] text-[8px] sm:text-[9.5px] font-extrabold text-white tabular-nums leading-none">${fmtVal(com)}</span>
                             </div>
                             <div class="relative flex-1 min-w-[34px] h-[20px] sm:h-[22px] rounded-full bg-slate-200/80 overflow-hidden flex items-center justify-end px-0.5 sm:px-1">
@@ -1916,6 +2097,7 @@
         function initDashboard() {
             syncThemeColor();
             syncMobileFilterUI();
+            syncHybridFilterUI();
             updateWeekButtonsUI();
             updateProductButtonsUI();
             updateDimensionControlsUI();
