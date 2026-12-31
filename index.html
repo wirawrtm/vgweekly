@@ -1274,6 +1274,34 @@
             return { comW, actW, timurComW, baratComW, timurActW, baratActW };
         }
 
+        function getGrandTotalStats() {
+            const cfg = getActiveTabConfig();
+            const fcData = cfg.freshCorn;
+            const vegData = cfg.vegetables;
+            let totalCom = 0;
+            let totalAct = 0;
+
+            ['timur', 'barat'].forEach((reg) => {
+                for (let p = 0; p < freshCornProducts.length; p++) {
+                    for (let i = 0; i < 4; i++) {
+                        totalCom += fcData[reg].commitment[p][i] || 0;
+                        totalAct += fcData[reg].actual[p][i] || 0;
+                    }
+                }
+                for (let p = 0; p < vegetableProducts.length; p++) {
+                    for (let i = 0; i < 4; i++) {
+                        totalCom += vegData[reg].commitment[p][i] || 0;
+                        totalAct += vegData[reg].actual[p][i] || 0;
+                    }
+                }
+            });
+
+            return {
+                totalCom: roundClean(totalCom),
+                totalAct: roundClean(totalAct)
+            };
+        }
+
         function updateGradientCard(id, act, com, isCurrency) {
             const actVal = roundClean(act);
             const comVal = roundClean(com);
@@ -1579,8 +1607,9 @@
             const baratCom = activeIndices.map(i => data.baratComW[i] || 0);
             const baratAct = activeIndices.map(i => data.baratActW[i] || 0);
 
-            const sumTotalCom = sum(totalCom);
-            const sumTotalAct = sum(totalAct);
+            const grandTotals = getGrandTotalStats();
+            const sumTotalCom = grandTotals.totalCom;
+            const sumTotalAct = grandTotals.totalAct;
             const totalPct = sumTotalCom > 0 ? Math.round((sumTotalAct / sumTotalCom) * 100) : 0;
             const totalGap = Math.round(sumTotalAct - sumTotalCom);
 
